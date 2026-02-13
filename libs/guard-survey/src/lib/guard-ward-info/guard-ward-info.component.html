@@ -1,0 +1,1623 @@
+<div class="py-6 px-6 guard-ward-info">
+  <h2
+    class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-6"
+  >
+    Ward's Information
+  </h2>
+  <form [formGroup]="wardInfoForm">
+    <h2
+      class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2"
+    >
+      1. Appointment Type
+    </h2>
+    <div class="flex items-center gap-9 mb-4">
+      <label class="flex items-center gap-2">
+        <input
+          type="radio"
+          name="appointmentType"
+          formControlName="appointmentType"
+          [value]="'initial'"
+          class="custom-radio"
+        />
+        <span
+          class="text-[#121B26] font-inter text-[14px] font-normal cursor-pointer"
+          >Initial Appointment</span
+        >
+      </label>
+      <label class="flex items-center gap-2">
+        <input
+          type="radio"
+          name="appointmentType"
+          formControlName="appointmentType"
+          [value]="'successor'"
+          class="custom-radio"
+        />
+        <span
+          class="text-[#121B26] font-inter text-[14px] font-normal cursor-pointer"
+          >Successor Appointment</span
+        >
+      </label>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2
+      class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2"
+    >
+      2. Please describe Prospective Ward's incompetency
+    </h2>
+    <div class="flex flex-col gap-1 mb-4" style="width: 1000px">
+      <label
+        for="incompetencyDescription"
+        class="text-[#121B26] font-inter text-[12px] font-normal"
+        >Describe</label
+      >
+      <textarea
+        id="incompetencyDescription"
+        formControlName="incompetencyDescription"
+        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[100px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+        placeholder="Describe"
+        [ngClass]="{
+          'border-alert-400':
+            (isSubmitted || wardInfoForm.get('incompetencyDescription')?.touched) &&
+            wardInfoForm.get('incompetencyDescription')?.hasError('maxlength')
+        }"
+      ></textarea>
+      <div
+        *ngIf="
+          (isSubmitted || wardInfoForm.get('incompetencyDescription')?.touched) &&
+          wardInfoForm.get('incompetencyDescription')?.hasError('maxlength')
+        "
+        class="text-alert-400 text-[12px]"
+      >
+        Maximum 1024 characters allowed
+      </div>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2
+      class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2"
+    >
+      3. Current address and names of those living with the Alleged Incompetent
+    </h2>
+    <div class="flex gap-3 mb-4">
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isCurrentAddress"
+          formControlName="isCurrentAddress"
+          class="opacity-0 absolute"
+          [value]="true"
+          (change)="onShowCurrentAddressesChange(true)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          Yes
+        </span>
+      </label>
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isCurrentAddress"
+          formControlName="isCurrentAddress"
+          class="opacity-0 absolute"
+          [value]="false"
+          (change)="onShowCurrentAddressesChange(false)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          No
+        </span>
+      </label>
+    </div>
+    <div
+      *ngIf="wardInfoForm.get('isCurrentAddress')?.value === true"
+      [formGroupName]="'currentAddresses'"
+      class="flex flex-wrap gap-5 items-center mt-5"
+    >
+      <div class="flex flex-col gap-1 relative" style="width: 280px">
+        <label
+          for="name"
+          class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+          >Name <span class="text-alert-400">*</span></label
+        >
+        <input
+          id="name"
+          class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] w-[410px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+          placeholder="Enter Name"
+          formControlName="name"
+          type="text"
+          [ngClass]="{
+            'border-alert-400':
+              (isSubmitted ||
+                wardInfoForm.get('currentAddresses.name')?.touched) &&
+              wardInfoForm.get('currentAddresses.name')?.invalid
+          }"
+        />
+        <div
+          *ngIf="
+            (isSubmitted ||
+              wardInfoForm.get('currentAddresses.name')?.touched) &&
+            wardInfoForm.get('currentAddresses.name')?.invalid
+          "
+          class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+        >
+          *required
+        </div>
+      </div>
+      <div class="flex flex-col gap-1 relative" style="width: 580px">
+        <label
+          for="streetAddress"
+          class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+          >Street Address <span class="text-alert-400">*</span></label
+        >
+        <input
+          id="streetAddress"
+          class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] w-[410px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+          placeholder="Enter Street Address"
+          formControlName="streetAddress"
+          type="text"
+          [ngClass]="{
+            'border-alert-400':
+              (isSubmitted ||
+                wardInfoForm.get('currentAddresses.streetAddress')?.touched) &&
+              wardInfoForm.get('currentAddresses.streetAddress')?.invalid
+          }"
+        />
+        <div
+          *ngIf="
+            (isSubmitted ||
+              wardInfoForm.get('currentAddresses.streetAddress')?.touched) &&
+            wardInfoForm.get('currentAddresses.streetAddress')?.invalid
+          "
+          class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+        >
+          *required
+        </div>
+      </div>
+      <div class="flex flex-col gap-1 relative" style="width: 280px">
+        <label
+          for="state"
+          class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+          >State <span class="text-alert-400">*</span></label
+        >
+        <app-searchable-dropdown
+          [items]="states"
+          [displayKey]="'name'"
+          [valueKey]="'value'"
+          [placeholder]="'Select State'"
+          [isSelected]="wardInfoForm.get('currentAddresses.state')?.value || 'OH'"
+          (valueSelected)="onCurrentAddressStateSelect($event)"
+          [ngClass]="{
+            'border-alert-400':
+              (isSubmitted ||
+                wardInfoForm.get('currentAddresses.state')?.touched) &&
+              wardInfoForm.get('currentAddresses.state')?.invalid
+          }"
+        >
+        </app-searchable-dropdown>
+        <div
+          *ngIf="
+            (isSubmitted ||
+              wardInfoForm.get('currentAddresses.state')?.touched) &&
+            wardInfoForm.get('currentAddresses.state')?.invalid
+          "
+          class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+        >
+          *required
+        </div>
+      </div>
+      <div class="flex flex-col gap-1 relative" style="width: 280px">
+        <label
+          for="city"
+          class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+          >City <span class="text-alert-400">*</span></label
+        >
+        <input
+          id="city"
+          class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+          placeholder="Enter City"
+          formControlName="city"
+          type="text"
+          [ngClass]="{
+            'border-alert-400':
+              (isSubmitted ||
+                wardInfoForm.get('currentAddresses.city')?.touched) &&
+              wardInfoForm.get('currentAddresses.city')?.invalid
+          }"
+        />
+        <div
+          *ngIf="
+            (isSubmitted ||
+              wardInfoForm.get('currentAddresses.city')?.touched) &&
+            wardInfoForm.get('currentAddresses.city')?.invalid
+          "
+          class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+        >
+          *required
+        </div>
+      </div>
+      <div class="flex flex-col gap-1 relative" style="width: 280px">
+        <label
+          for="zipCode"
+          class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+          >Zip Code <span class="text-alert-400">*</span></label
+        >
+        <input
+          id="zipCode"
+          (keydown)="allowOnlyNumbers($event)"
+          maxlength="5"
+          class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+          placeholder="Enter Zip Code"
+          formControlName="zipCode"
+          type="text"
+          [ngClass]="{
+            'border-alert-400':
+              (isSubmitted ||
+                wardInfoForm.get('currentAddresses.zipCode')?.touched) &&
+              wardInfoForm.get('currentAddresses.zipCode')?.invalid
+          }"
+        />
+        <div
+          *ngIf="
+            (isSubmitted ||
+              wardInfoForm.get('currentAddresses.zipCode')?.touched) &&
+            wardInfoForm.get('currentAddresses.zipCode')?.invalid
+          "
+          class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+        >
+          *required
+        </div>
+      </div>
+      <div class="flex flex-col gap-1 relative" style="width: 280px">
+        <label
+          for="from"
+          class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+          >From</label
+        >
+        <mat-form-field class="date-field" appearance="fill">
+          <input
+            matInput
+            readonly
+            [matDatepicker]="fromDatePicker"
+            placeholder="Select Date"
+            formControlName="from"
+            (click)="fromDatePicker.open()"
+            class="cursor-pointer"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="fromDatePicker"
+            (click)="$event.stopPropagation(); fromDatePicker.open()"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #fromDatePicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="flex flex-col gap-1 relative" style="width: 280px">
+        <label
+          for="to"
+          class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+          >To</label
+        >
+        <mat-form-field class="date-field" appearance="fill">
+          <input
+            matInput
+            readonly
+            [matDatepicker]="toDatePicker"
+            placeholder="Select Date"
+            formControlName="to"
+            (click)="toDatePicker.open()"
+            class="cursor-pointer"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="toDatePicker"
+            (click)="$event.stopPropagation(); toDatePicker.open()"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #toDatePicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2
+      class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2"
+    >
+      4. Former addresses within the last two years
+    </h2>
+    <div class="flex gap-3 mb-4">
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isFormerAddress"
+          formControlName="isFormerAddress"
+          class="opacity-0 absolute"
+          [value]="true"
+          (change)="onFormerAddressesToggleChange(true)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          Yes
+        </span>
+      </label>
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isFormerAddress"
+          formControlName="isFormerAddress"
+          class="opacity-0 absolute"
+          [value]="false"
+          (change)="onFormerAddressesToggleChange(false)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          No
+        </span>
+      </label>
+    </div>
+    <div
+      *ngIf="wardInfoForm.get('isFormerAddress')?.value === true"
+      formArrayName="formerAddresses"
+    >
+      <div
+        *ngFor="let address of formerAddresses.controls; let i = index"
+        [formGroupName]="i"
+        class="flex flex-wrap gap-5 items-center mt-5"
+      >
+        <div class="flex flex-col gap-1 relative" style="width: 280px">
+          <label
+            for="name"
+            class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+            >Name <span class="text-alert-400">*</span></label
+          >
+          <input
+            id="name"
+            class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] w-[410px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+            placeholder="Enter Name"
+            formControlName="name"
+            type="text"
+            [ngClass]="{
+              'border-alert-400':
+                (isSubmitted || address.get('name')?.touched) &&
+                address.get('name')?.invalid
+            }"
+          />
+          <div
+            *ngIf="
+              (isSubmitted || address.get('name')?.touched) &&
+              address.get('name')?.invalid
+            "
+            class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+          >
+            *required
+          </div>
+        </div>
+        <div class="flex flex-col gap-1 relative" style="width: 580px">
+          <label
+            for="streetAddress"
+            class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+            >Street Address <span class="text-alert-400">*</span></label
+          >
+          <input
+            id="streetAddress"
+            class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] w-[410px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+            placeholder="Enter Street Address"
+            formControlName="streetAddress"
+            type="text"
+            [ngClass]="{
+              'border-alert-400':
+                (isSubmitted || address.get('streetAddress')?.touched) &&
+                address.get('streetAddress')?.invalid
+            }"
+          />
+          <div
+            *ngIf="
+              (isSubmitted || address.get('streetAddress')?.touched) &&
+              address.get('streetAddress')?.invalid
+            "
+            class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+          >
+            *required
+          </div>
+        </div>
+        <div class="flex flex-col gap-1 relative" style="width: 280px">
+          <label
+            for="state"
+            class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+            >State <span class="text-alert-400">*</span></label
+          >
+          <app-searchable-dropdown
+            [items]="states"
+            [displayKey]="'name'"
+            [valueKey]="'value'"
+            [placeholder]="'Select State'"
+            [isSelected]="formerAddresses.at(i).get('state')?.value || 'OH'"
+            (valueSelected)="onFormerAddressStateSelect($event, i)"
+            [ngClass]="{
+              'border-alert-400':
+                (isSubmitted || address.get('state')?.touched) &&
+                address.get('state')?.invalid
+            }"
+          >
+          </app-searchable-dropdown>
+          <div
+            *ngIf="
+              (isSubmitted || address.get('state')?.touched) &&
+              address.get('state')?.invalid
+            "
+            class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+          >
+            *required
+          </div>
+        </div>
+        <div class="flex flex-col gap-1 relative" style="width: 280px">
+          <label
+            for="city"
+            class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+            >City <span class="text-alert-400">*</span></label
+          >
+          <input
+            id="city"
+            class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+            placeholder="Enter City"
+            formControlName="city"
+            type="text"
+            [ngClass]="{
+              'border-alert-400':
+                (isSubmitted || address.get('city')?.touched) &&
+                address.get('city')?.invalid
+            }"
+          />
+          <div
+            *ngIf="
+              (isSubmitted || address.get('city')?.touched) &&
+              address.get('city')?.invalid
+            "
+            class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+          >
+            *required
+          </div>
+        </div>
+        <div class="flex flex-col gap-1 relative" style="width: 280px">
+          <label
+            for="zipCode"
+            class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+            >Zip Code <span class="text-alert-400">*</span></label
+          >
+          <input
+            id="zipCode"
+            (keydown)="allowOnlyNumbers($event)"
+            maxlength="5"
+            class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+            placeholder="Enter Zip Code"
+            formControlName="zipCode"
+            type="text"
+            [ngClass]="{
+              'border-alert-400':
+                (isSubmitted || address.get('zipCode')?.touched) &&
+                address.get('zipCode')?.invalid
+            }"
+          />
+          <div
+            *ngIf="
+              (isSubmitted || address.get('zipCode')?.touched) &&
+              address.get('zipCode')?.invalid
+            "
+            class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+          >
+            *required
+          </div>
+        </div>
+        <div class="flex flex-col gap-1 relative" style="width: 280px">
+          <label
+            for="from"
+            class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+            >From</label
+          >
+          <mat-form-field class="date-field" appearance="fill">
+            <input
+              matInput
+              readonly
+              [matDatepicker]="fromDatePicker"
+              placeholder="Select Date"
+              formControlName="from"
+              (click)="fromDatePicker.open()"
+              class="cursor-pointer"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="fromDatePicker"
+              (click)="$event.stopPropagation(); fromDatePicker.open()"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #fromDatePicker></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="flex flex-col gap-1 relative" style="width: 280px">
+          <label
+            for="to"
+            class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+            >To</label
+          >
+          <mat-form-field class="date-field" appearance="fill">
+            <input
+              matInput
+              readonly
+              [matDatepicker]="toDatePicker"
+              placeholder="Select Date"
+              formControlName="to"
+              (click)="toDatePicker.open()"
+              class="cursor-pointer"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="toDatePicker"
+              (click)="$event.stopPropagation(); toDatePicker.open()"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #toDatePicker></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <button
+          *ngIf="i !== 0"
+          type="button"
+          (click)="removeFormerAddress(i)"
+          class="mt-5"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            class="text-alert-400"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+      </div>
+      <button
+        type="button"
+        (click)="addFormerAddress()"
+        class="flex gap-1 items-center mt-4 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+        >
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M8.69411 3.16699C8.69411 2.75278 8.35832 2.41699 7.94411 2.41699C7.52989 2.41699 7.19411 2.75278 7.19411 3.16699V7.19435H3.16675C2.75253 7.19435 2.41675 7.53014 2.41675 7.94435C2.41675 8.35856 2.75253 8.69435 3.16675 8.69435H7.19411V12.7217C7.19411 13.1359 7.52989 13.4717 7.94411 13.4717C8.35832 13.4717 8.69411 13.1359 8.69411 12.7217V8.69435H12.7214C13.1357 8.69435 13.4714 8.35856 13.4714 7.94435C13.4714 7.53014 13.1357 7.19435 12.7214 7.19435H8.69411V3.16699Z"
+            fill="#0D99FF"
+          />
+        </svg>
+        Add More
+      </button>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2
+      class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2"
+    >
+      5. Is Alleged Incompetent divorced?
+    </h2>
+    <div class="flex gap-3 mb-4">
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isDivorced"
+          formControlName="isDivorced"
+          class="opacity-0 absolute"
+          [value]="true"
+          (change)="onDivorcedChange(true)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          Yes
+        </span>
+      </label>
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isDivorced"
+          formControlName="isDivorced"
+          class="opacity-0 absolute"
+          [value]="false"
+          (change)="onDivorcedChange(false)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          No
+        </span>
+      </label>
+    </div>
+    <div
+      *ngIf="wardInfoForm.get('isDivorced')?.value === true"
+      class="flex flex-col gap-1 relative"
+      style="width: 280px"
+    >
+      <label
+        for="court"
+        class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+        >Select Court <span class="text-alert-400">*</span></label
+      >
+      <select
+        id="court"
+        formControlName="court"
+        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+        [ngClass]="{
+          'border-alert-400':
+            (isSubmitted || wardInfoForm.get('court')?.touched) &&
+            wardInfoForm.get('court')?.invalid
+        }"
+      >
+        <option value="" disabled hidden>Select Court</option>
+        <option *ngFor="let court of courts" [value]="court.iid">
+          {{ court.name }}
+        </option>
+      </select>
+      <div
+        *ngIf="
+          (isSubmitted || wardInfoForm.get('court')?.touched) &&
+          wardInfoForm.get('court')?.invalid
+        "
+        class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+      >
+        *required
+      </div>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2
+      class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2"
+    >
+      6. Are the divorce proceedings pending?
+    </h2>
+    <div class="flex gap-3 mb-4">
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isDivorcePending"
+          formControlName="isDivorcePending"
+          class="opacity-0 absolute"
+          [value]="true"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          Yes
+        </span>
+      </label>
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isDivorcePending"
+          formControlName="isDivorcePending"
+          class="opacity-0 absolute"
+          [value]="false"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          No
+        </span>
+      </label>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2
+      class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2"
+    >
+      7. The time period requested is indefinite, or limited to the following
+      specific time period
+    </h2>
+    <div class="flex items-center gap-9 mb-6">
+      <label class="flex items-center gap-2">
+        <input
+          type="radio"
+          name="timePeriodType"
+          formControlName="timePeriodType"
+          [value]="'indefinite'"
+          class="custom-radio"
+        />
+        <span
+          class="text-[#121B26] font-inter text-[14px] font-normal cursor-pointer"
+          >Indefinite</span
+        >
+      </label>
+      <label class="flex items-center gap-2">
+        <input
+          type="radio"
+          name="timePeriodType"
+          formControlName="timePeriodType"
+          [value]="'limited'"
+          class="custom-radio"
+        />
+        <span
+          class="text-[#121B26] font-inter text-[14px] font-normal cursor-pointer"
+          >Limited</span
+        >
+      </label>
+    </div>
+    <div class="flex flex-wrap gap-5 items-center">
+      <div class="flex flex-col gap-1 relative" style="width: 280px">
+        <label
+          for="fromDate"
+          class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+          >From</label
+        >
+        <mat-form-field class="date-field" appearance="fill">
+          <input
+            matInput
+            readonly
+            [matDatepicker]="fromDatePicker"
+            placeholder="Select Date"
+            formControlName="from"
+            (click)="fromDatePicker.open()"
+            class="cursor-pointer"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="fromDatePicker"
+            (click)="$event.stopPropagation(); fromDatePicker.open()"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #fromDatePicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="flex flex-col gap-1 relative" style="width: 280px">
+        <label
+          for="toDate"
+          class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+          >To</label
+        >
+        <mat-form-field class="date-field" appearance="fill">
+          <input
+            matInput
+            readonly
+            [matDatepicker]="toDatePicker"
+            placeholder="Select Date"
+            formControlName="to"
+            (click)="toDatePicker.open()"
+            class="cursor-pointer"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="toDatePicker"
+            (click)="$event.stopPropagation(); toDatePicker.open()"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #toDatePicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+    <hr class="mt-8 pb-6" />
+    <h2
+      class="flex gap-1 text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4" style="width: 1000px;"
+    >
+      8. <span>Applicant has been charged with, or convicted of, a crime involving
+        theft, physical violence, sexual abuse, alcohol abuse, or substance abuse.
+        If the Applicant has been charged, or convicted, list the date and place
+        of each charge and each conviction</span>
+    </h2>
+    <div class="flex gap-3 mb-4">
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isChargedOrConvicted"
+          formControlName="isChargedOrConvicted"
+          class="opacity-0 absolute"
+          [value]="true"
+          (change)="onChargesOrConvictionsToggleChange(true)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          Yes
+        </span>
+      </label>
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isChargedOrConvicted"
+          formControlName="isChargedOrConvicted"
+          class="opacity-0 absolute"
+          [value]="false"
+          (change)="onChargesOrConvictionsToggleChange(false)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          No
+        </span>
+      </label>
+    </div>
+    <div *ngIf="wardInfoForm.get('isChargedOrConvicted')?.value === true" formArrayName="chargesOrConvictions">
+      <div *ngFor="let charge of chargesOrConvictions.controls; let i = index" [formGroupName]="i" class="flex flex-wrap gap-5 items-center mt-5">
+        <div class="flex flex-col gap-1 relative" style="width: 280px">
+          <label for="chargeOrConviction" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Change/Conviction <span class="text-alert-400">*</span></label>
+          <input id="chargeOrConviction" class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]" placeholder="Enter Change/Conviction" formControlName="chargeOrConviction" type="text" [ngClass]="{'border-alert-400': (isSubmitted || charge.get('chargeOrConviction')?.touched) && charge.get('chargeOrConviction')?.invalid}">
+          <div *ngIf="(isSubmitted || charge.get('chargeOrConviction')?.touched) && charge.get('chargeOrConviction')?.invalid" class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+        </div>
+        <div class="flex flex-col gap-1 relative" style="width: 280px">
+          <label for="date" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Date</label>
+          <mat-form-field class="date-field" appearance="fill">
+            <input matInput readonly [matDatepicker]="datePicker" placeholder="Select Date" formControlName="date" [ngClass]="{'border-alert-400': (isSubmitted || charge.get('date')?.touched) && charge.get('date')?.invalid}" (click)="datePicker.open()" class="cursor-pointer">
+            <mat-datepicker-toggle matSuffix [for]="datePicker" (click)="$event.stopPropagation(); datePicker.open()"></mat-datepicker-toggle>
+            <mat-datepicker #datePicker></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="flex flex-col gap-1 relative" style="width: 580px">
+          <label for="streetAddress" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Street Address <span class="text-alert-400">*</span></label>
+          <input id="streetAddress" class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]" placeholder="Enter Street Address" formControlName="streetAddress" type="text" [ngClass]="{'border-alert-400': (isSubmitted || charge.get('streetAddress')?.touched) && charge.get('streetAddress')?.invalid}">
+          <div *ngIf="(isSubmitted || charge.get('streetAddress')?.touched) && charge.get('streetAddress')?.invalid" class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+        </div>
+        <div class="flex flex-col gap-1 relative" style="width: 280px">
+          <label for="state" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">State <span class="text-alert-400">*</span></label>
+          <app-searchable-dropdown 
+            [items]="states" 
+            [displayKey]="'name'" 
+            [valueKey]="'value'" 
+            [placeholder]="'Select State'" 
+            [isSelected]="chargesOrConvictions.at(i).get('state')?.value || 'OH'"
+            (valueSelected)="onChargesOrConvictionsStateSelect($event, i)" 
+            [ngClass]="{'border-alert-400': (isSubmitted || charge.get('state')?.touched) && charge.get('state')?.invalid}"
+          ></app-searchable-dropdown>
+          <div *ngIf="(isSubmitted || charge.get('state')?.touched) && charge.get('state')?.invalid" class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+        </div>
+        <div class="flex flex-col gap-1 relative" style="width: 280px">
+          <label for="city" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">City <span class="text-alert-400">*</span></label>
+          <input
+            id="city"
+            class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+            [ngClass]="{'border-alert-400': (isSubmitted || charge.get('city')?.touched) && charge.get('city')?.invalid}"
+            placeholder="Enter City"
+            formControlName="city"
+            type="text"
+          />
+          <div *ngIf="(isSubmitted || charge.get('city')?.touched) && charge.get('city')?.invalid" class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+        </div>
+        <div class="flex flex-col gap-1 relative" style="width: 280px">
+            <label
+              for="zipCode"
+              class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+              >Zip Code <span class="text-alert-400">*</span></label
+            >
+            <input
+              id="zipCode"
+              (keydown)="allowOnlyNumbers($event)"
+              maxlength="5"
+              class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+              [ngClass]="{'border-alert-400': (isSubmitted || charge.get('zipCode')?.touched) && charge.get('zipCode')?.invalid}"
+              placeholder="Enter Zip Code"
+              formControlName="zipCode"
+              type="text"
+            />
+            <div *ngIf="(isSubmitted || charge.get('zipCode')?.touched) && charge.get('zipCode')?.invalid" class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+        </div>
+        <div class="flex flex-col gap-1 relative" style="width: 280px">
+            <label
+              for="from"
+              class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+              >From</label
+            >
+            <mat-form-field class="date-field" appearance="fill">
+              <input
+                matInput
+                readonly
+                [matDatepicker]="fromDatePicker"
+                placeholder="Select Date"
+                formControlName="from"
+                (click)="fromDatePicker.open()"
+                class="cursor-pointer"
+              />
+              <mat-datepicker-toggle
+                matSuffix
+                [for]="fromDatePicker"
+                (click)="$event.stopPropagation(); fromDatePicker.open()"
+              ></mat-datepicker-toggle>
+              <mat-datepicker #fromDatePicker></mat-datepicker>
+            </mat-form-field>
+          </div>
+          <div class="flex flex-col gap-1 relative" style="width: 280px">
+            <label
+              for="to"
+              class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+              >To</label
+            >
+            <mat-form-field class="date-field" appearance="fill">
+              <input
+                matInput
+                readonly
+                [matDatepicker]="toDatePicker"
+                placeholder="Select Date"
+                formControlName="to"
+                (click)="toDatePicker.open()"
+                class="cursor-pointer"
+              />
+              <mat-datepicker-toggle
+                matSuffix
+                [for]="toDatePicker"
+                (click)="$event.stopPropagation(); toDatePicker.open()"
+              ></mat-datepicker-toggle>
+              <mat-datepicker #toDatePicker></mat-datepicker>
+            </mat-form-field>
+        </div>
+        <button
+          *ngIf="i !== 0"
+          type="button"
+          (click)="removeChargeOrConviction(i)"
+          class="mt-5"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            class="text-alert-400"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+      </div>
+      <button
+        type="button"
+        (click)="addChargeOrConviction()"
+        class="flex gap-1 items-center mt-4 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+        >
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M8.69411 3.16699C8.69411 2.75278 8.35832 2.41699 7.94411 2.41699C7.52989 2.41699 7.19411 2.75278 7.19411 3.16699V7.19435H3.16675C2.75253 7.19435 2.41675 7.53014 2.41675 7.94435C2.41675 8.35856 2.75253 8.69435 3.16675 8.69435H7.19411V12.7217C7.19411 13.1359 7.52989 13.4717 7.94411 13.4717C8.35832 13.4717 8.69411 13.1359 8.69411 12.7217V8.69435H12.7214C13.1357 8.69435 13.4714 8.35856 13.4714 7.94435C13.4714 7.53014 13.1357 7.19435 12.7214 7.19435H8.69411V3.16699Z"
+            fill="#0D99FF"
+          />
+        </svg>
+        Add More
+      </button>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2">
+      9. Applicant represents that the Prospective Ward had military service
+    </h2>
+    <div class="flex gap-3 mb-4">
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="hasMilitaryService"
+          formControlName="hasMilitaryService"
+          class="opacity-0 absolute"
+          [value]="true"
+          (change)="onMilitaryServiceChange(true)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          Yes
+        </span>
+      </label>
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="hasMilitaryService"
+          formControlName="hasMilitaryService"
+          class="opacity-0 absolute"
+          [value]="false"
+          (change)="onMilitaryServiceChange(false)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          No
+        </span>
+      </label>
+    </div>
+    <div
+      *ngIf="wardInfoForm.get('hasMilitaryService')?.value === true"
+      [formGroupName]="'militaryService'"
+      class="flex flex-wrap gap-5 items-center mt-5"
+    >
+      <div class="flex flex-col gap-1 relative" style="width: 280px">
+        <label
+          for="militaryId"
+          class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+          >Military ID <span class="text-alert-400">*</span></label
+        >
+        <input
+          id="militaryId"
+          class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+          placeholder="Enter Military ID"
+          formControlName="militaryId"
+          type="text"
+          [ngClass]="{
+            'border-alert-400':
+              (isSubmitted || wardInfoForm.get('militaryService.militaryId')?.touched) &&
+              wardInfoForm.get('militaryService.militaryId')?.invalid
+          }"
+        />
+        <div
+          *ngIf="
+            (isSubmitted || wardInfoForm.get('militaryService.militaryId')?.touched) &&
+            wardInfoForm.get('militaryService.militaryId')?.invalid
+          "
+          class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+        >
+          *required
+        </div>
+      </div>
+      <div class="flex flex-col gap-1 relative" style="width: 280px">
+        <label
+          for="branchOfService"
+          class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+          >Branch of Service <span class="text-alert-400">*</span></label
+        >
+        <input
+          id="branchOfService"
+          class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+          placeholder="Enter Branch of Service"
+          formControlName="branchOfService"
+          type="text"
+          [ngClass]="{
+            'border-alert-400':
+              (isSubmitted || wardInfoForm.get('militaryService.branchOfService')?.touched) &&
+              wardInfoForm.get('militaryService.branchOfService')?.invalid
+          }"
+        />
+        <div
+          *ngIf="
+            (isSubmitted || wardInfoForm.get('militaryService.branchOfService')?.touched) &&
+            wardInfoForm.get('militaryService.branchOfService')?.invalid
+          "
+          class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+        >
+          *required
+        </div>
+      </div>
+      <div class="flex flex-col gap-1" style="width: 280px">
+        <label
+          for="startDate"
+          class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+          >Start Date of Services</label
+        >
+        <mat-form-field class="date-field" appearance="fill">
+          <input
+            matInput
+            readonly
+            [matDatepicker]="startDatePicker"
+            placeholder="Select Start Date"
+            formControlName="startDate"
+            (click)="startDatePicker.open()"
+            class="cursor-pointer"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="startDatePicker"
+            (click)="$event.stopPropagation(); startDatePicker.open()"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #startDatePicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="flex flex-col gap-1" style="width: 280px">
+        <label
+          for="endDate"
+          class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+          >End Date of Services</label
+        >
+        <mat-form-field class="date-field" appearance="fill">
+          <input
+            matInput
+            readonly
+            [matDatepicker]="endDatePicker"
+            placeholder="Select End Date"
+            formControlName="endDate"
+            (click)="endDatePicker.open()"
+            class="cursor-pointer"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="endDatePicker"
+            (click)="$event.stopPropagation(); endDatePicker.open()"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #endDatePicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2">
+      10. List the Prospective Ward's prescription and over-the-counter medications
+    </h2>
+    <div class="flex flex-col gap-1 mb-4" style="width: 1000px">
+      <label
+        for="medicationsDescription"
+        class="text-[#121B26] font-inter text-[12px] font-normal"
+        >Description</label
+      >
+      <textarea
+        id="medicationsDescription"
+        formControlName="medicationsDescription"
+        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[100px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+        placeholder="Enter Description"
+        [ngClass]="{
+          'border-alert-400':
+            (isSubmitted || wardInfoForm.get('medicationsDescription')?.touched) &&
+            wardInfoForm.get('medicationsDescription')?.hasError('maxlength')
+        }"
+      ></textarea>
+      <div
+        *ngIf="
+          (isSubmitted || wardInfoForm.get('medicationsDescription')?.touched) &&
+          wardInfoForm.get('medicationsDescription')?.hasError('maxlength')
+        "
+        class="text-alert-400 text-[12px]"
+      >
+        Maximum 1024 characters allowed
+      </div>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2">
+      11. List all public and/or private assistance the Prospective Ward receives (Ex: Medicaid, Medicare, private insurance, SSDI, etc.)
+    </h2>
+    <div formArrayName="assistanceDetails">
+      <div
+        *ngFor="let assistance of assistanceDetails.controls; let i = index"
+        [formGroupName]="i"
+        class="flex items-center gap-3 mb-4"
+      >
+        <div class="flex flex-col gap-1 relative" style="width: 1000px">
+          <label
+            for="description-{{ i }}"
+            class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+            >Description <span class="text-alert-400">*</span></label
+          >
+          <textarea
+            id="description-{{ i }}"
+            class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[100px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+            placeholder="Enter Description"
+            formControlName="description"
+            [ngClass]="{
+              'border-alert-400':
+                (isSubmitted || assistance.get('description')?.touched) &&
+                (assistance.get('description')?.invalid ||
+                  assistance.get('description')?.hasError('maxlength'))
+            }"
+          ></textarea>
+          <div
+            *ngIf="
+              (isSubmitted || assistance.get('description')?.touched) &&
+              assistance.get('description')?.hasError('maxlength')
+            "
+            class="text-alert-400 text-[12px]"
+          >
+            Maximum 1024 characters allowed
+          </div>
+          <div
+            *ngIf="
+              (isSubmitted || assistance.get('description')?.touched) &&
+              assistance.get('description')?.hasError('required')
+            "
+            class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+          >
+            *required
+          </div>
+        </div>
+        <button
+          *ngIf="i !== 0"
+          type="button"
+          (click)="removeAssistanceDetail(i)"
+          class="mt-5"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            class="text-alert-400"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <button
+      type="button"
+      (click)="addAssistanceDetail()"
+      class="flex gap-1 items-center mt-4 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+      >
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M8.69411 3.16699C8.69411 2.75278 8.35832 2.41699 7.94411 2.41699C7.52989 2.41699 7.19411 2.75278 7.19411 3.16699V7.19435H3.16675C2.75253 7.19435 2.41675 7.53014 2.41675 7.94435C2.41675 8.35856 2.75253 8.69435 3.16675 8.69435H7.19411V12.7217C7.19411 13.1359 7.52989 13.4717 7.94411 13.4717C8.35832 13.4717 8.69411 13.1359 8.69411 12.7217V8.69435H12.7214C13.1357 8.69435 13.4714 8.35856 13.4714 7.94435C13.4714 7.53014 13.1357 7.19435 12.7214 7.19435H8.69411V3.16699Z"
+          fill="#0D99FF"
+        />
+      </svg>
+      Add More
+    </button>
+    <hr class="mt-6 pb-6" />
+    <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2">
+      12. Applicant represents that the Prospective Ward has a representative payee. List representative payee information
+    </h2>
+    <div class="flex gap-3 mb-4">
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="hasRepresentativePayee"
+          formControlName="hasRepresentativePayee"
+          class="opacity-0 absolute"
+          [value]="true"
+          (change)="onRepresentativePayeeChange(true)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          Yes
+        </span>
+      </label>
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="hasRepresentativePayee"
+          formControlName="hasRepresentativePayee"
+          class="opacity-0 absolute"
+          [value]="false"
+          (change)="onRepresentativePayeeChange(false)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          No
+        </span>
+      </label>
+    </div>
+    <div
+      *ngIf="wardInfoForm.get('hasRepresentativePayee')?.value === true"
+      formArrayName="representativePayees"
+    >
+      <div
+        *ngFor="let payee of representativePayees.controls; let i = index"
+        [formGroupName]="i"
+        class="flex items-center gap-3 mb-4"
+      >
+        <div class="flex flex-col gap-1 relative" style="width: 280px">
+          <label
+            for="payeeName"
+            class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+            >Name <span class="text-alert-400">*</span></label
+          >
+          <input
+            id="payeeName"
+            class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+            placeholder="Enter Name"
+            formControlName="name"
+            [ngClass]="{
+              'border-alert-400':
+                (isSubmitted || payee.get('name')?.touched) &&
+                payee.get('name')?.invalid
+            }"
+          />
+          <div
+            *ngIf="
+              (isSubmitted || payee.get('name')?.touched) &&
+              payee.get('name')?.invalid
+            "
+            class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+          >
+            *required
+          </div>
+        </div>
+        <button
+          *ngIf="i !== 0"
+          type="button"
+          (click)="removeRepresentativePayee(i)"
+          class="mt-5"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            class="text-alert-400"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+      </div>
+      <button
+        type="button"
+        (click)="addRepresentativePayee()"
+        class="flex gap-1 items-center mt-4 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+        >
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M8.69411 3.16699C8.69411 2.75278 8.35832 2.41699 7.94411 2.41699C7.52989 2.41699 7.19411 2.75278 7.19411 3.16699V7.19435H3.16675C2.75253 7.19435 2.41675 7.53014 2.41675 7.94435C2.41675 8.35856 2.75253 8.69435 3.16675 8.69435H7.19411V12.7217C7.19411 13.1359 7.52989 13.4717 7.94411 13.4717C8.35832 13.4717 8.69411 13.1359 8.69411 12.7217V8.69435H12.7214C13.1357 8.69435 13.4714 8.35856 13.4714 7.94435C13.4714 7.53014 13.1357 7.19435 12.7214 7.19435H8.69411V3.16699Z"
+          fill="#0D99FF"
+        />
+      </svg>
+      Add More
+    </button>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2">
+      13. Applicant represents that a guardian has been nominated in writing, in a Will, or in a Power of Attorney. The nominated person is
+    </h2>
+    <div class="flex gap-3 mb-4">
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="hasNominatedGuardian"
+          formControlName="hasNominatedGuardian"
+          class="opacity-0 absolute"
+          [value]="true"
+          (change)="onNominatedGuardianChange(true)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          Yes
+        </span>
+      </label>
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="hasNominatedGuardian"
+          formControlName="hasNominatedGuardian"
+          class="opacity-0 absolute"
+          [value]="false"
+          (change)="onNominatedGuardianChange(false)"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          No
+        </span>
+      </label>
+    </div>
+    <div *ngIf="wardInfoForm.get('hasNominatedGuardian')?.value === true" class="flex flex-col gap-1 relative" style="width: 280px">
+      <label
+        for="nominatedBeneficiary"
+        class="text-[#121B26] font-inter text-[12px] font-normal leading-5"
+        >Beneficiary <span class="text-alert-400">*</span></label
+      >
+      <select
+        id="nominatedBeneficiary"
+        formControlName="nominatedBeneficiary"
+        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+        [ngClass]="{
+          'border-alert-400':
+            (isSubmitted || wardInfoForm.get('nominatedBeneficiary')?.touched) &&
+            wardInfoForm.get('nominatedBeneficiary')?.invalid
+        }"
+      >
+        <option value="" hidden selected>Select Beneficiary</option>
+        <option *ngFor="let beneficiary of beneficiaries" [value]="beneficiary.value">
+          {{ beneficiary.label }}
+        </option>
+      </select>
+      <div
+        *ngIf="
+          (isSubmitted || wardInfoForm.get('nominatedBeneficiary')?.touched) &&
+          wardInfoForm.get('nominatedBeneficiary')?.invalid
+        "
+        class="text-alert-400 text-[12px] absolute bottom-[-18px]"
+      >
+        *required
+      </div>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2">
+      14. A copy of the document which nominates the guardian is attached.
+    </h2>
+    <div class="flex gap-3 mb-4">
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isDocumentAttached"
+          formControlName="isDocumentAttached"
+          class="opacity-0 absolute"
+          [value]="true"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          Yes
+        </span>
+      </label>
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isDocumentAttached"
+          formControlName="isDocumentAttached"
+          class="opacity-0 absolute"
+          [value]="false"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          No
+        </span>
+      </label>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2 class="flex gap-1 text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2" style="width: 1000px;">
+      15. <span>Applicant represents that the address provided below is the Applicant's permanent address and acknowledges the requirement that the Court be notified of any change of address. Removal may result from failure to comply with this requirement.</span>
+    </h2>
+    <div class="flex gap-3 mb-4">
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isPermanentAddressAcknowledged"
+          formControlName="isPermanentAddressAcknowledged"
+          class="opacity-0 absolute"
+          [value]="true"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          Yes
+        </span>
+      </label>
+      <label class="ts-card-radio relative">
+        <input
+          type="radio"
+          name="isPermanentAddressAcknowledged"
+          formControlName="isPermanentAddressAcknowledged"
+          class="opacity-0 absolute"
+          [value]="false"
+        />
+        <span
+          class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium"
+        >
+          <span
+            class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"
+          ></span>
+          No
+        </span>
+      </label>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-2">
+      16. If limited guardianship is applied for, the limited powers requested are
+    </h2>
+    <div class="flex flex-col gap-1 mb-4" style="width: 1000px">
+      <label
+        for="limitedPowersDescription"
+        class="text-[#121B26] font-inter text-[12px] font-normal"
+        >Description</label
+      >
+      <textarea
+        id="limitedPowersDescription"
+        formControlName="limitedPowersDescription"
+        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[100px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+        placeholder="Enter Description"
+        [ngClass]="{
+          'border-alert-400':
+            (isSubmitted || wardInfoForm.get('limitedPowersDescription')?.touched) &&
+            wardInfoForm.get('limitedPowersDescription')?.hasError('maxlength')
+        }"
+      ></textarea>
+      <div
+        *ngIf="
+          (isSubmitted || wardInfoForm.get('limitedPowersDescription')?.touched) &&
+          wardInfoForm.get('limitedPowersDescription')?.hasError('maxlength')
+        "
+        class="text-alert-400 text-[12px]"
+      >
+        Maximum 1024 characters allowed
+      </div>
+    </div>
+    <hr class="mt-8">
+    <div class="flex gap-3 justify-end mt-6">
+      <button
+        (click)="onBack()"
+        class="flex items-center text-[#121B26] font-inter text-[14px] font-medium h-[36px] px-3 py-2 rounded-md border border-[#CDD0D3] bg-white back-btn"
+      >
+        Back
+      </button>
+      <button
+        (click)="onSubmit()"
+        class="text-white font-inter text-[14px] font-medium h-[36px] px-3 py-2 rounded-md bg-blue save-btn"
+      >
+        Save & Next
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,10 @@
+{
+  "environmentName": "Development",
+  "backendUrl": "https://localhost",
+  "webApiKey": null,
+  "apiGateWayUrl": "https://kps-dev-apigateway.taazaahost.com/graphql/",
+  "openingSurveyUrl": "",
+  "clientId": "588c4b4b-42e8-498e-b237-f538644aa40c",
+  "tenantId": "7ce903ed-7887-4fcb-a13d-979254948e6b",
+  "remotejs": ""
+}

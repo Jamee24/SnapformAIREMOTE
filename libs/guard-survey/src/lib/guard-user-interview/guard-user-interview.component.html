@@ -1,0 +1,170 @@
+<div class="py-8 px-6 guard-user-interview">
+  <form [formGroup]="userInterviewForm">
+    <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4">1. Motion to Expedite Hearing Reasons</h2>
+    <div class="flex gap-3 mb-4">
+      <label class="ts-card-radio relative">
+        <input type="radio" name="isMotionToExpediteHearing" formControlName="isMotionToExpediteHearing" class="opacity-0 absolute" [value]="true" (change)="onMotionToExpediteChange(true)" />
+        <span class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+          <span class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+          Yes
+        </span>
+      </label>
+      <label class="ts-card-radio relative">
+        <input type="radio" name="isMotionToExpediteHearing" formControlName="isMotionToExpediteHearing" class="opacity-0 absolute" [value]="false" (change)="onMotionToExpediteChange(false)" />
+        <span class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+          <span class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+          No
+        </span>
+      </label>
+    </div>
+    <div *ngIf="userInterviewForm.get('isMotionToExpediteHearing')?.value" class="flex flex-col gap-4">
+      <div class="flex gap-4">
+        <div class="flex flex-col gap-1" style="width: 280px;">
+          <label for="expediteHearingDate" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Select Date <span class="text-alert-400">*</span></label>
+          <mat-form-field class="expedite-date-field" appearance="fill" [ngClass]="{'error-border': (isSubmitted || userInterviewForm.get('expediteHearingDate')?.touched) && userInterviewForm.get('expediteHearingDate')?.invalid}">
+            <input matInput readonly [matDatepicker]="expediteDatePicker" placeholder="Select Date" formControlName="expediteHearingDate" (click)="expediteDatePicker.open()" class="cursor-pointer"/>
+            <mat-datepicker-toggle matSuffix [for]="expediteDatePicker" (click)="$event.stopPropagation(); expediteDatePicker.open()"></mat-datepicker-toggle>
+            <mat-datepicker #expediteDatePicker></mat-datepicker>
+          </mat-form-field>
+          <div *ngIf="(isSubmitted || userInterviewForm.get('expediteHearingDate')?.touched) && userInterviewForm.get('expediteHearingDate')?.invalid" class="text-alert-400 text-[12px]">*required</div>
+        </div>
+        <div class="flex flex-col gap-1" style="width: 280px;">
+          <label for="expediteHearingTime" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Select Time <span class="text-alert-400">*</span></label>
+          <div class="relative">
+            <span class="time-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_13313_323454)">
+                  <path d="M10.0003 18.3337C14.6027 18.3337 18.3337 14.6027 18.3337 10.0003C18.3337 5.39795 14.6027 1.66699 10.0003 1.66699C5.39795 1.66699 1.66699 5.39795 1.66699 10.0003C1.66699 14.6027 4.50833 18.3337 8.00033 18.3337Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M10 5V10L13.3333 11.6667" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <defs>
+                  <clipPath id="clip0_13313_323454">
+                    <rect width="20" height="20" fill="white"/>
+                  </clipPath>
+                </defs>
+              </svg>
+            </span>
+            <input matInput readonly [ngxTimepicker]="timePicker" formControlName="expediteHearingTime" placeholder="Select Time" class="w-full outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]" [ngClass]="{'border-alert-400': (isSubmitted || userInterviewForm.get('expediteHearingTime')?.touched) && userInterviewForm.get('expediteHearingTime')?.invalid}">
+          </div>
+          <ngx-material-timepicker #timePicker></ngx-material-timepicker>
+          <div *ngIf="(isSubmitted || userInterviewForm.get('expediteHearingTime')?.touched) && userInterviewForm.get('expediteHearingTime')?.invalid" class="text-alert-400 text-[12px]">*required</div>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1 relative" style="width: 580px;">
+        <textarea rows="3" id="expediteHearingDescription" formControlName="expediteHearingDescription" class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border border-[#CDD0D3] bg-white h-[100px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]" placeholder="Enter Reason" [ngClass]="{'border-alert-400': (isSubmitted || userInterviewForm.get('expediteHearingDescription')?.touched) && userInterviewForm.get('expediteHearingDescription')?.invalid}"></textarea>
+        <div *ngIf="(isSubmitted || userInterviewForm.get('expediteHearingDescription')?.touched) && userInterviewForm.get('expediteHearingDescription')?.invalid" class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+      </div>
+    </div>
+    <hr class="mt-6 pb-6" />
+    <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4">2. Waiver of notice and consent for adult guardianship</h2>
+    <div class="flex gap-3 mb-4">
+      <label class="ts-card-radio relative">
+        <input type="radio" name="anyWaiverOfNoticeAndConsentPerson" formControlName="anyWaiverOfNoticeAndConsentPerson" class="opacity-0 absolute" [value]="true" (change)="onWaiverOfNoticeAndConsentChange(true)" />
+        <span class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+          <span class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+          Yes
+        </span>
+      </label>
+      <label class="ts-card-radio relative">
+        <input type="radio" name="anyWaiverOfNoticeAndConsentPerson" formControlName="anyWaiverOfNoticeAndConsentPerson" class="opacity-0 absolute" [value]="false" (change)="onWaiverOfNoticeAndConsentChange(false)" />
+        <span class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+          <span class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+          No
+        </span>
+      </label>
+    </div>
+    <div *ngIf="userInterviewForm.get('anyWaiverOfNoticeAndConsentPerson')?.value" class="flex gap-4">
+      <div class="flex flex-col gap-1" style="width: 570px;">
+        <label for="consentPersons" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Consent <span class="text-alert-400">*</span></label>
+        <mat-form-field class="consent-persons-field" style="width: 570px" [ngClass]="{
+          'error-border': (isSubmitted || userInterviewForm.get('consentPersons')?.touched) && userInterviewForm.get('consentPersons')?.invalid
+        }">
+          <mat-select formControlName="consentPersons" multiple placeholder="Select Beneficiaries">
+            <mat-select-trigger>
+              <div class="fieldWrapper">
+                <span class="chipWrapper" *ngFor="let val of userInterviewForm.get('consentPersons')?.value.slice(0, 2)">
+                  {{ getConsentDisplay(val) }}
+                  <button class="crossIconWrapper" (click)="removeConsent(val)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M12 4L4 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </span>
+                <span *ngIf="(userInterviewForm.get('consentPersons')?.value.length || 0) > 2" class="example-additional-selection text-sm">
+                  +{{ (userInterviewForm.get('consentPersons')?.value.length || 0) - 2 }} {{ (userInterviewForm.get('consentPersons')?.value.length || 0) === 3 ? 'other' : 'others' }}
+                </span>
+              </div>
+            </mat-select-trigger>
+            <mat-option *ngFor="let option of dummyArray" [value]="option.value">
+              <mat-pseudo-checkbox [ngClass]="{
+                'mat-pseudo-checkbox-checked': userInterviewForm.get('consentPersons')?.value.includes(option.value)
+              }"></mat-pseudo-checkbox>
+              {{ option.display }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <div *ngIf="(isSubmitted || userInterviewForm.get('consentPersons')?.touched) && userInterviewForm.get('consentPersons')?.invalid" class="text-alert-400 text-xs mt-1 !bottom-[-18px]">
+          <span>*required</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1" style="width: 570px;">
+        <label for="noticePersons" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Notice <span class="text-alert-400">*</span></label>
+        <mat-form-field style="width: 570px" [ngClass]="{
+          'error-border': (isSubmitted || userInterviewForm.get('noticePersons')?.touched) && userInterviewForm.get('noticePersons')?.invalid
+        }">
+          <mat-select formControlName="noticePersons" multiple placeholder="Select Beneficiaries">
+            <mat-select-trigger>
+              <div class="fieldWrapper customField">
+                <span class="chipWrapper" *ngFor="let val of userInterviewForm.get('noticePersons')?.value.slice(0, 2)">
+                  {{ getNoticeDisplay(val) }}
+                  <button class="crossIconWrapper" (click)="removeNotice(val)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M12 4L4 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </span>
+                <span *ngIf="(userInterviewForm.get('noticePersons')?.value.length || 0) > 2" class="example-additional-selection text-sm">
+                  +{{ (userInterviewForm.get('noticePersons')?.value.length || 0) - 2 }} {{ (userInterviewForm.get('noticePersons')?.value.length || 0) === 3 ? 'other' : 'others' }}
+                </span>
+              </div>
+            </mat-select-trigger>
+            <mat-option *ngFor="let option of dummyArray2" [value]="option.value">
+              <mat-pseudo-checkbox [ngClass]="{
+                'mat-pseudo-checkbox-checked': userInterviewForm.get('noticePersons')?.value.includes(option.value)
+              }"></mat-pseudo-checkbox>
+                {{ option.display }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <div *ngIf="(isSubmitted || userInterviewForm.get('noticePersons')?.touched) && userInterviewForm.get('noticePersons')?.invalid" class="text-alert-400 text-xs mt-1 !bottom-[-18px]">
+          <span>*required</span>
+        </div>
+      </div>
+    </div>
+    <hr class="mt-6 pb-6">
+    <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4">3. The nominated person's contact information is listed on Form 15.0 - Next of Kin.</h2>
+    <div class="flex gap-3 mb-4">
+      <label class="ts-card-radio relative">
+        <input type="radio" name="isNominatedPersonListedOn150" formControlName="isNominatedPersonListedOn150" class="opacity-0 absolute" [value]="true" />
+        <span class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+          <span class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+          Yes
+        </span>
+      </label>
+      <label class="ts-card-radio relative">
+        <input type="radio" name="isNominatedPersonListedOn150" formControlName="isNominatedPersonListedOn150" class="opacity-0 absolute" [value]="false" />
+        <span class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+          <span class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+          No
+        </span>
+      </label>
+    </div>
+    <hr class="mt-8">
+    <div class="flex gap-3 justify-end mt-6">
+      <button (click)="onBack()" class="flex items-center text-[#121B26] font-inter text-[14px] font-medium h-[36px] px-3 py-2 rounded-md border border-[#CDD0D3] bg-white back-btn">Back</button>
+      <button (click)="onSubmit()" class="text-white font-inter text-[14px] font-medium h-[36px] px-3 py-2 rounded-md bg-blue save-btn">Submit</button>
+    </div>
+  </form>
+</div>

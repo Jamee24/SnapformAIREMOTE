@@ -1,0 +1,117 @@
+.t-header {
+  width: 180px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px;
+  background-color: #e1e3e5;
+}
+
+.dateIcon {
+  position: absolute;
+  bottom: 33px;
+  right: 12px;
+  cursor: pointer;
+}
+
+.text-color-add {
+  color: #0d99ff;
+  font-family: Inter;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.customSelect {
+  background-repeat: no-repeat;
+  background-image: url('../../../../../src/assets/images/brand/chevronDown.png');
+  background-position-x: 90%;
+  background-position-y: 50%;
+  -webkit-appearance: none;
+  appearance: none;
+  background-size: 14px;
+}
+
+.customSelect * {
+  background: inherit;
+}
+
+.spacingTd {
+  padding: 0 3px;
+}
+
+input,
+select {
+  max-width: 100%;
+}
+
+.hasInputSelect {
+  position: relative;
+  overflow: hidden;
+  max-width: 160px;
+  display: flex;
+}
+
+.hasInputSelect__hasInput {
+  width: calc(100% - 60px);
+}
+
+.hasInputSelect__hasSelect {
+  width: 60px;
+}
+
+.dateIcon svg {
+  position: absolute;
+  top: 50%;
+  right: 50%;
+}
+
+.red-border {
+  border-radius: 10px !important;
+  border: 1px solid red !important;
+}
+
+.pl-50 {
+  padding-left: 50px;
+}
+.customHover {
+  border: 1px solid #cdd0d3;
+  transition: all ease-in-out 0.1s;
+}
+
+.customHover:hover {
+  border: 1px solid #0d99ff;
+}
+
+.customHover:focus {
+  border: 2px solid #0d99ff !important;
+}
+
+@media (max-width: 1024px) {
+  .custom-box > div {
+    flex: 0 1 32%;
+  }
+  .custom-list ul {
+    justify-content: flex-start;
+  }
+}
+
+button.inline-flex.gap-\[10px\].items-center.justify-center.text-primary-400.ng-star-inserted.disabled-btn {
+  background-color: #e5e7eb !important;
+  color: #a1a1aa;
+  cursor: not-allowed;
+  pointer-events: none;
+  border-color: #e5e7eb;
+  opacity: 0.7;
+}
+
+button.inline-flex.gap-\[10px\].items-center.justify-center.text-primary-400.ng-star-inserted.text-gray-400 {
+  --tw-text-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-text-opacity));
+}
+
+.text-primary-400 {
+  --tw-text-opacity: 1;
+  color: rgb(13 153 255 / var(--tw-text-opacity));
+}

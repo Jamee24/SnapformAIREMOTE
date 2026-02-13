@@ -1,0 +1,10 @@
+{
+  "environmentName": "PRODUCTION",
+  "backendUrl": "https://localhost",
+  "webApiKey": null,
+  "apiGateWayUrl": "https://public-api.snapformai.com/graphql/",
+  "openingSurveyUrl": "",
+  "clientId": "491fcf1a-cd78-46ea-9890-992ef5fb74bc",
+  "tenantId": "7315d587-1845-43d6-a7d2-2c51c11bcd98",
+  "remotejs": ""
+}

@@ -1,0 +1,379 @@
+
+
+.deleteIcon svg {
+    color: red;
+  }
+  
+  
+  .customHover{
+    border: 1px solid #CDD0D3;
+    transition: all ease-in-out 0.1s;
+  }
+  
+  .customHover:hover{
+     border: 1px solid #0D99FF;
+  }
+  
+  .customHover:focus{
+    border: 2px solid #0D99FF !important;
+  }
+  
+  .red-border {
+    border: 1px solid red !important;
+    border-radius: 6px !important;
+  }
+
+  .textAreaBox{
+    width: 100%;
+    margin-top: 12px;
+  }
+
+
+.textAreaBox textarea{
+  width: 100%;
+  border: 1px solid  #CDD0D3;
+  border-radius: 8px;
+  padding: 6px 12px 36px 12px;
+  resize: none;
+  height: 70px;
+  outline: none;
+  &:hover{
+    border: 1px solid #0D99FF;
+  }
+}
+
+
+.textColor{
+  color: #6D7B90 !important;
+}
+
+
+.uploadWrapper{
+  width: 100%;
+}
+
+.uploadedImageWrapper{
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+}
+
+.uploadedBox{
+  position: relative;
+}
+
+.uploadedBox svg{
+  position: absolute;
+  right: -7px;
+  top: -8px;
+}
+
+.spacingTd{
+  width: 100%;
+  max-width: 230px;
+}
+
+
+.buttonBorder{
+  position: relative;
+}
+
+
+.buttonBorder:after{
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 20px;
+  background-color: #E1E3E5;
+  right: -15px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+}
+
+
+.dollar{
+    position: absolute;
+    left: 15px;
+    top: 13px;
+}
+
+.paddingLeftInput{
+    padding-left: 40px;
+}
+
+.uploadDiscription{
+  color: #6D7B90;
+  font-size: 10px;
+  font-weight: 400;
+  font-family: "Inter", sans-serif;
+
+}
+
+.browseTitle{
+  font-family: "Inter", sans-serif;
+}
+
+.borderTotalLine{
+   border-top: 1px solid #CDD0D3;
+   border-bottom: 1px solid #CDD0D3;
+   padding: 8px 12px;
+}
+
+
+.totalText{
+  font-size: 14px;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  color: #6D7B90;
+  text-align: right;
+}
+
+.totalText span{
+  color: #121B26;
+}
+
+
+// =====================================Customization of mat field================
+ 
+
+.matInput  ::ng-deep .mat-mdc-option:focus.mdc-list-item, .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+      border-radius: 10px !important;
+      background: var(--Border-Border-2, #E1E3E5) !important;
+    }
+
+.matInput  ::ng-deep  .mat-mdc-option:focus.mdc-list-item:hover{
+      border-radius: 10px !important;
+
+    }
+
+.matInput   ::ng-deep  .mat-mdc-option{
+      margin: 10px !important;
+    }
+.matInput  ::ng-deep  .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+      background-color: var(--mat-option-hover-state-layer-color);
+      border-radius: 10px  !important;
+    }
+
+.matInput  ::ng-deep  .mdc-list-item--selected{
+      background: var(--Colors-Primary-50, #F1F9FF) !important;
+      border-radius: 10px !important;
+
+    }
+
+
+.matInput  ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+      background-color: #fff !important;
+     
+  }
+
+
+  .matInput  ::ng-deep .mat-mdc-optgroup-label .mdc-list-item__primary-text{
+    color: #6D7B90 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+  }
+
+  ::ng-deep  .mat-mdc-option  .mdc-list-item__primary-text{
+     font-size: 12px !important;
+     font-weight: 500 !important;
+     color: #2E4360 !important;
+  }
+
+  .matInput ::ng-deep  .mat-pseudo-checkbox{
+  display: none !important;
+ }
+
+
+ .matInput  ::ng-deep  .mat-mdc-form-field:hover {
+      background-color: #fff  !important;
+  }
+
+  .matInput  ::ng-deep .mat-mdc-form-field{
+  width: 100% !important;
+  height: 44px !important;
+}
+
+.matInput  ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before {
+   border: none !important;
+}
+
+  .matInput {  
+  border: 1px solid #CDD0D3 !important;
+  width: 100% !important;
+  max-width: 230px !important;
+  height: 46px !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  
+ }
+
+
+  .matInput:hover{
+  border: 1px solid #0D99FF !important;
+
+ }
+
+ .matInput  ::ng-deep .mat-mdc-select-trigger {
+  top: -6px !important;
+ }
+
+
+ .matInput:focus{
+  border: 2px solid #0D99FF !important;
+ }
+
+
+ .matInput  ::ng-deep  .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  border: none !important;
+ }
+
+
+//  ::ng-deep   .matInput .mat-mdc-text-field-wrapper:hover{
+//   border: 1px solid #0D99FF !important;
+
+//  }
+//  ::ng-deep .matInput  .mat-mdc-text-field-wrapper:focus{  
+//   border: 2px solid #0D99FF !important;
+//  }
+
+ 
+
+.matInput   ::ng-deep   .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::after {
+  border-bottom: unset !important;
+  visibility: hidden !important;
+}
+
+.matInput  ::ng-deep  .mat-mdc-form-field-subscript-wrapper{
+  display: none !important;
+}
+
+.matInput  ::ng-deep   .mdc-text-field--no-label:not(.mdc-text-field--outlined):not(.mdc-text-field--textarea) .mat-mdc-form-field-infix {
+  // padding-top: 11px !important;
+  padding-bottom: 18px !important;
+}
+
+.matInput   ::ng-deep .matInput .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
+  // padding-top: 11px !important;
+  padding-bottom: 18px !important;
+}
+
+
+.matInput ::ng-deep  .mat-mdc-select-value-text {
+  font-size: 14px !important;
+  color: #6D7B90 !important;
+}
+
+.matInput  ::ng-deep  .mdc-text-field--filled {
+  border-bottom-right-radius: 4px !important;
+  border-bottom-left-radius: 4px  !important;
+}
+
+.matInput  ::ng-deep   .mat-mdc-form-field-focus-overlay {
+  background-color: transparent;
+}
+
+.matInput ::ng-deep  .mat-mdc-optgroup{
+  padding: 8px !important;
+  display: block !important;
+}
+
+
+.matInput  ::ng-deep  .mat-mdc-optgroup-label{
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #6D7B90 !important;
+  font-family: "Inter", sans-serif !important; 
+  min-height: 32px !important;
+}
+
+.matInput   ::ng-deep   .mdc-list-item__primary-text{
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #2E4360 !important;
+  font-family: "Inter", sans-serif !important; 
+}
+
+.matInput  ::ng-deep .mat-mdc-option {
+  min-height: 32px !important;
+}
+
+
+.matInput  ::ng-deep   .mat-mdc-select-placeholder {
+  color: #2E4360 !important;
+  font-size: 14px !important;
+}
+
+.selectInput{
+  width: 100%;
+  max-width: 260px;
+}
+
+
+.fiduciaryAccountWrapper{
+   display: flex;
+   align-items: center;
+   justify-content: flex-start;
+   gap: 20px;
+}
+
+.accountTypeWrapper{
+  width: 100%;
+  max-width: 260px;
+}
+
+.serveFromWrapper{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 380px;
+}
+
+
+.serveToWrapper{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.serveFromWrapperSecond{
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.serveToWrapperSecond{
+  width: 100%;
+  max-width: 290px;
+  display: flex;
+  align-items: center;
+  gap: 10px;}
+  
+.borderBottom {
+    width: 100%;
+    border-bottom: 1px solid #CDD0D3;
+    max-width:200px
+}
+.borderBottomElevean{
+    width:100%;
+    max-width:187px;
+    border-bottom: 1px solid #CDD0D3;
+
+}
+
+.divGap{
+  gap: 20px;
+}
+
+option:disabled,
+.custom-disabled-option {
+    color: #a3a3a3 !important; /* Light gray text */
+    background-color: #f5f5f5 !important; /* Optional: light gray background */
+    cursor: not-allowed;
+}

@@ -1,0 +1,79 @@
+<label (keydown)="handleKeyDown($event)" *ngIf="attachmentList.length < 20" (drop)="onFilesDropped($event)" (dragover)="onDragOver($event)" class="relative bg-white rounded-lg border-2 border-dashed border-neutral-300 p-5 flex items-center justify-center text-center cursor-pointer">
+    <input #fileInput #myFileInput type="file" (drop)="onFilesDropped($event)" (dragover)="onDragOver($event)" (change)="selectFile($event)" hidden multiple="multiple" accept="{{format}}">
+    <div class="flex gap-6">
+        <span class="mx-auto block w-[43px]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="43" height="42" viewBox="0 0 43 42" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M6.90234 0C3.58864 0 0.902344 2.68629 0.902344 6V36C0.902344 39.3137 3.58863 42 6.90234 42H28.8254C32.1391 42 34.8254 39.3137 34.8254 36V12.9231L21.9023 0H6.90234Z"
+                      fill="#EFF0F1" />
+                <rect x="5.44141" y="16.5673" width="10" height="2.5" rx="1.25" fill="#CDD0D3" />
+                <rect x="5.44141" y="21.5673" width="20" height="2.5" rx="1.25" fill="#CDD0D3" />
+                <rect x="5.44141" y="26.5673" width="20" height="2.5" rx="1.25" fill="#CDD0D3" />
+                <path d="M34.8239 42C38.8386 42 42.0931 38.7454 42.0931 34.7308C42.0931 30.7161 38.8386 27.4615 34.8239 27.4615C30.8092 27.4615 27.5547 30.7161 27.5547 34.7308C27.5547 38.7454 30.8092 42 34.8239 42Z"
+                      fill="#0D99FF" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M35.4224 35.5962C35.4224 35.9276 35.1538 36.1962 34.8224 36.1962C34.491 36.1962 34.2224 35.9276 34.2224 35.5962V33.0602L33.8717 33.4379C33.6462 33.6807 33.2666 33.6948 33.0237 33.4693C32.7809 33.2438 32.7669 32.8642 32.9923 32.6214L34.3827 31.124C34.4963 31.0018 34.6556 30.9323 34.8224 30.9323C34.9893 30.9323 35.1486 31.0018 35.2621 31.124L36.6524 32.6214C36.8779 32.8642 36.8638 33.2439 36.621 33.4693C36.3781 33.6948 35.9985 33.6807 35.773 33.4379L35.4224 33.0603V35.5962ZM32.3211 35.8106C32.3211 35.4792 32.0525 35.2106 31.7211 35.2106C31.3897 35.2106 31.1211 35.4792 31.1211 35.8106V36.4524C31.1211 37.4923 31.9644 38.3356 33.0044 38.3356H36.6407C37.6806 38.3356 38.5239 37.4923 38.5239 36.4524V35.8106C38.5239 35.4792 38.2553 35.2106 37.9239 35.2106C37.5926 35.2106 37.3239 35.4792 37.3239 35.8106V36.4524C37.3239 36.8296 37.0179 37.1356 36.6407 37.1356H33.0044C32.6271 37.1356 32.3211 36.8296 32.3211 36.4524V35.8106Z"
+                      fill="white" />
+                <path d="M21.9023 0L28.3639 6.46154L34.8254 12.9231H28.4023C24.8125 12.9231 21.9023 10.0129 21.9023 6.42308V0Z" fill="#CDD0D3" />
+            </svg>
+        </span>
+        <div class="flex flex-col items-start gap-1">
+            <ng-container *ngIf="fromGuardianship; else probateFileHeading">
+                <h6 class="text-[14px] font-medium text-[#0D99FF]">Browse</h6>
+            </ng-container>
+            <ng-template #probateFileHeading>
+                <h6 class="text-[14px] font-medium mb-3" *ngIf="(documentType!=='VehicleType' && documentType!=='RealEstateType')">
+                    <span class="text-[14px] font-[600] text-[#0D99FF]">Browse </span>
+                    or Drag & Drop File
+                </h6>
+                <h6 class="text-[14px] font-medium mb-3" *ngIf="documentType==='VehicleType'">
+                    <span class="text-[14px] font-[600] text-[#0D99FF]">Browse </span>
+                    or Drag & Drop Titles and Evaluation Report
+                </h6>
+                <h6 class="text-[14px] font-medium mb-3" *ngIf="documentType==='RealEstateType'">
+                    <span class="text-[14px] font-[600] text-[#0D99FF]">Browse </span>
+                    or Drag & Drop File including Deeds and Auditor Reports
+                </h6>
+            </ng-template>
+            <ng-container *ngIf="fromGuardianship; else probateFileText">
+                <p class="text-[#6D7B90] font-inter text-[12px] font-normal">Upload | Supported Formates JPEG, PNG, PDF, Word, Excel | Max file size is 50MB</p>
+            </ng-container>
+            <ng-template #probateFileText>
+                <p class="text-center text-slate-500 text-[10px] font-normal capitalize leading-none mb-1">
+                    <b>Drag & drop single file here, or click to Browse</b>
+                </p>
+                <p class="text-center text-slate-500 text-[10px] font-normal capitalize leading-none mb-1">Supported Formats JPEG, PNG, PDF, Word</p>
+                <p class="text-center text-slate-500 text-[10px] font-normal leading-none">Max file size is 50MB</p>
+            </ng-template>
+        </div>
+    </div>
+</label>
+
+
+<label *ngIf="attachmentList.length==20" class="relative bg-white rounded-[10px] border-2 border-dashed border-neutral-300 p-7 flex items-center justify-center text-center cursor-pointer">
+    <span style="color:red"><b>*Note:-- You can upload a maximum of 20 files.</b></span>
+    <input hidden multiple="multiple" accept="{{format}}">
+    <div>
+        <span class="mx-auto block w-[43px] mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="43" height="42" viewBox="0 0 43 42" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M6.90234 0C3.58864 0 0.902344 2.68629 0.902344 6V36C0.902344 39.3137 3.58863 42 6.90234 42H28.8254C32.1391 42 34.8254 39.3137 34.8254 36V12.9231L21.9023 0H6.90234Z"
+                      fill="#EFF0F1" />
+                <rect x="5.44141" y="16.5673" width="10" height="2.5" rx="1.25" fill="#CDD0D3" />
+                <rect x="5.44141" y="21.5673" width="20" height="2.5" rx="1.25" fill="#CDD0D3" />
+                <rect x="5.44141" y="26.5673" width="20" height="2.5" rx="1.25" fill="#CDD0D3" />
+                <path d="M34.8239 42C38.8386 42 42.0931 38.7454 42.0931 34.7308C42.0931 30.7161 38.8386 27.4615 34.8239 27.4615C30.8092 27.4615 27.5547 30.7161 27.5547 34.7308C27.5547 38.7454 30.8092 42 34.8239 42Z"
+                      fill="#0D99FF" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M35.4224 35.5962C35.4224 35.9276 35.1538 36.1962 34.8224 36.1962C34.491 36.1962 34.2224 35.9276 34.2224 35.5962V33.0602L33.8717 33.4379C33.6462 33.6807 33.2666 33.6948 33.0237 33.4693C32.7809 33.2438 32.7669 32.8642 32.9923 32.6214L34.3827 31.124C34.4963 31.0018 34.6556 30.9323 34.8224 30.9323C34.9893 30.9323 35.1486 31.0018 35.2621 31.124L36.6524 32.6214C36.8779 32.8642 36.8638 33.2439 36.621 33.4693C36.3781 33.6948 35.9985 33.6807 35.773 33.4379L35.4224 33.0603V35.5962ZM32.3211 35.8106C32.3211 35.4792 32.0525 35.2106 31.7211 35.2106C31.3897 35.2106 31.1211 35.4792 31.1211 35.8106V36.4524C31.1211 37.4923 31.9644 38.3356 33.0044 38.3356H36.6407C37.6806 38.3356 38.5239 37.4923 38.5239 36.4524V35.8106C38.5239 35.4792 38.2553 35.2106 37.9239 35.2106C37.5926 35.2106 37.3239 35.4792 37.3239 35.8106V36.4524C37.3239 36.8296 37.0179 37.1356 36.6407 37.1356H33.0044C32.6271 37.1356 32.3211 36.8296 32.3211 36.4524V35.8106Z"
+                      fill="white" />
+                <path d="M21.9023 0L28.3639 6.46154L34.8254 12.9231H28.4023C24.8125 12.9231 21.9023 10.0129 21.9023 6.42308V0Z" fill="#CDD0D3" />
+            </svg>
+        </span>
+        <h6 class="text-[14px] font-medium mb-3">
+            <span class="text-[14px] font-[600] text-[#0D99FF]">Browse </span>
+        </h6>
+        <p class="text-center text-slate-500 text-[10px] font-normal capitalize leading-none mb-1">Supported Formats JPEG, PNG, PDF, Word</p>
+        <p class="text-center text-slate-500 text-[10px] font-normal leading-none">Max file size is 50MB</p>
+    </div>
+</label>

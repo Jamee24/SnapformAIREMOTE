@@ -1,0 +1,39 @@
+<div class="stepper-container">
+  <div
+    *ngFor="let step of steps; let i = index"
+    class="stepper-item"
+    [ngClass]="{
+      'step-active': i === activeStepIndex,
+      'step-filled': isFilled(step),
+      'step-default': i !== activeStepIndex && !isFilled(step)
+    }" (click)="onStepClick(i)">
+    <div class="stepper-content">
+      <div class="step-indicator">
+        <ng-container *ngIf="isFilled(step); else stepNumber">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              d="M12.6673 4.79199L6.25065 11.2087L3.33398 8.29199"
+              stroke="white"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </ng-container>
+        <ng-template #stepNumber>{{ i + 1 }}</ng-template>
+      </div>
+      <div class="step-details" *ngIf="isCaliforniaTab(step)">
+        <span class="step-progress">
+          {{ step.filledCount }}/{{ step.totalCount }} Questions
+        </span>
+        <span class="step-title">{{ step.name }}</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,316 @@
+options:
+  max-time: 120
+  size: 2x
+  docker: true
+definitions:
+  services:
+    docker:
+      # image: docker:dind
+      memory: 7128
+  caches:
+    trivy: aquasecurity/trivy
+    sonar: sonarqube/sonar
+  steps:
+    - step: &client-survey-app
+        services:
+          - docker
+        name: Client-Survey-App Build & Push Docker Image
+        runs-on: 
+          - self.hosted
+          - linux
+          - taazaa.shared.runner.01
+        script:
+          # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings.
+          # Use $BITBUCKET_BUILD_NUMBER to tag our docker image
+          - export SONAR_PROJECT_KEY=KPS_KingProbateSoftware_ClientSurveyApp          
+          - export PROJECT_FOLDER=./
+          - export IMAGE_NAME=tcr.taazaa.cloud/kps-qa/client-survey
+          - export REGISTRY_NAME=tcr.taazaa.cloud
+          - export TCR_USERNAME=tzbbsa
+          - export BUILD_ENVIRONMENT=test
+          - export CONTEXT_FOLDER=./
+          - export DOCKERFILE_PATH=./Dockerfile
+          # SCA with SonarQube
+          - cd $PROJECT_FOLDER
+          - pipe: taazaainc/taazaa.shared.sonarqube-scan-nodejs:1.0.0
+            variables:
+              SONAR_HOST_URL: ${SONAR_HOST_URL}
+              SONAR_TOKEN: ${SONAR_TOKEN}
+              EXTRA_ARGS: '-Dproject.settings=./sonar-project.properties -Dsonar.projectVersion=${BITBUCKET_BUILD_NUMBER}'
+          - sleep 30
+          - pipe: taazaainc/taazaa.shared.sonarqube-quality-gate:1.0.0
+            variables:
+              SONAR_TOKEN: ${SONAR_TOKEN}
+              SONAR_PROJECT_KEY: ${SONAR_PROJECT_KEY}
+          # Image Build and Push
+          - cd $BITBUCKET_CLONE_DIR
+          - docker build -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+          - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER $IMAGE_NAME:latest
+          # Image Scanning
+          - pipe: taazaainc/taazaa.shared.trivy-pipe:1.0.0
+            variables:
+              imageRef: '$IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_BUILD_NUMBER'
+              format: 'table'
+              exitCode: '0'
+              ignoreUnfixed: 'true'
+              vulnType: 'os,library'
+              severity: 'CRITICAL,HIGH'
+  common_steps: &common_steps #These common steps are being used for all the branches which is mentioned in the pull-request section.
+    - parallel:
+        steps:
+          - step: *client-survey-app
+pipelines:
+  pull-requests:
+    'feature/*':
+      - <<: *common_steps
+    'release/*':
+      - <<: *common_steps
+    'bugfix/*':
+      - <<: *common_steps
+    'hotfix/*':
+      - <<: *common_steps
+  branches:
+    deploy/qa: #trigger when branch name matches with deploy/qa
+      - step:
+          services:
+            - docker
+          name: Client-Survey Build & Push Docker Image
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings
+            # Use $BITBUCKET_COMMIT to tag our docker image
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-qa/client-survey
+            - export REGISTRY_NAME=tcr.taazaa.cloud
+            - export BUILD_ENVIRONMENT=qa
+            - export CONTEXT_FOLDER=.
+            - export DOCKERFILE_PATH=./Dockerfile
+            # Build the Docker image (this will use the Dockerfile in the root of the repo)
+            - docker build -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+            - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT $IMAGE_NAME:latest
+            # Authenticate with the Azure Container Registry
+            - docker login $REGISTRY_NAME -u $TCR_USERNAME_TAAZAA -p $TCR_PASSWORD_TAAZAA
+            # Push the new Docker image to the Azure Container Registry
+            - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT
+            - docker push $IMAGE_NAME:latest
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "client-survey/**"
+      - step:
+          name: Client-Survey App manifests Update (Image Tag)
+          image: alpine/git
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            - export USER_EMAIL=tzbbsa@taazaa.com
+            - export BUILD_ENVIRONMENT=qa
+            - export USER_NAME=Taazaa-Admin
+            - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/kps-manifests.git
+            - export BRANCH_NAME=master
+            - export MANIFESTS_LOCATION=./helm/base/kps
+            - export MANIFESTS_FILE=values-qa.yaml
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-qa/client-survey
+            - export MGIT_REPONAME=kps-manifests
+            - git clone https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+            - cd $MGIT_REPONAME
+            - git fetch --all
+            - git checkout $BRANCH_NAME
+            - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_COMMIT}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - git add .
+            - git config user.email "${USER_EMAIL}"
+            - git config user.name "${USER_NAME}"
+            - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_COMMIT}"
+            - git push https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "client-survey/**"
+    deploy/stage: #trigger when branch name matches with deploy/stage
+      - step:
+          services:
+            - docker
+          name: Client-Survey Build & Push Docker Image
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings
+            # Use $BITBUCKET_COMMIT to tag our docker image
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-stage/client-survey
+            - export REGISTRY_NAME=tcr.taazaa.cloud
+            - export BUILD_ENVIRONMENT=stage
+            - export CONTEXT_FOLDER=.
+            - export DOCKERFILE_PATH=./Dockerfile
+            # Build the Docker image (this will use the Dockerfile in the root of the repo)
+            - docker build -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+            - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT $IMAGE_NAME:latest
+            # Authenticate with the Azure Container Registry
+            - docker login $REGISTRY_NAME -u $TCR_USERNAME_TAAZAA -p $TCR_PASSWORD_TAAZAA
+            # Push the new Docker image to the Azure Container Registry
+            - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT
+            - docker push $IMAGE_NAME:latest
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "client-survey/**"
+      - step:
+          name: Client-Survey App manifests Update (Image Tag)
+          image: alpine/git
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            - export USER_EMAIL=tzbbsa@taazaa.com
+            - export BUILD_ENVIRONMENT=stage
+            - export USER_NAME=Taazaa-Admin
+            - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/kps-manifests.git
+            - export BRANCH_NAME=master
+            - export MANIFESTS_LOCATION=./helm/base/kps
+            - export MANIFESTS_FILE=values-stage.yaml
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-stage/client-survey
+            - export MGIT_REPONAME=kps-manifests
+            - git clone https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+            - cd $MGIT_REPONAME
+            - git fetch --all
+            - git checkout $BRANCH_NAME
+            - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_COMMIT}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - git add .
+            - git config user.email "${USER_EMAIL}"
+            - git config user.name "${USER_NAME}"
+            - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_COMMIT}"
+            - git push https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "client-survey/**"
+    deploy/production: #trigger when branch name matches with deploy/production
+      - step:
+          services:
+            - docker
+          name: Client-Survey Build & Push Docker Image
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings
+            # Use $BITBUCKET_COMMIT to tag our docker image
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-prod/client-survey
+            - export REGISTRY_NAME=tcr.taazaa.cloud
+            - export BUILD_ENVIRONMENT=prod
+            - export CONTEXT_FOLDER=.
+            - export DOCKERFILE_PATH=./Dockerfile
+            # Build the Docker image (this will use the Dockerfile in the root of the repo)
+            - docker build -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+            - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT $IMAGE_NAME:latest
+            # Authenticate with the Azure Container Registry
+            - docker login $REGISTRY_NAME -u $TCR_USERNAME_TAAZAA -p $TCR_PASSWORD_TAAZAA
+            # Push the new Docker image to the Azure Container Registry
+            - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT
+            - docker push $IMAGE_NAME:latest
+          condition: 
+            changesets:
+              includePaths:
+                - "client-survey/**"
+      - step:
+          name: Client-Survey App manifests Update (Image Tag)
+          image: alpine/git
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            - export USER_EMAIL=tzbbsa@taazaa.com
+            - export BUILD_ENVIRONMENT=prod
+            - export USER_NAME=Taazaa-Admin
+            - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/kps-manifests.git
+            - export BRANCH_NAME=master
+            - export MANIFESTS_LOCATION=./helm/base/kps
+            - export MANIFESTS_FILE=values-prod.yaml
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-prod/client-survey
+            - export MGIT_REPONAME=kps-manifests
+            - git clone https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+            - cd $MGIT_REPONAME
+            - git fetch --all
+            - git checkout $BRANCH_NAME
+            - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_COMMIT}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - git add .
+            - git config user.email "${USER_EMAIL}"
+            - git config user.name "${USER_NAME}"
+            - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_COMMIT}"
+            - git push https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+          condition: 
+            changesets:
+              includePaths:
+                - "client-survey/**"
+    deploy/dev: #trigger when branch name matches with deploy/dev
+      - step:
+          services:
+            - docker
+          name: Client-Survey Build & Push Docker Image
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            # NOTE: Set $DOCKER_HUB_USERNAME and $DOCKER_HUB_PASSWORD as environment SECRETS in Bitbucket repository settings
+            # Use $BITBUCKET_COMMIT to tag our docker image
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-dev/client-survey
+            - export REGISTRY_NAME=tcr.taazaa.cloud
+            - export BUILD_ENVIRONMENT=dev
+            - export CONTEXT_FOLDER=.
+            - export DOCKERFILE_PATH=./Dockerfile
+            # Build the Docker image (this will use the Dockerfile in the root of the repo)
+            - docker build -t $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT -f $DOCKERFILE_PATH $CONTEXT_FOLDER
+            - docker tag $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT $IMAGE_NAME:latest
+            # Authenticate with the Azure Container Registry
+            - docker login $REGISTRY_NAME -u $TCR_USERNAME_TAAZAA -p $TCR_PASSWORD_TAAZAA
+            # Push the new Docker image to the Azure Container Registry
+            - docker push $IMAGE_NAME:$BUILD_ENVIRONMENT-$BITBUCKET_COMMIT
+            - docker push $IMAGE_NAME:latest
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "client-survey/**"
+      - step:
+          name: Client-Survey App manifests Update (Image Tag)
+          image: alpine/git
+          runs-on: 
+            - self.hosted
+            - linux
+            - taazaa.shared.runner.01
+          script:
+            - export USER_EMAIL=tzbbsa@taazaa.com
+            - export BUILD_ENVIRONMENT=dev
+            - export USER_NAME=Taazaa-Admin
+            - export MANIFESTS_REGISTRY=bitbucket.org/taazaainc/kps-manifests.git
+            - export BRANCH_NAME=master
+            - export MANIFESTS_LOCATION=./helm/base/kps
+            - export MANIFESTS_FILE=values-dev.yaml
+            - export IMAGE_NAME=tcr.taazaa.cloud/kps-dev/client-survey
+            - export MGIT_REPONAME=kps-manifests
+            - git clone https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+            - cd $MGIT_REPONAME
+            - git fetch --all
+            - git checkout $BRANCH_NAME
+            - sed -i "s+${IMAGE_NAME}.*+${IMAGE_NAME}:${BUILD_ENVIRONMENT}-${BITBUCKET_COMMIT}+g" $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - cat $MANIFESTS_LOCATION/$MANIFESTS_FILE
+            - git add .
+            - git config user.email "${USER_EMAIL}"
+            - git config user.name "${USER_NAME}"
+            - git commit -m "Auto build on ${BRANCH_NAME} ${BITBUCKET_COMMIT}"
+            - git push https://${MGIT_USERNAME}:${MGIT_PASSWORD}@$MANIFESTS_REGISTRY
+          # condition: 
+          #   changesets:
+          #     includePaths:
+          #       - "client-survey/**"

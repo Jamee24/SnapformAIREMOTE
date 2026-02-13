@@ -1,0 +1,233 @@
+@import '../../../../../survey/src/theme/tailwind-setup.scss';
+
+.ts-card-radio {
+  @apply relative;
+
+  & * {
+    @apply transition-all;
+
+    &:before {
+      @apply transition-all;
+    }
+  }
+
+  & > input[type='radio'] {
+    @apply opacity-0 absolute;
+    &:focus {
+      & + span,
+      & + .ts-block {
+        @apply ring-2 ring-primary-400;
+      }
+    }
+    &:checked {
+      & + span,
+      & + .ts-block {
+        @apply bg-primary-50 border-primary-400;
+
+        &:before {
+          @apply bg-primary-400 border-primary-400 shadow-[inset_0_0_0_2px_rgba(255,255,255,1)];
+        }
+
+        & > span {
+          @apply border-primary-400;
+
+          &:before {
+            @apply bg-primary-400;
+          }
+        }
+      }
+    }
+  }
+
+  .ts-block {
+    @apply cursor-pointer min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs before:content-[''];
+    &:before {
+      @apply h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full;
+    }
+  }
+
+  & > span {
+    @apply cursor-pointer;
+  }
+}
+
+
+
+.custom-radio-btn-wrap {
+  @apply min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium;
+}
+.custom-radio-btn {
+  @apply h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 inline-flex items-center justify-center before:w-2 before:h-2 before:bg-white before:rounded-full;
+}
+
+
+
+.guard-source-income {
+  .custom-radio {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+  .bg-blue {
+    background-color: #0d99ff;
+  }
+  .save-btn {
+    color: #fff;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .back-btn {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .hover-border:hover {
+    border-color: #0d99ff;
+  }
+  .placeholder-text {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .add-more-text {
+    color: #0d99ff;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .prepend {
+    width: 50px;
+    height: 46px;
+    border-radius: 6px 0px 0px 6px;
+    border: 1px solid #CDD0D3;
+    background: #E1E3E5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    color: #121B26;
+    font-family: Inter;
+    font-size: 12px;
+    font-weight: 600;
+
+    &.border-alert-400 {
+      border-color: rgb(234 15 11 / 1) !important;
+    }
+  }
+  .amount-per-month-input:hover {
+    .prepend:not(.border-alert-400) {
+      border-color: #0d99ff;
+    }
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+  }
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 20px;
+  }
+  .slider:before {
+    position: absolute;
+    content: '';
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+  }
+  input:checked + .slider {
+    background-color: #2196f3;
+  }
+  input:checked + .slider:before {
+    transform: translateX(14px);
+  }
+  .error-border {
+    border: 1px solid rgb(234 15 11 / 1) !important;
+    border-radius: 6px !important;
+  }
+
+  ::ng-deep
+    .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-text-field__input {
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 44px !important;
+  }
+
+  ::ng-deep
+    .mdc-text-field--no-label:not(.mdc-text-field--outlined):not(
+      .mdc-text-field--textarea
+    )
+    .mat-mdc-form-field-infix {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+  }
+
+  ::ng-deep .mat-mdc-form-field-focus-overlay {
+    background-color: #fff !important;
+  }
+
+  ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: unset !important;
+    border: 1px solid #cdd0d3 !important;
+    border-radius: 6px !important;
+  }
+
+  ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    &:hover {
+      border-color: #0d99ff !important;
+    }
+  }
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    height: 45px !important;
+  }
+
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+
+  ::ng-deep .mdc-text-field--filled {
+    --mdc-filled-text-field-active-indicator-height: 0px !important;
+    --mdc-filled-text-field-focus-active-indicator-height: 0px !important;
+  }
+
+  ::ng-deep .mat-mdc-form-field-icon-suffix {
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  ::ng-deep .date-field .mdc-text-field--no-label:not(.mdc-text-field--outlined):not(
+    .mdc-text-field--textarea
+  )
+  .mat-mdc-form-field-infix {
+    padding-top: 10px !important;
+  }
+
+}

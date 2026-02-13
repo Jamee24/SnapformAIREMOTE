@@ -1,0 +1,44 @@
+<div class="decendentAssetsWrap">
+  <form>
+    <div class="border-b border-secondary-300 mb-6 pb-4">
+      <div class="justify-start items-start gap-2 flex mb-2">
+        <span class="w-0.5 h-6 bg-primary-400 rounded-sm"></span>
+        <div>
+          <h3
+            class="text-center text-typo-900 text-base font-semibold leading-normal"
+          >
+            {{ stepTitle }}
+          </h3>
+        </div>
+      </div>
+      <ng-container *ngIf="hasDecendentAssets">
+        <app-survey-decedent-assets
+          [surveyModal]="surveyModal"
+        ></app-survey-decedent-assets>
+      </ng-container>
+      <ng-container *ngIf="hasdecedentHeirs">
+        <app-survey-decedent-heirs
+          [surveyModal]="surveyModal"
+        ></app-survey-decedent-heirs>
+      </ng-container>
+    </div>
+    <div class="flex justify-end">
+      <div class="gap-3 inline-flex">
+        <button
+          type="button"
+          class="px-3 py-2 bg-white rounded-lg border border-neutral-300 justify-center items-center flex text-typo-900 text-sm font-medium transition-all hover:bg-alert-100 hover:border-alert-100 hover:text-alert-500"
+          (click)="goToPrevStep()"
+        >
+          Back
+        </button>
+        <button
+          type="button"
+          class="px-3 py-2 bg-primary-400 rounded-lg justify-center items-center flex text-white text-sm font-medium transition-all hover:bg-primary-500"
+          (click)="goToNextStep()"
+        >
+          Save & Next
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

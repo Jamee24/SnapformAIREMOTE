@@ -1,0 +1,210 @@
+<div class="decedent-assets" *ngIf="stages?.length && decedentForm">
+    <form [formGroup]="decedentForm">
+
+        <!-- ================= STAGE LOOP ================= -->
+        <ng-container *ngFor="let stage of stages">
+
+            <!-- Stage Header -->
+            <h4 class="text-lg font-bold text-gray-900 mb-4">
+                {{ stage.stageName }}
+            </h4>
+
+            <!-- ================= TAB SELECTOR ================= -->
+            <div class="flex gap-3 mb-6">
+                <button type="button"
+                        *ngFor="let tab of getUniqueTabs(stage.forms)"
+                        (click)="selectedTab = tab"
+                        [class.bg-primary-400]="selectedTab === tab"
+                        [class.text-white]="selectedTab === tab"
+                        class="px-4 py-2 border rounded-md text-sm font-medium">
+                    {{ tab }}
+                </button>
+            </div>
+
+            <!-- ================= FORMS UNDER TAB ================= -->
+            <ng-container *ngFor="let form of stage.forms">
+                <ng-container *ngIf="form.tabName === selectedTab">
+
+                    <!-- Form Title -->
+                    <h5 class="text-md font-semibold text-gray-800 mb-3">
+                        {{ form.formName }}
+                    </h5>
+
+                    <!-- ================= QUESTION LOOP ================= -->
+                    <ng-container *ngFor="let q of form.questions">
+
+                        <div class="py-3">
+                            <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                                <span>{{ q.id }}.</span> {{ q.question }}
+                            </h6>
+
+                            <div class="pl-6">
+
+                                <!-- ================= RADIO OPTIONS ================= -->
+                                <div *ngIf="q.options?.length" class="inline-flex gap-2">
+                                    <label *ngFor="let opt of q.options" class="ts-card-radio relative">
+                                        <input type="radio"
+                                               [formControlName]="q.formControl"
+                                               [name]="q.formControl"
+                                               [value]="opt === 'Yes' ? true : opt === 'No' ? false : opt"
+                                               class="opacity-0 absolute" />
+                                        <span class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                                            <span class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 inline-flex items-center justify-center before:w-2 before:h-2 before:bg-white before:rounded-full">
+                                            </span>
+                                            {{ opt }}
+                                        </span>
+                                    </label>
+                                </div>
+
+                                <!-- ================= FORM ARRAY SECTION ================= -->
+                                <ng-container *ngIf="q.formArrayName">
+                                    <section class="gridWrapper"
+                                             *ngIf="decedentForm.get(q.formControl)?.value === true">
+
+                                        <div class="tableContainer overflow-x-auto my-2">
+                                            <table class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                                                <tbody>
+
+                                                    <!-- ===== FORM ARRAY RENDER ===== -->
+                                                    <ng-container [formArrayName]="q.formArrayName">
+                                                        <tr *ngFor="let group of getFormArrayControls(q.formArrayName); let i = index"
+                                                            [formGroupName]="i">
+
+                                                            <td class="w-full border-t border-secondary-300 py-[10px]">
+
+                                                                <ng-container *ngFor="let row of getChunkedDetails(q.details, 4)">
+                                                                    <div class="flex flex-wrap gap-4 mb-2 items-end">
+
+                                                                        <ng-container *ngFor="let d of row">
+                                                                            <div class="spacingTd flex-1" *ngIf="d.formControl">
+
+                                                                                <label class="text-[12px] font-normal text-typo-900">
+                                                                                    {{ d.label }}
+                                                                                </label>
+
+                                                                                <!-- Dropdown -->
+                                                                                <select *ngIf="d.type === 'dropdown'"
+                                                                                        [formControlName]="d.formControl"
+                                                                                        class="block mt-[2px] w-full rounded-md py-3 px-3 text-sm border-[1.5px] border-secondary-400">
+                                                                                    <option value="" disabled>Select {{ d.label }}</option>
+                                                                                    <option *ngFor="let opt of d.options" [value]="opt">
+                                                                                        {{ opt }}
+                                                                                    </option>
+                                                                                </select>
+
+                                                                                <!-- Checkbox -->
+                                                                                <input *ngIf="d.type === 'checkbox'"
+                                                                                       type="checkbox"
+                                                                                       [formControlName]="d.formControl"
+                                                                                       class="relative w-[36px] h-[22px] bg-gray-300 rounded-full cursor-pointer" />
+
+                                                                                <!-- Date -->
+                                                                                <input *ngIf="d.type === 'date'"
+                                                                                       type="date"
+                                                                                       [formControlName]="d.formControl"
+                                                                                       class="block mt-[2px] w-full rounded-md py-3 px-3 text-sm border-[1.5px] border-secondary-400" />
+
+                                                                                <!-- Number -->
+                                                                                <input *ngIf="d.type === 'number'"
+                                                                                       type="text"
+                                                                                       [formControlName]="d.formControl"
+                                                                                       [placeholder]="d.label"
+                                                                                       class="block mt-[2px] w-full rounded-md py-3 px-3 text-sm border-[1.5px] border-secondary-400" />
+
+                                                                                <!-- Text -->
+                                                                                <input *ngIf="d.type === 'text'"
+                                                                                       type="text"
+                                                                                       [formControlName]="d.formControl"
+                                                                                       [placeholder]="d.label"
+                                                                                       class="block mt-[2px] w-full rounded-md py-3 px-3 text-sm border-[1.5px] border-secondary-400" />
+
+                                                                                <!-- Errors -->
+                                                                                <div *ngIf="group.get(d.formControl)?.invalid && group.get(d.formControl)?.touched"
+                                                                                     class="text-red-500 text-xs mt-1">
+                                                                                    <span *ngIf="group.get(d.formControl)?.errors?.['required']">Required.</span>
+                                                                                    <span *ngIf="group.get(d.formControl)?.errors?.['pattern']">Invalid format.</span>
+                                                                                </div>
+
+                                                                            </div>
+                                                                        </ng-container>
+
+                                                                    </div>
+                                                                </ng-container>
+
+                                                                <!-- DELETE ROW -->
+                                                                <button *ngIf="getFormArrayControls(q.formArrayName).length > 1"
+                                                                        type="button"
+                                                                        (click)="removeFormArrayRow(q.formArrayName, i)"
+                                                                        class="ml-2 text-red-500 text-xs">
+                                                                    Remove
+                                                                </button>
+
+                                                            </td>
+                                                        </tr>
+                                                    </ng-container>
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <!-- ADD ROW -->
+                                        <button type="button"
+                                                (click)="addFormArrayRow(q.formArrayName)"
+                                                class="inline-flex gap-2 items-center text-primary-400">
+                                            + Add More
+                                        </button>
+                                    </section>
+                                </ng-container>
+
+                                <!-- ================= SINGLE VALUE SECTION ================= -->
+                                <ng-container *ngIf="!q.formArrayName && q.details?.length">
+                                    <div class="flex flex-wrap gap-4 mt-4">
+                                        <ng-container *ngFor="let d of q.details">
+                                            <div class="spacingTd flex-1">
+
+                                                <label class="text-[12px] font-normal text-typo-900">
+                                                    {{ d.label }}
+                                                </label>
+
+                                                <input *ngIf="d.type === 'text'"
+                                                       type="text"
+                                                       [formControlName]="d.formControl"
+                                                       class="block mt-[2px] w-full rounded-md py-3 px-3 text-sm border-[1.5px] border-secondary-400" />
+
+                                                <input *ngIf="d.type === 'number'"
+                                                       type="text"
+                                                       (keypress)="validateOnlyNo($event)"
+                                                       [formControlName]="d.formControl"
+                                                       class="block mt-[2px] w-full rounded-md py-3 px-3 text-sm border-[1.5px] border-secondary-400" />
+
+                                                <input *ngIf="d.type === 'date'"
+                                                       type="date"
+                                                       [formControlName]="d.formControl"
+                                                       class="block mt-[2px] w-full rounded-md py-3 px-3 text-sm border-[1.5px] border-secondary-400" />
+
+                                            </div>
+                                        </ng-container>
+                                    </div>
+                                </ng-container>
+
+                            </div>
+                        </div>
+
+                    </ng-container>
+                    <!-- ================= END QUESTIONS ================= -->
+
+                </ng-container>
+            </ng-container>
+            <!-- ================= END FORMS ================= -->
+
+        </ng-container>
+        <!-- ================= END STAGES ================= -->
+
+        <button type="button"
+                (click)="saveChangesAsset()"
+                class="mt-6 px-6 py-2 bg-primary-400 text-white rounded-md font-semibold">
+            Submit
+        </button>
+
+    </form>
+</div>

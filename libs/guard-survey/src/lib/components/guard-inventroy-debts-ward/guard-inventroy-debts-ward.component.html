@@ -1,0 +1,234 @@
+<div class="py-8 px-6 guard-source-income">
+  <form [formGroup]="DataForm">
+    <div *ngFor="let q of questions">
+      <h2
+        class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4"
+      >
+        {{ q.label }}
+      </h2>
+
+      <div class="flex gap-3 mb-4">
+        <label class="ts-card-radio realative">
+          <input
+            type="radio"
+            [attr.name]="q.control"
+            [formControlName]="q.control"
+            class="opacity-0 absolute"
+            [value]="true"
+            (change)="onQuestionChange(q)"
+          />
+          <span class="custom-radio-btn-wrap">
+            <span class="custom-radio-btn"></span>
+            Yes
+          </span>
+        </label>
+        <label class="ts-card-radio realative">
+          <input
+            type="radio"
+            [attr.name]="q.control"
+            [formControlName]="q.control"
+            class="opacity-0 absolute"
+            [value]="false"
+            (change)="onQuestionChange(q)"
+          />
+          <span class="custom-radio-btn-wrap">
+            <span class="custom-radio-btn"></span>
+            No
+          </span>
+        </label>
+      </div>
+
+      <div *ngIf="DataForm.get(q.control)?.value" [formArrayName]="q.array">
+        <div
+          *ngFor="let row of getFormArray(q.array).controls; let i = index"
+          [formGroupName]="i"
+          class="flex flex-wrap gap-5 mt-5"
+        >
+          <div
+            *ngFor="let f of q.fields"
+            class="flex flex-col gap-1 relative"
+            style="width: 250px"
+          >
+            <label class="text-[12px] mb-1">
+              {{ f.label }}
+              <span *ngIf="hasRequiredValidator(f)" class="text-alert-400"
+                >*</span
+              >
+            </label>
+            <!-- All Fields -->
+            <ng-container [ngSwitch]="f.type">
+              <!-- TEXT INPUT -->
+              <input
+                *ngSwitchCase="'text'"
+                type="text"
+                [formControlName]="f.key"
+                [placeholder]="'Enter' + ' ' + f.label"
+                class="outline-0 text-[#d5e4fb] rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border"
+                [ngClass]="{'border-alert-400': isInvalid(getField(row, f.key))}"
+              />
+
+              <!-- NUMBER -->
+              <ng-container *ngSwitchCase="'number'">
+                <input
+                  *ngIf="!shouldUseMask(f)"
+                  type="text"
+                  [formControlName]="f.key"
+                  (keydown)="formHelper.allowOnlyNumbers($event)"
+                  [placeholder]="'Enter' + ' ' + f.label"
+                  class="outline-0 text-[#6D7B90] rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border"
+                  [ngClass]="{'border-alert-400': isInvalid(getField(row, f.key))}"
+                />
+                <input
+                  *ngIf="shouldUseMask(f)"
+                  type="text"
+                  [formControlName]="f.key"
+                  (keydown)="formHelper.allowOnlyNumbers($event)"
+                  [placeholder]="'Enter' + ' ' + f.label"
+                  appNumberFormat
+                  class="outline-0 text-[#6D7B90] rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border"
+                  [ngClass]="{'border-alert-400': isInvalid(getField(row, f.key))}"
+                />
+              </ng-container>
+
+              <!-- CURRENCY AMOUNT type amount -->
+              <div
+                *ngSwitchCase="'amount'"
+                class="relative amount-per-month-input"
+              >
+                <span class="prepend" [ngClass]="{'border-alert-400': isInvalid(getField(row, f.key))}">US $</span>
+                <input
+                  type="text"
+                  [formControlName]="f.key"
+                  (keydown)="formHelper.allowOnlyNumbers($event)"
+                  appNumberFormat
+                  [placeholder]="'Enter' + ' ' + f.label"
+                  [ngClass]="{'border-alert-400': isInvalid(getField(row, f.key))}"
+                  class="!pl-[62px] w-full outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border"
+                />
+              </div>
+
+              <!-- DROPDOWN (searchable component) -->
+              <app-searchable-dropdown
+                *ngSwitchCase="'dropdown'"
+                [items]="states"
+                [displayKey]="'name'"
+                [valueKey]="'value'"
+                [isSelected]="row.get(f.key)?.value" 
+                (valueSelected)="row.get(f.key)?.setValue($event)"
+                [ngClass]="{'border-alert-400': isInvalid(getField(row, f.key))}"
+              >
+              </app-searchable-dropdown>
+
+              <!-- PLAIN SELECT -->
+              <select
+                *ngSwitchCase="'select'"
+                [formControlName]="f.key"
+                class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border"
+                [ngClass]="{'border-alert-400': isInvalid(getField(row, f.key))}"
+              >
+                <option value="" hidden selected>Select {{ f.label }}</option>
+                <option *ngFor="let op of getOptions(f)" [value]="op.value">
+                  {{ op.label }}
+                </option>
+              </select>
+
+              <!-- DATE -->
+              <mat-form-field
+                *ngSwitchCase="'date'"
+                appearance="fill"
+                class="w-full date-field"
+              >
+                <input
+                  matInput
+                  readonly
+                  [matDatepicker]="picker"
+                  [formControlName]="f.key"
+                  (click)="picker.open()"
+                  [placeholder]="'Select' + ' ' + f.label"
+                />
+                <mat-datepicker-toggle
+                  matSuffix
+                  [for]="picker"
+                  (click)="$event.stopPropagation(); picker.open()"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+              </mat-form-field>
+            </ng-container>
+            <!-- / All Fields -->
+            <!-- error -->
+            <div
+              class="text-alert-400 text-[12px] absolute -bottom-5"
+              *ngIf="
+                (isSubmitted || row.get(f.key)?.touched) &&
+                row.get(f.key)?.invalid
+              "
+            >
+              *required
+            </div>
+          </div>
+          <!-- Remove -->
+          <button
+            *ngIf="i > 0"
+            type="button"
+            (click)="removeRow(q, i)"
+            class="mt-5"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              class="text-alert-400"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+        </div>
+        <!-- Add Button -->
+        <button
+          type="button"
+          (click)="addRow(q)"
+          class="flex gap-1 items-center mt-5 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="none"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M8.694 3.167a.75.75 0 0 0-1.5 0v4.028H3.167a.75.75 0 0 0 0 1.5H7.194v4.028a.75.75 0 0 0 1.5 0V8.694h4.027a.75.75 0 0 0 0-1.5H8.694V3.167Z"
+              fill="#0D99FF"
+            />
+          </svg>
+          Add More
+        </button>
+      </div>
+
+      <hr class="mt-6 pb-6" />
+    </div>
+
+    <!-- <hr class="mt-8" /> -->
+    <div class="flex gap-3 justify-end mt-6">
+      <button
+        class="flex items-center text-[#121B26] font-inter text-[14px] font-medium h-[36px] px-3 py-2 rounded-md border border-[#CDD0D3] bg-white back-btn"
+      >
+        Back
+      </button>
+      <button
+        (click)="onSubmit()"
+        class="text-white font-inter text-[14px] font-medium h-[36px] px-3 py-2 rounded-md bg-blue save-btn"
+      >
+        Save & Next
+      </button>
+    </div>
+  </form>
+</div>

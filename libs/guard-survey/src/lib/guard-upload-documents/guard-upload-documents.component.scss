@@ -1,0 +1,19 @@
+@import '../../../../survey/src/theme/tailwind-setup.scss';
+
+.guard-upload-documents {
+  .save-btn {
+    color: #fff;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .back-btn {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .bg-blue {
+    background-color: #0d99ff;
+  }
+}

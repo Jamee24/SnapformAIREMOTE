@@ -1,0 +1,365 @@
+{
+  "stages": [
+    {
+      "stageName": "Opening",
+      "forms": [
+        {
+          "tabName": "Heir",
+          "formCode": "FW-001",
+          "formName": "Request to Waive Court Fees",
+          "questions": [
+            {
+              "id": 1,
+              "question": "Are you asking the court to waive filing fees and other court costs in this case?",
+              "options": [ "Yes", "No" ],
+              "formControl": "requestFeeWaiver",
+              "formArrayName": "",
+              "details": []
+            },
+            {
+              "id": 2,
+              "question": "Are you currently receiving public assistance benefits?",
+              "options": [ "Yes", "No" ],
+              "formControl": "receivesPublicBenefits",
+              "formArrayName": "publicBenefits",
+              "details": [
+                {
+                  "label": "Public benefit received",
+                  "formControl": "benefitName",
+                  "validators": [ "required" ],
+                  "type": "dropdown",
+                  "options": [
+                    "CalWORKs",
+                    "SSI / SSP",
+                    "Medi-Cal",
+                    "Food Stamps (SNAP)",
+                    "IHSS",
+                    "General Assistance",
+                    "WIC",
+                    "Unemployment",
+                    "CAPI"
+                  ]
+                },
+                {
+                  "label": "Save As Pending",
+                  "formControl": "isDrafted",
+                  "validators": [],
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "id": 3,
+              "question": "Is your total monthly household income below the court’s income limits?",
+              "options": [ "Yes", "No" ],
+              "formControl": "belowIncomeLimit",
+              "formArrayName": "",
+              "details": []
+            },
+            {
+              "id": 4,
+              "question": "Do you not have enough income to pay for basic household needs and court fees?",
+              "options": [ "Yes", "No" ],
+              "formControl": "insufficientIncome",
+              "formArrayName": "",
+              "details": []
+            },
+            {
+              "id": 5,
+              "question": "What type of fee relief are you requesting from the court?",
+              "options": [
+                "Waive all court fees",
+                "Waive some court fees",
+                "Allow payment over time"
+              ],
+              "formControl": "feeReliefType",
+              "formArrayName": "",
+              "details": []
+            }
+          ]
+        },
+        {
+          "tabName": "Heir",
+          "formCode": "FW-002",
+          "formName": "Request to Waive Additional Court Fees",
+          "questions": [
+            {
+              "id": 6,
+              "question": "Are you requesting the court to waive additional fees not covered by a prior order?",
+              "options": [ "Yes", "No" ],
+              "formControl": "requestAdditionalFees",
+              "formArrayName": "additionalCourtFees",
+              "details": [
+                {
+                  "label": "Type of additional court fee",
+                  "formControl": "feeType",
+                  "validators": [ "required" ],
+                  "type": "dropdown",
+                  "options": [
+                    "Jury fees and expenses",
+                    "Court-appointed interpreter fees",
+                    "Peace officer testimony fees",
+                    "Court-appointed expert fees",
+                    "Other"
+                  ]
+                },
+                {
+                  "label": "Reason this fee should be waived",
+                  "formControl": "reason",
+                  "validators": [ "required" ],
+                  "type": "text"
+                },
+                {
+                  "label": "Save As Pending",
+                  "formControl": "isDrafted",
+                  "validators": [],
+                  "type": "checkbox"
+                }
+              ]
+            },
+            {
+              "id": 7,
+              "question": "Has your financial situation improved since your last fee waiver request?",
+              "options": [ "Yes", "No" ],
+              "formControl": "financialSituationImproved",
+              "formArrayName": "",
+              "details": []
+            }
+          ]
+        },
+        {
+          "tabName": "Heir",
+          "formCode": "FW-003",
+          "formName": "Order on Court Fee Waiver (Court Use Only)",
+          "questions": [
+            {
+              "id": 8,
+              "question": "Court decision on the request to waive court fees",
+              "options": [],
+              "formControl": "courtDecision",
+              "formArrayName": "",
+              "details": [
+                {
+                  "label": "Fee waiver decision status",
+                  "formControl": "decisionStatus",
+                  "validators": [],
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tabName": "Heir",
+          "formCode": "FW-010",
+          "formName": "Notice of Improved Financial Situation or Settlement",
+          "questions": [
+            {
+              "id": 9,
+              "question": "Has your financial situation improved since your last fee waiver?",
+              "options": [ "Yes", "No" ],
+              "formControl": "financialImproved",
+              "formArrayName": "",
+              "details": []
+            },
+            {
+              "id": 10,
+              "question": "Do you want the court to end your fee waiver because you are now able to pay court fees?",
+              "options": [ "Yes", "No" ],
+              "formControl": "endFeeWaiver",
+              "formArrayName": "",
+              "details": [
+                {
+                  "label": "Date you can begin paying court fees",
+                  "formControl": "effectiveDate",
+                  "validators": [ "required" ],
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "id": 11,
+              "question": "Has your case settled?",
+              "options": [ "Yes", "No" ],
+              "formControl": "caseSettled",
+              "formArrayName": "settlementDetails",
+              "details": [
+                {
+                  "label": "Total settlement amount",
+                  "formControl": "settlementAmount",
+                  "validators": [ "required", "pattern:^\\d+(\\.\\d{2})?$" ],
+                  "type": "number"
+                },
+                {
+                  "label": "Have you already received the settlement money?",
+                  "formControl": "receivedSettlement",
+                  "validators": [],
+                  "type": "checkbox"
+                },
+                {
+                  "label": "Name and address of the party paying the settlement",
+                  "formControl": "payerDetails",
+                  "validators": [ "required" ],
+                  "type": "text"
+                },
+                {
+                  "label": "Save As Pending",
+                  "formControl": "isDrafted",
+                  "validators": [],
+                  "type": "checkbox"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tabName": "Petition",
+          "formCode": "DE-111",
+          "formName": "Petition for Probate",
+          "questions": [
+            {
+              "id": 12,
+              "question": "What is the full legal name of the decedent?",
+              "options": [],
+              "formControl": "decedentName",
+              "formArrayName": "",
+              "details": [
+                {
+                  "label": "Decedent full legal name",
+                  "formControl": "decedentFullName",
+                  "validators": [ "required" ],
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "id": 13,
+              "question": "What was the decedent’s date of death?",
+              "options": [],
+              "formControl": "dateOfDeath",
+              "formArrayName": "",
+              "details": [
+                {
+                  "label": "Date of death",
+                  "formControl": "deathDate",
+                  "validators": [ "required" ],
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "id": 14,
+              "question": "Did the decedent leave a will?",
+              "options": [ "Yes", "No" ],
+              "formControl": "hasWill",
+              "formArrayName": "",
+              "details": []
+            },
+            {
+              "id": 15,
+              "question": "Are you requesting appointment as the personal representative of the estate?",
+              "options": [ "Yes", "No" ],
+              "formControl": "requestPersonalRepresentative",
+              "formArrayName": "",
+              "details": []
+            },
+            {
+              "id": 16,
+              "question": "What type of authority are you requesting?",
+              "options": [
+                "Independent Administration",
+                "Limited Authority",
+                "Full Authority"
+              ],
+              "formControl": "authorityType",
+              "formArrayName": "",
+              "details": []
+            }
+          ]
+        },
+        {
+          "tabName": "Notice",
+          "formCode": "DE-120",
+          "formName": "Notice of Hearing",
+          "questions": [
+            {
+              "id": 17,
+              "question": "What is the scheduled hearing date?",
+              "options": [],
+              "formControl": "hearingDate",
+              "formArrayName": "",
+              "details": [
+                {
+                  "label": "Hearing date",
+                  "formControl": "hearingDateValue",
+                  "validators": [ "required" ],
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "id": 18,
+              "question": "What department or courtroom is assigned for the hearing?",
+              "options": [],
+              "formControl": "courtDepartment",
+              "formArrayName": "",
+              "details": [
+                {
+                  "label": "Court department / courtroom",
+                  "formControl": "courtDept",
+                  "validators": [ "required" ],
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tabName": "Proof",
+          "formCode": "DE-121",
+          "formName": "Proof of Service",
+          "questions": [
+            {
+              "id": 19,
+              "question": "How was notice of the hearing served?",
+              "options": [
+                "Personal service",
+                "Mail",
+                "Publication"
+              ],
+              "formControl": "serviceMethod",
+              "formArrayName": "",
+              "details": []
+            },
+            {
+              "id": 20,
+              "question": "Who was served with notice of the hearing?",
+              "options": [
+                "Petitioner",
+                "Attorney for Petitioner",
+                "Heirs and Beneficiaries",
+                "Other Interested Parties"
+              ],
+              "formControl": "servedParties",
+              "formArrayName": "serviceRecipients",
+              "details": [
+                {
+                  "label": "Name of person served",
+                  "formControl": "recipientName",
+                  "validators": [ "required" ],
+                  "type": "text"
+                },
+                {
+                  "label": "Address of person served",
+                  "formControl": "recipientAddress",
+                  "validators": [ "required" ],
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

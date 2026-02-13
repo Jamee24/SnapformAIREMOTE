@@ -1,0 +1,111 @@
+
+.red-border {
+    border: 1px solid red !important;
+}
+
+.deleteIcon svg {
+    color: red;
+  }
+  
+  
+  .customHover{
+    border: 1px solid #CDD0D3;
+    transition: all ease-in-out 0.1s;
+  }
+  
+  .customHover:hover{
+     border: 1px solid #0D99FF;
+  }
+  
+  .customHover:focus{
+    border: 2px solid #0D99FF !important;
+  }
+  
+  .red-border {
+      border: 1px solid red !important;
+  }
+
+  .textAreaBox{
+    width: 100%;
+    margin-top: 12px;
+  }
+
+
+.textAreaBox textarea{
+  width: 100%;
+  border: 1px solid  #CDD0D3;
+  border-radius: 8px;
+  padding: 6px 12px 36px 12px;
+  resize: none;
+  height: 70px;
+}
+
+
+.textColor{
+  color: #6D7B90 !important;
+}
+
+
+.uploadWrapper{
+  width: 100%;
+}
+
+.uploadedImageWrapper{
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+}
+
+.uploadedBox{
+  position: relative;
+}
+
+.uploadedBox svg{
+  position: absolute;
+  right: -7px;
+  top: -8px;
+}
+
+.spacingTd{
+  width: 100%;
+  max-width: 230px;
+}
+
+.paddingLeftInput{
+  padding-left: 40px !important;
+}
+
+.marginBottom{
+  margin-bottom: 10px;
+}
+
+.uploadDiscription{
+  color: #6D7B90;
+  font-size: 10px;
+  font-weight: 400;
+  font-family: "Inter", sans-serif;
+
+}
+
+.browseTitle{
+  font-family: "Inter", sans-serif;
+}
+
+.dollar{
+  position: absolute;
+  left: 15px;
+  top: 13px;
+}
+
+
+
+
+.py-2\.5 {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+}
+
+.px-3 {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}

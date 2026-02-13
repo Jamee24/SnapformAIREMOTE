@@ -1,0 +1,143 @@
+<div class="privacyPolicyWrap">
+    <div class="text-center mb-10">
+        <ng-container *ngIf="surveyTypeId === surveyType.Opening || surveyTypeId === surveyType.newlyDiscoveredAssets">
+            <h1 class="text-typo-900 text-4xl font-bold leading-8 mb-3">
+                Probate Questionnaire
+            </h1>
+            <p class="text-typo-800 text-base font-normal leading-normal">
+                Please read the privacy policy below, and then fill out this form in its
+                entirety.
+            </p>
+        </ng-container>
+        <ng-container *ngIf="surveyTypeId === surveyType.Inventory">
+            <h1 class="text-typo-900 text-4xl font-bold leading-8 mb-3">
+                Probate Inventory Design Call Questionnaire
+            </h1>
+            <p class="text-typo-800 text-base font-normal leading-normal">
+                The purpose of this questionnaire is to gather the information needed to
+                prepare the inventory report and to identify the creditors against the
+                estate.
+                <span class="block">
+                    Please answer all questions as accurately and completely as possible
+                    to ensure that the information provided to the court is correct.
+                </span>
+                Please read the privacy policy below, and then fill out this form in its
+                entirety.
+            </p>
+        </ng-container>
+        <ng-container *ngIf="surveyTypeId === surveyType.Accounting">
+            <h1 class="text-typo-900 text-4xl font-bold leading-8 mb-3">
+                Probate Accounting Design Call Questionnaire
+
+            </h1>
+            <p class="text-typo-800 text-base font-normal leading-normal text-center">
+                The purpose of this questionnaire is to gather the information needed to prepare the accounting report and to
+                identify the creditors against the estate. Please answer all questions as accurately and completely as possible
+                to ensure that the information provided to the court is correct. Please read the privacy policy below, and then
+                fill out this form in its entirety.
+            </p>
+        </ng-container>
+    </div>
+  <div
+    class="w-full min-h-[400px] bg-white rounded-2xl border border-zinc-200 px-5 py-7 relative"
+  >
+    <span class="absolute bottom-0 right-0 z-0">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="166"
+        height="194"
+        viewBox="0 0 166 194"
+        fill="none"
+      >
+        <path
+          d="M110 275C78.1458 266.979 51.849 248.703 31.1094 220.172C10.3698 191.641 0 159.958 0 125.125V41.25L110 0L220 41.25V125.125C220 159.958 209.63 191.641 188.891 220.172C168.151 248.703 141.854 266.979 110 275ZM110 246.125C133.833 238.562 153.542 223.438 169.125 200.75C184.708 178.062 192.5 152.854 192.5 125.125V60.1562L110 29.2188L27.5 60.1562V125.125C27.5 152.854 35.2917 178.062 50.875 200.75C66.4583 223.438 86.1667 238.562 110 246.125Z"
+          fill="#F7F7F8"
+        />
+      </svg>
+    </span>
+    <div class="relative">
+        <h4 class="text-typo-900 text-xl font-bold mb-4">Privacy Policy</h4>
+
+        <ng-container *ngIf="surveyTypeId === surveyType.Opening">
+            <p class="text-typo-900 text-base font-normal leading-normal">
+                All information received from a client is strictly confidential. Our
+                firm takes every step possible to protect your privacy. The data
+                submitted via this form is encrypted and secured using
+                industry-standard 128-bit SSL encryption. Your Social Security number
+                and other personal information will only be used in the event that you
+                hire the firm to represent you in your legal matter, and then only
+                when necessary in limited use during the course of your case.<br /><br />Social
+                Security numbers are most often used to positively identify parties.
+                Most courts require Social Security numbers of all parties in a case.
+                Some other examples of how this information may be used include:
+            </p>
+
+            <ul class="my-5">
+                <li class="items-center flex gap-2 text-typo-900 text-base font-medium leading-normal py-1.5">
+                    <span class="w-2.5 h-2.5 bg-secondary-700 rounded-[3px]"></span>
+                    <span>Initial service</span>
+                </li>
+                <li class="items-center flex gap-2 text-typo-900 text-base font-medium leading-normal py-1.5">
+                    <span class="w-2.5 h-2.5 bg-secondary-700 rounded-[3px]"></span>
+                    <span>In Court Orders </span>
+                </li>
+            </ul>
+
+            <p class="text-typo-900 text-base font-normal leading-normal">
+                If you have any questions, please don't hesitate to contact our law
+                office. We look forward to working with you!
+            </p>
+        </ng-container>
+
+        <ng-container *ngIf="surveyTypeId === surveyType.Inventory">
+            <p class="text-typo-900 text-base font-normal leading-normal mb-6">
+                All information received from a client is strictly confidential. Our
+                firm takes every step possible to protect your privacy. The data
+                submitted via this form is encrypted and secured using
+                industry-standard 128-bit SSL encryption.
+            </p>
+            <p class="text-typo-900 text-base font-normal leading-normal">
+                If you have any questions, please don't hesitate to contact our law
+                office
+            </p>
+        </ng-container>
+
+
+        <ng-container *ngIf="surveyTypeId === surveyType.Accounting">
+            <p class="text-typo-900 text-base font-normal leading-normal mb-6">
+                All information received from a client is strictly confidential. Our firm takes every step possible
+                to protect your privacy. The data submitted via this form is encrypted and secured using industry-standard
+                128-bit SSL encryption.
+            </p>
+            <p class="text-typo-900 text-base font-normal leading-normal">
+                If you have any questions, please don't hesitate to contact our law
+                office
+            </p>
+        </ng-container>
+
+        <ng-container *ngIf="surveyTypeId === surveyType.newlyDiscoveredAssets">
+            <p class="text-typo-900 text-base font-normal leading-normal mb-6">
+                All information received from a client is strictly confidential. Our
+                firm takes every step possible to protect your privacy. The data
+                submitted via this form is encrypted and secured using
+                industry-standard 128-bit SSL encryption.
+            </p>
+            <p class="text-typo-900 text-base font-normal leading-normal">
+                If you have any questions, please don't hesitate to contact our law
+                office
+            </p>
+        </ng-container>
+    </div>
+  </div>
+  <div class="flex justify-end mt-6">
+    <div class="gap-3 inline-flex">
+      <button
+        (click)="goToNextStep()"
+        type="button"
+        class="px-3 py-2 bg-primary-400 rounded-lg justify-center items-center flex text-white text-sm font-medium transition-all hover:bg-primary-500"
+      >
+        Agree & Continue
+      </button>
+    </div>
+  </div>
+</div>

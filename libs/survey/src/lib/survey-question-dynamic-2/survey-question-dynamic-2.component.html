@@ -1,0 +1,72 @@
+<div class="p-10" *ngIf="questionList">
+    <!-- Tab buttons -->
+    <div class="flex gap-3 mb-6">
+        <button type="button"
+                *ngFor="let stage of questionList.stages; let i = index"
+                (click)="selectedTab = i"
+                [class.bg-primary-400]="selectedTab === i"
+                [class.text-white]="selectedTab === i"
+                class="px-4 py-2 border rounded-md text-sm font-medium">
+            {{ stage.stageName }}
+        </button>
+    </div>
+
+    <form [formGroup]="questionnaireForm">
+        <div *ngFor="let stage of questionList.stages; let i = index">
+            <!-- Show content only for the selected tab -->
+            <div *ngIf="selectedTab === i">
+                <div class="text-typo-800 text-2xl font-semibold leading-9 pb-6">
+                    {{ stage.stageName }}
+                </div>
+
+                <div *ngFor="let question of stage.questions; let k = index" class="mb-4">
+                    <label class="block text-sm font-medium text-typo-800 pb-1.5"> {{ k+1 }}.  {{ question.question }}</label>
+
+                    <div [ngSwitch]="question.type">
+                        <!-- Dropdown / Select -->
+                        <div *ngSwitchCase="'dropdown'">
+                            <select [formControlName]="question.formControl" class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900">
+                                <option *ngFor="let option of question.options" [value]="option">{{ option }}</option>
+                            </select>
+                        </div>
+
+                        <!-- Form Array for complex objects -->
+                        <div *ngSwitchCase="'array'">
+                            <div [formArrayName]="question.formArrayName" *ngFor="let group of getFormArray(question.formArrayName).controls; let l = index">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-b border-secondary-200 pb-4 mb-4" [formGroupName]="l">
+                                    <div *ngFor="let detail of question.details">
+                                        <label class="block text-sm font-medium text-typo-800 pb-1.5">{{ detail.label }}</label>
+                                        <input [type]="detail.type" [formControlName]="detail.formControl" class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900" />
+                                    </div>
+                                    <div class="md:col-span-2 flex justify-end" *ngIf="getFormArray(question.formArrayName).controls.length > 1">
+                                        <button type="button" (click)="removeDetail(question.formArrayName, l)" class="text-sm font-medium text-primary-500">
+                                            Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" (click)="addDetail(question)" class="text-sm font-medium text-primary-500 pt-4">
+                                + Add Another
+                            </button>
+                        </div>
+
+                        <!-- Checkbox -->
+                        <div *ngSwitchCase="'checkbox'">
+                            <input type="checkbox" [formControlName]="question.formControl" class="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                        </div>
+
+                        <!-- Textarea -->
+                        <div *ngSwitchCase="'textarea'">
+                            <textarea [formControlName]="question.formControl" rows="4" class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900"></textarea>
+                        </div>
+
+                        <!-- Default to Text Input -->
+                        <div *ngSwitchDefault>
+                            <input [type]="question.type" [formControlName]="question.formControl" class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

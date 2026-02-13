@@ -1,0 +1,275 @@
+.marginTop {
+  margin-top: 10px;
+}
+
+::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: unset !important;
+  border: 1px solid #cdd0d3 !important;
+  margin-top: 2px !important;
+  border-radius: 6px !important;
+  height: 56px !important;
+}
+
+::ng-deep .mat-mdc-text-field-wrapper {
+  flex: auto;
+  margin-top: 20px !important;
+  height: 44px !important;
+}
+
+.no-arrows::-webkit-inner-spin-button,
+.no-arrows::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: white !important;
+}
+
+::ng-deep .mdc-text-field--filled {
+  --mdc-filled-text-field-active-indicator-height: 0px !important;
+  --mdc-filled-text-field-focus-active-indicator-height: 0px !important;
+  --mdc-filled-text-field-container-shape: 4px;
+  border-top-left-radius: var(--mdc-filled-text-field-container-shape);
+  border-top-right-radius: var(--mdc-filled-text-field-container-shape);
+}
+
+::ng-deep
+  .mat-mdc-form-field-type-mat-select.mat-form-field-appearance-fill
+  .mat-mdc-floating-label {
+  font-size: 14px !important;
+}
+
+::ng-deep .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full,
+.mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
+  background: #0d99ff;
+  border-radius: 5px;
+}
+.decendentAssetsWrap {
+  ::ng-deep
+    .mdc-text-field--no-label:not(.mdc-text-field--outlined):not(
+      .mdc-text-field--textarea
+    )
+    .mat-mdc-form-field-infix {
+    padding-top: 3px !important;
+    line-height: 3 !important;
+  }
+}
+
+::ng-deep .mat-pseudo-checkbox {
+  border-radius: 5px !important;
+}
+
+.spanStyle {
+  display: block;
+  border: 2px solid green;
+  padding: 2px;
+}
+
+::ng-deep .mat-mdc-chip {
+  margin-right: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+.chipWrapper {
+  border-radius: var(--Border-Radius-Small, 6px);
+  background: var(--Colors-Greyscale-300, #e1e3e5);
+  display: flex;
+  padding: 4px 4px 4px var(--Border-Radius-Medium, 8px);
+  align-items: center;
+  gap: 4px;
+  color: var(--Colors-Typography-Main, #121b26);
+  font-family: Inter;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 20px;
+  text-transform: capitalize;
+}
+
+::ng-deep .mdc-evolution-chip__text-label {
+  font-size: 12px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.crossIconWrapper {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  display: block;
+  border: none;
+  outline: none;
+}
+
+.fieldWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+::ng-deep .mdc-list-item__primary-text {
+  color: var(--Text-Main, #121b26) !important;
+  font-feature-settings: 'clig' off, 'liga' off;
+  font-family: Inter;
+  font-size: 16px !important;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 24px;
+  width: 100% !important;
+}
+
+::ng-deep .mat-mdc-option:focus.mdc-list-item,
+.mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+  border-radius: 10px !important;
+  background: var(--Border-Border-2, #e1e3e5) !important;
+}
+
+::ng-deep .mat-mdc-option:focus.mdc-list-item:hover {
+  border-radius: 10px !important;
+}
+
+::ng-deep .mat-mdc-option {
+  margin: 10px !important;
+}
+::ng-deep .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+  background-color: var(--mat-option-hover-state-layer-color);
+  border-radius: 10px !important;
+}
+
+::ng-deep .mdc-list-item--selected {
+  background: var(--Colors-Primary-50, #f1f9ff) !important;
+  border-radius: 10px !important;
+}
+
+::ng-deep .matMultiSelectOutline .mat-mdc-text-field-wrapper:focus {
+  border: 2px solid var(--Colors-Primary-Main, #0d99ff) !important;
+  border-radius: 4px !important;
+}
+::ng-deep .mat-form-field-appearance-outline.mat-form-field-disabled,
+::ng-deep .mat-form-field-outline {
+  opacity: 0 !important;
+}
+
+::ng-deep div.mat-mdc-select-panel {
+  border-radius: var(--Border-Radius-Medium, 8px) !important;
+  border: 1px solid var(--Border-Border-2, #e1e3e5) !important;
+  background: var(--Colors-Background-White, #fff) !important;
+  box-shadow: 0px 4px 8px 0px rgba(205, 208, 211, 0.2) !important;
+}
+
+::ng-deep
+  .mdc-text-field--outlined:not(
+    .mdc-text-field--disabled
+  ).mdc-text-field--focused
+  .mdc-notched-outline__leading,
+::ng-deep
+  .mdc-text-field--outlined:not(
+    .mdc-text-field--disabled
+  ).mdc-text-field--focused
+  .mdc-notched-outline__notch,
+::ng-deep
+  .mdc-text-field--outlined:not(
+    .mdc-text-field--disabled
+  ).mdc-text-field--focused
+  .mdc-notched-outline__trailing {
+  border-color: #0d99ff !important;
+  border-width: 2px !important;
+}
+
+::ng-deep
+  .mdc-text-field--outlined:not(
+    .mdc-text-field--disabled
+  ).mdc-text-field--focused
+  .mdc-notched-outline__notch {
+  border-left: none !important;
+  border-right: none !important;
+}
+
+.labelBeneficiary {
+  color: #121b26;
+  font-family: Inter;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px; /* 166.667% */
+  text-transform: capitalize;
+}
+
+::ng-deep .mat-mdc-form-field-focus-overlay {
+  background-color: #fff !important;
+}
+
+.customHover {
+  border: 1px solid #cdd0d3;
+  transition: all ease-in-out 0.1s;
+}
+
+.customHover:hover {
+  border: 1px solid #0d99ff;
+}
+
+.customHover:focus {
+  border: 1px solid #0d99ff !important;
+}
+
+.red-border {
+  border: 1px solid red !important;
+}
+
+.remove-wrapper {
+  height: 300px;
+}
+
+.remove-header {
+  border-bottom: 1px solid #e1e3e5;
+  background: #eff0f1;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 24px;
+  align-items: center;
+  border-radius: 16px 16px 0 0;
+  position: absolute;
+  width: 100%;
+  height: 52px;
+  z-index: 9999;
+}
+
+.header__title {
+  color: #121b26;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+/* This ensures the "Select All" option shows as selected when appropriate */
+.selected-option {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+  border-radius: 8px
+}
+
+::ng-deep .selected-option .mat-pseudo-checkbox {
+  background-color: #0d99ff !important;
+  border-color: #0d99ff !important;
+}
+
+::ng-deep .selected-option .mat-pseudo-checkbox::after {
+  position: absolute;
+  opacity: 9999 !important;
+  width: 10px !important;
+  height: 10px !important;
+  left: 2px !important;
+  top: -1px !important;
+  color: white !important;
+  content: "";
+  border-bottom: 2px solid currentColor;
+  display: block !important;
+  transition: opacity 90ms cubic-bezier(0, 0, 0.2, 0.1)
+}

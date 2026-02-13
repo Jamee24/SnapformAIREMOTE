@@ -1,0 +1,263 @@
+<div class="wrapper">
+  <div class="header">
+    <div class="header__title">Transfer Asset</div>
+    <div class="header__icon" (click)="closeDialog()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M6 6L18 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M18 6L6 18" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="dialog-body">
+    <div class="table-container">
+      <div class="table-body">
+        <div *ngFor="let item of assetData; let index = index;" class="table-row">
+          <div [ngClass]="item.title === 'Documents' ? 'flex-col' : 'table-cell'">
+            <ng-container *ngIf="item.title === 'Documents'; else defaultData;">
+              <p class="heading">{{ item.title }}</p>
+              <div class="flex items-center gap-2">
+                <ng-container *ngIf="item.value.length === 0">
+                  <p class="description">-</p>
+                </ng-container>
+                <ng-container *ngFor="let data of item.value.slice(0, 2); let i = index;">
+                  <ng-container *ngIf="isImage(data); else pdf">
+                    <img *ngIf="isImage(data)" [src]="data" class="image"
+                      [ngStyle]="{'background': 'url(' + data + ') lightgray 50% / cover no-repeat'}" alt="Image" />
+                  </ng-container>
+                  <ng-template #pdf>
+                    <div class="pdf-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" height="40px"
+                        width="40px" version="1.1" id="Layer_1" viewBox="0 0 309.267 309.267" xml:space="preserve">
+                        <g>
+                          <path style="fill:#E2574C;"
+                            d="M38.658,0h164.23l87.049,86.711v203.227c0,10.679-8.659,19.329-19.329,19.329H38.658   c-10.67,0-19.329-8.65-19.329-19.329V19.329C19.329,8.65,27.989,0,38.658,0z" />
+                          <path style="fill:#B53629;"
+                            d="M289.658,86.981h-67.372c-10.67,0-19.329-8.659-19.329-19.329V0.193L289.658,86.981z" />
+                          <path style="fill:#FFFFFF;"
+                            d="M217.434,146.544c3.238,0,4.823-2.822,4.823-5.557c0-2.832-1.653-5.567-4.823-5.567h-18.44   c-3.605,0-5.615,2.986-5.615,6.282v45.317c0,4.04,2.3,6.282,5.412,6.282c3.093,0,5.403-2.242,5.403-6.282v-12.438h11.153   c3.46,0,5.19-2.832,5.19-5.644c0-2.754-1.73-5.49-5.19-5.49h-11.153v-16.903C204.194,146.544,217.434,146.544,217.434,146.544z    M155.107,135.42h-13.492c-3.663,0-6.263,2.513-6.263,6.243v45.395c0,4.629,3.74,6.079,6.417,6.079h14.159   c16.758,0,27.824-11.027,27.824-28.047C183.743,147.095,173.325,135.42,155.107,135.42z M155.755,181.946h-8.225v-35.334h7.413   c11.221,0,16.101,7.529,16.101,17.918C171.044,174.253,166.25,181.946,155.755,181.946z M106.33,135.42H92.964   c-3.779,0-5.886,2.493-5.886,6.282v45.317c0,4.04,2.416,6.282,5.663,6.282s5.663-2.242,5.663-6.282v-13.231h8.379   c10.341,0,18.875-7.326,18.875-19.107C125.659,143.152,117.425,135.42,106.33,135.42z M106.108,163.158h-7.703v-17.097h7.703   c4.755,0,7.78,3.711,7.78,8.553C113.878,159.447,110.863,163.158,106.108,163.158z" />
+                        </g>
+                      </svg>
+                    </div>
+                  </ng-template>
+                </ng-container>
+                <ng-container *ngIf="item.value.length > 2">
+                  <span class="additional-items-count">
+                    +{{ item.value.length - 2 }}
+                  </span>
+                </ng-container>
+              </div>
+            </ng-container>
+            <ng-template #defaultData>
+              <p class="heading">{{ item.title }}</p>
+              <p class="description">{{ item.field ? formatNumberWithCommas(item.value) : (item.value ? item.value : '-') }}</p>
+            </ng-template>
+          </div>
+        </div>
+  
+      </div>
+    </div>
+  
+    <div class="form-wrapper">
+      <div class="radio-buttons">
+        <button type="button" [class.selected]="selectedAction === 'sold'" (click)="selectAction('sold')">
+          <span class="radio-circle" [class.checked]="selectedAction === 'sold'"></span>
+          Sold
+        </button>
+        <button type="button" [class.selected]="selectedAction === 'transfer'" (click)="selectAction('transfer')">
+          <span class="radio-circle" [class.checked]="selectedAction === 'transfer'"></span>
+          Transfer
+        </button>
+      </div>
+  
+      <div *ngIf="selectedAction === 'sold'" class="form-section">
+        <form [formGroup]="soldForm">
+          <div class="row">
+            <div class="col">
+              <label for="userName" class="title">Name of User <sup class="text-alert-400">*</sup></label>
+              <input id="userName" formControlName="userName" type="text" placeholder="Enter Name of the user" />
+              <div *ngIf="soldForm.get('userName')?.errors && soldForm.get('userName')?.touched" class="error">
+                <small class="text-alert-400 text-xs mt-1" *ngIf="soldForm.get('userName')?.errors?.['required']">Name
+                  of user is required.</small>
+                <small class="text-alert-400 text-xs mt-1" *ngIf="soldForm.get('userName')?.errors?.['maxlength']">
+                  Name of user should not exceed 30 characters.</small>
+              </div>
+            </div>
+            <div class="col">
+              <label for="actualValue" class="title">Value at the Time of Death <sup
+                  class="text-alert-400">*</sup></label>
+              <input id="actualValue" (keypress)="validateNo($event)" formControlName="actualValue"
+                placeholder="Enter value at the time of death" type="text" />
+              <div *ngIf="soldForm.get('actualValue')?.errors && soldForm.get('actualValue')?.touched" class="error">
+                <small class="text-alert-400 text-xs mt-1" *ngIf="soldForm.get('actualValue')?.errors?.['required'] && soldForm.get('actualValue')!.touched">Value is required.</small>
+              </div>
+            </div>
+            <div class="col">
+              <label for="soldValue" class="title">Sold Value <sup class="text-alert-400">*</sup></label>
+              <input id="soldValue" (keypress)="validateNo($event)" formControlName="soldValue"
+                placeholder="Enter Sold Value" type="text" />
+              <div *ngIf="soldForm.get('soldValue')?.errors && soldForm.get('soldValue')?.touched" class="error">
+                <small class="text-alert-400 text-xs mt-1" *ngIf="soldForm.get('soldValue')?.errors?.['required'] && soldForm.get('soldValue')!.touched">Sold value is required.</small>
+              </div>
+            </div>
+          </div>
+  
+          <div class="row flex flex-col">
+            <label for="streetAddress">Street Address</label>
+            <input id="streetAddress" placeholder="Enter Street Address" formControlName="streetAddress" type="text" />
+          </div>
+  
+          <div class="row">
+            <div class="col">
+              <label for="city">City</label>
+              <input id="city" placeholder="Enter City" formControlName="city" type="text" />
+            </div>
+            <div class="col">
+              <label for="state">State</label>
+              <select id="state" class="stateSelect" formControlName="state">
+                <option *ngFor="let state of states" [value]="state.value">
+                  {{ state.display }}
+                </option>
+              </select>
+            </div>
+            <div class="col">
+              <label for="zipCode">Zip Code</label>
+              <input id="zipCode" placeholder="Enter Zip Code" appNumeric formControlName="zipCode" type="text" maxlength="6"/>
+              <span style="color:red;" *ngIf="soldForm.get('zipCode')?.hasError('zipcodeinvalid') && (soldForm.get('zipCode')?.touched || isSubmitted)">
+                Zipcode must be 5 characters long.
+              </span>
+            </div>
+          </div>
+  
+          <div class="file-upload-container" (dragover)="onDragOver($event)" (drop)="onDrop($event)"
+            (dragleave)="onDragLeave($event)" class="dropzone">
+            <p class="mb-2 heading">Upload Documents</p>
+            <div class="file-upload-box" [class.drag-over]="isDragOver">
+              <div *ngIf="draggingFile" class="dragging-file-info">
+                <span class="file-name">{{ draggingFile.name }}</span>
+              </div>
+              <label for="uploadDocument" class="file-upload-label">
+                <div class="file-upload-icon">
+                  <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M6.06934 0C2.75563 0 0.0693359 2.68629 0.0693359 6V36C0.0693359 39.3137 2.75562 42 6.06933 42H27.9924C31.3061 42 33.9924 39.3137 33.9924 36V12.9231L21.0693 0H6.06934Z"
+                      fill="#EFF0F1" />
+                    <rect x="4.60791" y="16.5674" width="10" height="2.5" rx="1.25" fill="#CDD0D3" />
+                    <rect x="4.60791" y="21.5674" width="20" height="2.5" rx="1.25" fill="#CDD0D3" />
+                    <rect x="4.60791" y="26.5674" width="20" height="2.5" rx="1.25" fill="#CDD0D3" />
+                    <path
+                      d="M33.9924 41.9999C38.0071 41.9999 41.2616 38.7453 41.2616 34.7307C41.2616 30.716 38.0071 27.4614 33.9924 27.4614C29.9777 27.4614 26.7231 30.716 26.7231 34.7307C26.7231 38.7453 29.9777 41.9999 33.9924 41.9999Z"
+                      fill="#0D99FF" />
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M34.5918 35.5961C34.5918 35.9274 34.3232 36.1961 33.9918 36.1961C33.6605 36.1961 33.3918 35.9274 33.3918 35.5961V33.0601L33.0411 33.4377C32.8156 33.6806 32.436 33.6946 32.1932 33.4692C31.9504 33.2437 31.9363 32.864 32.1618 32.6212L33.5522 31.1239C33.6657 31.0016 33.825 30.9321 33.9918 30.9321C34.1587 30.9321 34.318 31.0016 34.4315 31.1239L35.8218 32.6212C36.0473 32.8641 36.0332 33.2437 35.7904 33.4692C35.5476 33.6946 35.1679 33.6806 34.9425 33.4377L34.5918 33.0601V35.5961ZM31.4905 35.8104C31.4905 35.4791 31.2219 35.2104 30.8905 35.2104C30.5592 35.2104 30.2905 35.4791 30.2905 35.8104V36.4522C30.2905 37.4922 31.1338 38.3355 32.1738 38.3355H35.8101C36.8501 38.3355 37.6934 37.4922 37.6934 36.4522V35.8104C37.6934 35.4791 37.4247 35.2104 37.0934 35.2104C36.762 35.2104 36.4934 35.4791 36.4934 35.8104V36.4522C36.4934 36.8294 36.1873 37.1355 35.8101 37.1355H32.1738C31.7966 37.1355 31.4905 36.8294 31.4905 36.4522V35.8104Z"
+                      fill="white" />
+                    <path
+                      d="M21.0693 0L27.5309 6.46154L33.9924 12.9231H27.5693C23.9795 12.9231 21.0693 10.0129 21.0693 6.42308V0Z"
+                      fill="#CDD0D3" />
+                  </svg>
+                </div>
+                <div class="file-upload-text">
+                  <p class="file-upload-main-text">
+                    <span class="file-upload-browse">Browse</span> or Drag & Drop File
+                  </p>
+                  <p class="file-upload-supported">
+                    Supported Formats: JPEG, JPG, PNG, PDF, Word, XLSX
+                  </p>
+                  <p class="file-upload-size">
+                    Max file size is 50MB
+                  </p>
+                </div>
+              </label>
+              <input id="uploadDocument" type="file" class="file-upload-input"
+                (change)="onFileChange($event)" multiple #fileInput />
+            </div>
+          </div>
+  
+          <div class="uploaded-files-container" *ngIf="documentsArr.length > 0">
+            <h4 class="uploaded-files-header">Uploaded Files</h4>
+            <ul class="uploaded-files-list">
+              <li *ngFor="let file of documentsArr; let index = index;" class="uploaded-file-item">
+                <div class="file-upload-status">
+                  <div *ngIf="file.status === 'uploading'" class="file-upload-progress">
+                    <div class="progress-loader">
+                      <div class="semi-circle-loader"></div>
+                    </div>
+                    <span class="progress-text">Uploading... {{ file.progress }}%</span>
+                  </div>
+                  <div *ngIf="file.status === 'success'" class="file-upload-success">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16Z"
+                        fill="#00AE59" />
+                      <path d="M11.1109 5.86108L6.83312 10.1389L4.88867 8.19442" stroke="white" stroke-width="1.2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="file-name">{{ file.name }}</span>
+                  </div>
+                  <div *ngIf="file.status === 'error'" class="file-upload-error">
+                    <svg class="error-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                      <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v-2h-2v2zm0-4h2V7h-2v6z" />
+                    </svg>
+                    <span class="file-name">{{ file.name }}</span>
+                  </div>
+                  <div *ngIf="file.status === 'complete'" class="file-upload-complete">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M0.5 6C0.5 2.96243 2.96243 0.5 6 0.5H18C21.0376 0.5 23.5 2.96243 23.5 6V18C23.5 21.0376 21.0376 23.5 18 23.5H6C2.96243 23.5 0.5 21.0376 0.5 18V6Z"
+                        fill="white" stroke="#CDD0D3" />
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M13.825 5.84108H9.38962C8.00296 5.83577 6.86629 6.9411 6.83362 8.3271V15.4691C6.80296 16.8778 7.91962 18.0451 9.32829 18.0764C9.34896 18.0764 9.36896 18.0771 9.38962 18.0764H14.7156C16.1116 18.0198 17.2116 16.8664 17.2017 15.4691V9.35844L13.825 5.84108Z"
+                        stroke="#68717C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M13.6494 5.83325V7.77259C13.6494 8.71925 14.4147 9.48659 15.3614 9.48925H17.1981"
+                        stroke="#68717C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M13.5248 14.239H9.9248" stroke="#68717C" stroke-width="1.2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path d="M12.1621 11.7373H9.9248" stroke="#68717C" stroke-width="1.2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                    <span class="file-name">{{ file.name }}</span>
+                  </div>
+                  <button class="file-upload-remove" *ngIf="file.status === 'complete'" (click)="deleteFile(file, index)">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M9.16198 1.52002H6.52551C5.83693 1.51831 5.2325 1.97942 5.05382 2.64566C5.04987 2.66038 5.04639 2.67522 5.04339 2.69016L4.84073 3.69751H2.55105C2.15341 3.69751 1.83105 4.01986 1.83105 4.41751C1.83105 4.81515 2.15341 5.13751 2.55105 5.13751H13.13C13.5276 5.13751 13.85 4.81515 13.85 4.41751C13.85 4.01986 13.5276 3.69751 13.13 3.69751H10.844L10.6391 2.68885C10.6362 2.67451 10.6328 2.66025 10.629 2.64611C10.4513 1.98149 9.84872 1.52002 9.16198 1.52002ZM9.37456 3.69751L9.23458 3.00834C9.22256 2.97963 9.194 2.96002 9.16198 2.96002H6.52448H6.522V2.96002C6.48894 2.95991 6.46044 2.97947 6.44824 3.00829L6.30958 3.69751H9.37456ZM3.36171 5.71196C3.75829 5.68298 4.10328 5.98099 4.13226 6.37758L4.52391 11.738L4.52392 11.7381C4.57742 12.4715 5.1883 13.0393 5.92285 13.0393H9.75838C10.4936 13.0393 11.1038 12.4715 11.1573 11.7387L11.1573 11.7386L11.549 6.37759C11.5779 5.981 11.9229 5.68299 12.3195 5.71196C12.7161 5.74093 13.0141 6.08591 12.9851 6.4825L12.5935 11.8435C12.4851 13.3285 11.2486 14.4793 9.75838 14.4793H5.92285C4.43331 14.4793 3.19616 13.3286 3.08774 11.8429L3.08774 11.8428L2.69609 6.48251C2.66711 6.08592 2.96512 5.74093 3.36171 5.71196Z" fill="#68717C"/>
+                    </svg>                    
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </form>
+      </div>
+  
+      <div *ngIf="selectedAction === 'transfer'" class="form-section">
+        <form [formGroup]="transferForm">
+          <div class="row">
+            <div class="col">
+              <label for="transferName">Transfer Name</label>
+              <input id="transferName" formControlName="transferName" type="text" />
+            </div>
+            <div class="col">
+              <label for="transferDate">Transfer Date</label>
+              <input id="transferDate" formControlName="transferDate" type="date" />
+            </div>
+            <div class="col">
+              <label for="transferDetails">Details</label>
+              <input id="transferDetails" formControlName="transferDetails" type="text" />
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button class="footer__button footer__button--cancel" (click)="closeDialog()">Cancel</button>
+    <ng-container *ngIf="selectedAction === 'sold'">
+      <button class="footer__button footer__button--save" [disabled]="(soldForm.invalid || isSubmitted || isUpload)" (click)="onSubmit()">Save</button>
+    </ng-container>
+    <ng-container *ngIf="selectedAction === 'transfer'">
+      <button class="footer__button footer__button--save" [disabled]="(transferForm.invalid || isSubmitted || isUpload)" (click)="onSubmit()">Save</button>
+    </ng-container>
+  </div>
+</div>

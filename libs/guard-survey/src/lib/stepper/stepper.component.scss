@@ -1,0 +1,74 @@
+.stepper-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  overflow-x: auto;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.stepper-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.stepper-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-indicator {
+  color: #2e4360;
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f7f7f8;
+  border: 1px solid #cdd0d3;
+}
+
+.step-details {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+}
+
+.step-title {
+  color: #121b26;
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.step-progress {
+  color: #6d7b90;
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.step-default .step-indicator {
+  background-color: #f8f9fa;
+  color: #6c757d;
+}
+
+.step-active .step-indicator {
+  background-color: #0d99ff;
+  color: white;
+  border: none;
+}
+
+.step-filled .step-indicator {
+  background-color: #00ae59;
+  color: white;
+}

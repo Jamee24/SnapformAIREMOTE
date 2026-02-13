@@ -1,0 +1,83 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-top: 32px;
+}
+
+.title {
+  color: #121b26;
+  font-family: Inter;
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.subtitle {
+  color: #2e4360;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: center;
+  padding: 4px 0 32px 0;
+}
+
+.privacy-policy-card {
+  border: 1px solid #e1e3e5;
+  border-radius: 16px;
+  padding: 24px;
+  background-color: #fff;
+  min-height: 400px;
+  position: relative;
+}
+
+.policy-title {
+  color: #121b26;
+  font-family: Inter;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.policy-text {
+  color: #121b26;
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.bg-img {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.button-group {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 32px;
+  gap: 12px;
+}
+
+.btn {
+  display: flex;
+  height: 36px;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: Inter;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  border: 1px solid #cdd0d3;
+  background: #fff;
+}
+
+.agree-btn {
+  color: #fff;
+  background: #0d99ff;
+}

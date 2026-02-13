@@ -1,0 +1,43 @@
+
+  <div class="modalWrapper">
+    <div class="modalContent">
+      <div class="w-[100%] flex justify-center">
+        <div
+          class="gifBackgroundImage"
+         
+        >
+
+          <!-- <img *ngIf="isFromLawFirm" src="./assets/survey_complete.gif" alt="surveyCompleteImg">
+          <img  *ngIf="!isFromLawFirm"  src="./assets/images/brand/survey_complete.gif" alt="LawFormCompleteImg"> -->
+
+          <!-- <img [src]="isFromLawFirm ? './assets/images/brand/survey_complete.gif' : './assets/survey_complete.gif '" [alt]="isFromLawFirm ? 'LawFormCompleteImg' : 'surveyCompleteImg'"> -->
+          
+          <img [src]="isFromLawFirm ? './assets/images/brand/survey_complete.gif' : './assets/survey_complete.gif'" [alt]="isFromLawFirm ? 'LawFormCompleteImg' : 'surveyCompleteImg'">
+
+
+    
+
+
+
+        </div>
+      </div>
+    
+      <div class="text-align">Survey Form Completed!</div>
+      <div class="text-center pt-[5px]">
+        Thank you! Your survey has been completed successfully.
+      </div>
+      
+    </div>
+   
+    <div class="actionButtons">
+      <div class="flex justify-center w-full items-center">
+        <button
+          class="h-9 px-3 py-2 bg-white rounded-lg border border-gray-400 justify-center items-center inline-flex text-black text-sm font-medium leading-tight hover:scale-[1.02] transition-all"
+          mat-button
+          [mat-dialog-close]="false"
+        >
+          Close Window
+        </button>
+      </div>
+    </div>
+  </div>

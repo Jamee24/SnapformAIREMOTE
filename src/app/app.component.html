@@ -1,0 +1,23 @@
+<ng-container *ngIf="isLoading">
+  <div class="cssload-container">
+    <div class="cssload-speeding-wheel"></div>
+    <div class="saving-text">Saving...</div>
+  </div>
+</ng-container>
+
+
+
+<ng-container *ngIf="isLoadingData">
+    <div class="cssload-container">
+        <div class="cssload-speeding-wheel"></div>
+        <div class="saving-text">Loading...</div>
+    </div>
+</ng-container>
+<ng-container *ngIf="isDownloadingFile">
+    <div class="cssload-container">
+        <div class="cssload-speeding-wheel"></div>
+        <div class="saving-text">Downloading...</div>
+    </div>
+</ng-container>
+
+<router-outlet></router-outlet>

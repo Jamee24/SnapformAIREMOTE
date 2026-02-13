@@ -1,0 +1,1341 @@
+<style type="text/css">
+    .red-border {
+        border-radius: 10px !important;
+        border: 1px solid red !important;
+    }
+
+    .text-alert-400 {
+        --tw-text-opacity: 1;
+        color: rgb(234 15 11 / var(--tw-text-opacity));
+    }
+</style>
+<div class="decendentAssetsWrap">
+    <form (keydown.enter)="$event.preventDefault()">
+        <div class="justify-start items-start gap-2 flex">
+            <div class="w-0.5 h-6 bg-primary-400 rounded-sm"></div>
+            <div class="text-center text-typo-900 text-base font-semibold leading-normal">
+                User Interview
+            </div>
+        </div>
+        <div class="rounded-[10px] border border-[#E1E3E5] mt-4">
+            <div (click)="showCommon = !showCommon" class="flex justify-between items-center rounded-[10px] border border-[#E1E3E5] bg-gray-100 p-4 cursor-pointer">
+                <h2 class="text-[#121B26] font-inter text-[16px] font-semibold">Common Questions</h2>
+                <span class="transition-transform duration-300 ease-in-out" [ngClass]="{ 'rotate-icon': showCommon }">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16.3912 9.59961L11.7952 14.1956L7.19922 9.59961" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="px-4" *ngIf="showCommon">
+                <div class="py-3">
+                    <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                        1. Tangible personal property
+                    </h6>
+        
+                    <div class="inline-flex gap-2 pl-6">
+                        <label class="ts-card-radio">
+                            <input type="radio"
+                                   (click)="onChangeRadioClick('manual')"
+                                   name="doesTangiblePersonalPropertyInAmountOfManual"
+                                   [value]="surveyModal.inventoryClientDetails.doesTangiblePersonalPropertyInAmountOfManual"
+                                   [checked]="surveyModal.inventoryClientDetails.doesTangiblePersonalPropertyInAmountOfManual" />
+                            <span class="ts-block"> Manual </span>
+                        </label>
+                        <label class="ts-card-radio">
+                            <input type="radio"
+                                   (click)="onChangeRadioClick('auto')"
+                                   name="doesTangiblePersonalPropertyInAmountOfAuto"
+                                   [value]="surveyModal.inventoryClientDetails.doesTangiblePersonalPropertyInAmountOfAuto"
+                                   [checked]="surveyModal.inventoryClientDetails.doesTangiblePersonalPropertyInAmountOfAuto" />
+                            <span class="ts-block"> Auto </span>
+                        </label>
+        
+                    </div>
+                    <section class="gridWrapper pl-6">
+                        <div class="tableContainer overflow-x-auto my-2">
+                            <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                                <thead role="none" style="display: none">
+                                    <tr>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <ng-container>
+                                        <tr>
+                                            <td>
+                                                <div class="spacingTd" style="display: flex; text-align: center">
+                                                    <input type="text"
+                                                           style="width: 15%; text-align: center"
+                                                           value="US $"
+                                                           disabled="disabled"
+                                                           class="block focus:bg-focusBg w-full rounded-l-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 ng-pristine ng-valid ng-touched  customHover" />
+                                                    <input type="text" [disabled]="surveyModal.inventoryClientDetails.doesTangiblePersonalPropertyInAmountOfAuto"
+                                                           [ngModelOptions]="{standalone: true}"
+                                                           name="subTotal"
+                                                           (keypress)="validateNo($event)"
+                                                           (blur)="validateNoRoundOff($event)"
+                                                           placeholder="Tangible personal property"
+                                                           [(ngModel)]="surveyModal.inventoryClientDetails.tangiblePersonalProperty"
+                                                           class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900  customHover" />
+        
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </ng-container>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+        
+                <div class="py-3">
+                    <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                        2. Intangible personal property
+                    </h6>
+                    <div class="inline-flex gap-2 pl-6">
+        
+                        <label class="ts-card-radio">
+                            <input type="radio"
+                                   (click)="onChangeRadioClickForIntangible('manual')"
+                                   name="doesInTangiblePersonalPropertyInAmountOfManual"
+                                   [value]="surveyModal.inventoryClientDetails.doesInTangiblePersonalPropertyInAmountOfManual"
+                                   [checked]="surveyModal.inventoryClientDetails.doesInTangiblePersonalPropertyInAmountOfManual" />
+                            <span class="ts-block"> Manual </span>
+                        </label>
+                        <label class="ts-card-radio">
+                            <input type="radio"
+                                   (click)="onChangeRadioClickForIntangible('auto')"
+                                   name="doesInTangiblePersonalPropertyInAmountOfAuto"
+                                   [value]="surveyModal.inventoryClientDetails.doesInTangiblePersonalPropertyInAmountOfAuto"
+                                   [checked]="surveyModal.inventoryClientDetails.doesInTangiblePersonalPropertyInAmountOfAuto" />
+                            <span class="ts-block"> Auto </span>
+                        </label>
+                    </div>
+                    <section class="gridWrapper pl-6">
+                        <div class="tableContainer overflow-x-auto my-2">
+                            <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                                <thead role="none" style="display: none">
+                                    <tr>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <ng-container>
+                                        <tr>
+                                            <td>
+                                                <div class="spacingTd"
+                                                     style="display: flex; text-align: center">
+        
+                                                    <input type="text"
+                                                           style="width: 15%; text-align: center"
+                                                           value="US $"
+                                                           disabled="disabled"
+                                                           class="block focus:bg-focusBg w-full rounded-l-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 ng-pristine ng-valid ng-touched customHover" />
+        
+                                                    <input type="text"
+                                                           [disabled]="surveyModal.inventoryClientDetails.doesInTangiblePersonalPropertyInAmountOfAuto"
+                                                           name="subTotal"
+                                                           [ngModelOptions]="{standalone: true}"
+                                                           (keypress)="validateNo($event)"
+                                                           (blur)="validateNoRoundOff($event)"
+                                                           placeholder="Intangible personal property"
+                                                           [(ngModel)]="
+                                                                  surveyModal.inventoryClientDetails
+                                                                    .inTangiblePersonalProperty
+                                                                "
+                                                           class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </ng-container>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+        
+                <div class="py-3">
+                    <h6 class="text-gray-900 text-sm font-semibold mb-3.5">3. Real property</h6>
+                    <div class="inline-flex gap-2 pl-6">
+                        <label class="ts-card-radio">
+                            <input type="radio"
+                                   (click)="onChangeRadioClickForRealEstate('manual')"
+                                   name="_bond"
+                                   [value]="surveyModal.inventoryClientDetails.doesRealEstatePropertyInAmountOfManual"
+                                   [checked]="surveyModal.inventoryClientDetails.doesRealEstatePropertyInAmountOfManual" />
+                            <span class="ts-block"> Manual </span>
+                        </label>
+                        <label class="ts-card-radio">
+                            <input type="radio"
+                                   (click)="onChangeRadioClickForRealEstate('auto')"
+                                   name="_bond"
+                                   [value]="surveyModal.inventoryClientDetails.doesRealEstatePropertyInAmountOfAuto"
+                                   [checked]="surveyModal.inventoryClientDetails.doesRealEstatePropertyInAmountOfAuto" />
+                            <span class="ts-block"> Auto </span>
+                        </label>
+                    </div>
+                    <section class="gridWrapper pl-6">
+                        <div class="tableContainer overflow-x-auto my-2">
+                            <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                                <thead role="none" style="display: none">
+                                    <tr>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <ng-container>
+                                        <tr>
+                                            <td>
+                                                <div class="spacingTd"
+                                                     style="display: flex; text-align: center">
+        
+        
+        
+                                                    <input type="text"
+                                                           style="width: 15%; text-align: center"
+                                                           value="US $"
+                                                           disabled="disabled"
+                                                           class="block focus:bg-focusBg w-full rounded-l-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 ng-pristine ng-valid ng-touched customHover" />
+        
+                                                    <input type="text"
+                                                           [disabled]="surveyModal.inventoryClientDetails.doesRealEstatePropertyInAmountOfAuto"
+                                                           [ngModelOptions]="{standalone: true}"
+                                                           name="subTotal"
+                                                           (keypress)="validateNo($event)"
+                                                           (blur)="validateNoRoundOff($event)"
+                                                           placeholder="Real property"
+                                                           [(ngModel)]="
+                                  surveyModal.inventoryClientDetails.realEstate
+                                "
+                                                           class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </ng-container>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+                <ng-container *ngIf="isSurvingSpouseAlive">
+                    <div class="py-3">
+                        <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                            4. The fiduciary is also the surviving spouse of the decedent and waives
+                            notice of the taking of the inventory
+                        </h6>
+                        <div class="inline-flex gap-2 pl-6">
+                            <label class="ts-card-radio">
+                                <input type="radio"
+                                       [(ngModel)]="
+                          surveyModal.inventoryClientDetails.isFiduciaryAlsoSurvivingSpouse
+                        "
+                                       name="isFiduciaryAlsoSurvivingSpouse"
+                                       class="opacity-0 absolute"
+                                       [value]="true" />
+                                <span class="ts-block"> Yes </span>
+                            </label>
+                            <label class="ts-card-radio">
+                                <input type="radio"
+                                       name="isFiduciaryAlsoSurvivingSpouse"
+                                       [(ngModel)]="
+                          surveyModal.inventoryClientDetails.isFiduciaryAlsoSurvivingSpouse
+                        "
+                                       class=""
+                                       [value]="false" />
+                                <span class="ts-block"> No </span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="py-3">
+                        <h6 class="text-gray-900 text-sm font-semibold mb-3.5 flex gap-2">
+                            <span>5.</span> <span>Automobile values transferred to the surviving spouse (per R.C. 2106.18). The total of all entries below must not exceed $65,000 ($40,000 if date of death was before April 6, 2017).</span>
+                        </h6>
+                        <div class="inline-flex gap-2 pl-6">
+                            <label class="ts-card-radio">
+                                <input type="radio"
+                                       [(ngModel)]="surveyModal.inventoryClientDetails.doesVehicleTransferedWithSpouse"
+                                       name="doesVehicleTransferedWithSpouse"
+                                       class="opacity-0 absolute"
+                                       [value]="true" />
+                                <span class="ts-block"> Yes </span>
+                            </label>
+                            <label class="ts-card-radio">
+                                <input type="radio"
+                                       name="doesVehicleTransferedWithSpouse"
+                                       [(ngModel)]="surveyModal.inventoryClientDetails.doesVehicleTransferedWithSpouse"
+                                       class="opacity-0 absolute"
+                                       [value]="false"
+                                       (change)="onTransferredToSpouseNo()" />
+                                <span class="ts-block"> No </span>
+                            </label>
+                        </div>
+                        <div class="w-full lg:!w-full pt-[16px] pl-6" *ngIf="surveyModal.inventoryClientDetails.doesVehicleTransferedWithSpouse">
+                            <mat-form-field class="w-full matMultiSelectOutline">
+                                <mat-select style="font-size: 14px"
+                                            [multiple]="true"
+                                            [value]="selectedTransferredVehicles"
+                                            placeholder="Select Vehicles"
+                                            (selectionChange)="onTransferredVehiclesChange($event.value)">
+                                    <mat-select-trigger>
+                                        <div class="fieldWrapper customField">
+                                            <span *ngFor="let vehicle of selectedTransferredVehicles" class="chipWrapper">
+                                                {{ vehicle.year }}
+                                                {{ vehicle.model ? (vehicle.make + ' ' + vehicle.model) : vehicle.make }}
+                                                {{ vehicle.blueBook ? (' | ' + '$' + vehicle.blueBook) : '' }}
+                                                <button class="crossIconWrapper" type="button" (click)="removeTransferredVehicle(vehicle); $event.stopPropagation();">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                        <path d="M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M12 4L4 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </button>
+                                            </span>
+                                            <span *ngIf="selectedTransferredVehicles.length === 0" class="text-typo-300">Select vehicles</span>
+                                        </div>
+                                    </mat-select-trigger>
+                                    <mat-option *ngFor="let vehicle of lowestVehicleNonDrafted" [value]="vehicle">
+                                        {{ vehicle.year }}
+                                        {{ vehicle.model ? (vehicle.make + ' ' + vehicle.model) : vehicle.make }}
+                                        {{ vehicle.blueBook ? (' | ' + '$' + vehicle.blueBook) : '' }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <ng-container *ngIf="selectedTransferredVehicles && selectedTransferredVehicles.length > 0">
+                                <table class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                                    <thead class="bg-secondary-200 dark:bg-gray-700 font-semibold text-typo-800">
+                                        <tr class="divide-x divide-gray-200 dark:divide-gray-700">
+                                            <th>Year</th>
+                                            <th>Make</th>
+                                            <th>Model</th>
+                                            <th>Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <ng-container *ngFor="let vehicle of lowestVehicle; let i = index">
+                                            <tr *ngIf="vehicle.isVehicleTransferredToSpouse">
+                                                <td style="text-align: center;">
+                                                    {{vehicle.year ? vehicle.year : '-'}}
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    {{vehicle.make ? vehicle.make : '-'}}
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    {{vehicle.model ? vehicle.model : '-'}}
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    {{vehicle.blueBook ? vehicle.blueBook : '-'}}
+                                                </td>
+                                            </tr>
+                                        </ng-container>
+                                    </tbody>
+                                </table>
+                            </ng-container>
+                        </div>
+                    </div>
+                    <div class="py-3">
+                        <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                            <span>6.</span>
+                            Is the spouse entitled to the entire family allowances and multiple vehicles were selected pursuant to R.C. 2106.18?
+                        </h6>
+                        <div class="inline-flex gap-2 pl-6">
+                            <label class="ts-card-radio">
+                                <input type="radio" [ngModelOptions]="{standalone: true}"
+                                       [(ngModel)]="surveyModal.inventoryClientDetails.isLowestValueVehicle"
+                                       name="isLowestValueVehicle"
+                                       class="opacity-0 absolute"
+                                       [value]="true" />
+                                <span class="ts-block"> Yes </span>
+                            </label>
+                            <label class="ts-card-radio">
+                                <input type="radio" [ngModelOptions]="{standalone: true}"
+                                       (click)="deselectingValuesLowestVehicle()"
+                                       name="isLowestValueVehicle"
+                                       [(ngModel)]="surveyModal.inventoryClientDetails.isLowestValueVehicle"
+                                       class=""
+                                       [value]="false" />
+                                <span class="ts-block"> No </span>
+                            </label>
+                        </div>
+            
+                        <div class="gridWrapper pl-6" *ngIf="surveyModal.inventoryClientDetails.isLowestValueVehicle">
+                            <div class="tableContainer overflow-x-auto mb-2">
+                                <div class="w-full lg:!w-full pt-[16px]">
+                                    <span class="text-gray-900 text-sm font-semibold mb-4 block" *ngIf="surveyModal.inventoryClientDetails.isLowestValueVehicle">Add the lowest-valued vehicle the spouse selected.</span>
+                                    <mat-form-field class="matMultiSelectOutline" style="width: 400px">
+                                        <mat-select style="font-size: 14px"
+                                                    name="selectedLowestVehicle"
+                                                    [(ngModel)]="selectedLowestVehicle"
+                                                    (ngModelChange)="lowestVehicleSelected($event)"
+                                                    [ngModelOptions]="{ standalone: true }"
+                                                    placeholder="Add Lowest Vehicle..">
+                                            <mat-option style="font-size: 14px"
+                                                        *ngFor="let topping of lowestVehicleClassList; let i = index"
+                                                        [value]="i">
+                                                <span>
+                                                    {{
+             topping.model
+                                                        ? (topping.manufacturer + ' + ' + topping.model)
+                                                        : topping.manufacturer
+                                                    }}
+                                                    {{ topping.blueBook ? (' | ' + topping.blueBook) : '' }}
+                                                </span>
+                                            </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                                    <thead class="bg-secondary-200 dark:bg-gray-700 font-semibold text-typo-800">
+                                        <tr class="divide-x divide-gray-200 dark:divide-gray-700">
+                                            <th>Year</th>
+                                            <th>Make</th>
+                                            <th>Model</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <ng-container *ngFor="let vehicle of lowestVehicle; let i = index">
+                                            <tr *ngIf="vehicle.isLowestValuedVehical">
+                                                <td style="text-align: center;">
+                                                    {{vehicle.year ? vehicle.year : '-'}}
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    {{vehicle.make ? vehicle.make : '-'}}
+                                                </td>
+                                                <td style="text-align: center;">
+                                                    {{vehicle.model ? vehicle.model : '-'}}
+                                                </td>
+                                            </tr>
+                                        </ng-container>
+                                    </tbody>
+                                </table>
+            
+                            </div>
+                        </div>
+                    </div>
+                    <div class="py-3">
+                        <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                            <span>7.</span> Allowance for decedent's surviving spouse
+                        </h6>
+            
+                        <div class="inline-flex gap-2 pl-6">
+                            <label class="ts-card-radio">
+                                <input type="radio"
+                                       (click)="onChangeRadioClickAllowance('manual')"
+                                       name="allowanceAmountForSurvivingManual"
+                                       [value]="surveyModal.inventoryClientDetails.allowanceAmountForSurvivingManual"
+                                       [checked]="surveyModal.inventoryClientDetails.allowanceAmountForSurvivingManual" />
+                                <span class="ts-block"> Manual </span>
+                            </label>
+                            <label class="ts-card-radio">
+                                <input type="radio"
+                                       (click)="onChangeRadioClickAllowance('auto')"
+                                       name="allowanceAmountForSurvivingAuto"
+                                       [value]="surveyModal.inventoryClientDetails.allowanceAmountForSurvivingAuto"
+                                       [checked]="surveyModal.inventoryClientDetails.allowanceAmountForSurvivingAuto" />
+                                <span class="ts-block"> Auto </span>
+                            </label>
+            
+                        </div>
+                        <section class="gridWrapper pl-6">
+                            <div class="tableContainer overflow-x-auto my-2">
+                                <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                                    <thead role="none" style="display: none">
+                                        <tr>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <ng-container>
+                                            <tr>
+                                                <td>
+                                                    <div class="spacingTd" style="display: flex; text-align: center">
+                                                        <input type="text"
+                                                               style="width: 15%; text-align: center"
+                                                               value="US $"
+                                                               disabled="disabled"
+                                                               class="block focus:bg-focusBg w-full rounded-l-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 ng-pristine ng-valid ng-touched  customHover" />
+                                                        <input type="text" [disabled]="surveyModal.inventoryClientDetails.allowanceAmountForSurvivingAuto!=null?surveyModal.inventoryClientDetails.allowanceAmountForSurvivingAuto:false"
+                                                               [ngModelOptions]="{standalone: true}"
+                                                               name="subTotal"
+                                                               [ngClass]="{
+                                                                        'red-border':
+                                                                          (isValueGreaterThanValue || !isFormValid)
+                                                                      }"
+                                                               (keypress)="validateNo($event)"
+                                                               (blur)="validateNoRoundOff($event);checkForValueGreaterThanValue($event)"
+                                                               placeholder="Allowance for decedent's surviving spouse"
+                                                               [(ngModel)]="surveyModal.inventoryClientDetails.allowanceAmountForSurvivingSpouse"
+                                                               class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900  customHover" />
+            
+            
+                                                    </div>
+                                                </td>
+                                            </tr>
+            
+                                        </ng-container>
+                                    </tbody>
+                                </table>
+                                <span class="text-alert-400" *ngIf="isValueGreaterThanValue">Amount cannot be more than $40,000</span>
+                            </div>
+                        </section>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+
+        <div class="rounded-[10px] border border-[#E1E3E5] mt-4">
+            <div (click)="showPowerToSell = !showPowerToSell" class="flex justify-between items-center rounded-[10px] border border-[#E1E3E5] bg-gray-100 p-4 cursor-pointer">
+                <h2 class="text-[#121B26] font-inter text-[16px] font-semibold">Power to Sell</h2>
+                <span class="transition-transform duration-300 ease-in-out" [ngClass]="{ 'rotate-icon': showPowerToSell }">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16.3912 9.59961L11.7952 14.1956L7.19922 9.59961" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="px-4" *ngIf="showPowerToSell">
+            <div class="py-3">
+                <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                    <span *ngIf="isSurvingSpouseAlive">8.</span> <span *ngIf="!isSurvingSpouseAlive">4.</span> The power of sale consented to herein is general, and extends to all
+                    real estate in the estate
+                </h6>
+                <div class="inline-flex gap-2 pl-6">
+                    <label class="ts-card-radio">
+                        <input type="radio"
+                               [(ngModel)]="
+                  surveyModal.inventoryClientDetails
+                    .powerOfSaleConsentedHereinIsGeneral
+                "
+                               name="powerOfSaleConsentedHereinIsGeneral"
+                               class="opacity-0 absolute"
+                               [value]="true" />
+                        <span class="ts-block"> Yes </span>
+                    </label>
+                    <label class="ts-card-radio">
+                        <input type="radio"
+                               name="powerOfSaleConsentedHereinIsGeneral"
+                               [(ngModel)]="
+                  surveyModal.inventoryClientDetails
+                    .powerOfSaleConsentedHereinIsGeneral
+                "
+                               class=""
+                               [value]="false" />
+                        <span class="ts-block"> No </span>
+                    </label>
+                </div>
+            </div>
+    
+            <div class="py-3">
+                <h6 class="text-gray-900 font-semibold text-sm  mb-3.5">
+                    <span *ngIf="isSurvingSpouseAlive">9.</span> <span *ngIf="!isSurvingSpouseAlive">5.</span> The power of sale consented to herein is limited, and applies only to
+                    the parcels of real estate particularly described in certificate of
+                    transfer No
+                </h6>
+                <div class="inline-flex gap-2 pl-6">
+                    <label class="ts-card-radio">
+                        <input type="radio"
+                               [(ngModel)]="
+                                  surveyModal.inventoryClientDetails
+                                    .inCertificateOftransferNo
+                                "
+                               name="inCertificateOftransferNo"
+                               class="opacity-0 absolute"
+                               [value]="true" />
+                        <span class="ts-block"> Yes </span>
+                    </label>
+                    <label class="ts-card-radio">
+                        <input type="radio"
+                               name="inCertificateOftransferNo"
+                               [(ngModel)]="
+                              surveyModal.inventoryClientDetails
+                                .inCertificateOftransferNo
+                            "
+                               (change)="resetTransferNoPersonList()"
+                               class=""
+                               [value]="false" />
+                        <span class="ts-block"> No </span>
+                    </label>
+                </div>
+                <section class="gridWrapper pl-6" *ngIf="surveyModal.inventoryClientDetails.inCertificateOftransferNo">
+                    <div class="tableContainer overflow-x-auto my-2">
+                        <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                            <thead role="none" style="display: none">
+                                <tr>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <ng-container>
+                                    <tr>
+                                        <td>
+                                            <div class="spacingTd"
+                                                 style="display: flex; text-align: center">
+    
+                                                <input type="text"
+                                                       name="inCertificateOftransferNoTxt"
+                                                       (keypress)="validateNo($event)"
+                                                       placeholder="Transfer No."
+                                                       [(ngModel)]="
+                              surveyModal.inventoryClientDetails
+                                .inCertificateOftransferNoTxt
+                            "
+                                                       class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </ng-container>
+                                <mat-form-field class="w-full matMultiSelectOutline">
+                                    <mat-select style="font-size: 14px"
+                                                name="selectedTransferPerson"
+                                                [(ngModel)]="selectedTransferPerson"
+                                                (ngModelChange)="(selectedTransferPerson)"
+                                                [ngModelOptions]="{ standalone: true }"
+                                                multiple>
+                                        <mat-select-trigger>
+    
+                                            <div class="fieldWrapper customField">
+                                                <span *ngFor="let val of selectedTransferPerson; let i = index"
+                                                      class="chipWrapper">
+                                                    {{ getTransferPerson(val) }}
+    
+                                                    <button class="crossIconWrapper" (click)="onTransferPersonRemoved(i)">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                            <path d="M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                            <path d="M12 4L4 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        </svg>
+                                                    </button>
+                                                </span>
+    
+    
+    
+                                                <span *ngIf="(selectedTransferPerson?.length || 0) > 7"
+                                                      class="example-additional-selection text-sm">
+    
+                                                    (+{{ (selectedTransferPerson.length || 0) - 7}}
+                                                    {{ selectedTransferPerson.length === 8 ? 'other' : 'others' }})
+    
+    
+                                                </span>
+                                            </div>
+    
+    
+                                        </mat-select-trigger>
+                                        <mat-option style="font-size: 14px"
+                                                    *ngFor="let topping of transferPersonClassList; let i = index"
+                                                    [value]="topping.value"
+                                                    (click)="transferPersonSelected(topping.property, i, topping?.value)">
+                                            <span>
+                                                {{ topping.property }}
+                                            </span>
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                                <ng-container *ngFor="
+        let transferPerson of transferPersonDetailsArray;
+        let i = index
+        ">
+                                    <tr>
+                                        <td>
+                                            <div class="spacingTd">
+                                                <input type="text"
+                                                       [ngModelOptions]="{ standalone: true }"
+                                                       #field="ngModel"
+                                                       (change)="updateTransferPersonElement($event, i)"
+                                                       id="transferPerson_{{ i }}"
+                                                       name="transferPerson_{{ i }}"
+                                                       [value]="transferPerson"
+                                                       [ngModel]="transferPerson"
+                                                       class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+    
+                                            </div>
+                                        </td>
+                                        <td role="button">
+                                            <div class="spacingTd">
+                                                <button (click)="removeTransferPersonDetails(i)"
+                                                        _ngcontent-ng-c4273852468=""
+                                                        type="button"
+                                                        role="button"
+                                                        class="p-[8px] rounded-[4px] transition-all hover:bg-alert-300 border border-transparent hover:scale-[.95] focus:scale-[.90] focus:bg-alert-300 focus:outline-none outline-none">
+                                                    <svg _ngcontent-ng-c4273852468=""
+                                                         xmlns="http://www.w3.org/2000/svg"
+                                                         width="20"
+                                                         height="20"
+                                                         viewBox="0 0 20 20"
+                                                         fill="none"
+                                                         class="mx-auto">
+                                                        <path _ngcontent-ng-c4273852468=""
+                                                              fill-rule="evenodd"
+                                                              clip-rule="evenodd"
+                                                              d="M11.4519 2.07999H8.1561C7.37675 2.07795 6.69277 2.59977 6.49058 3.35366C6.48663 3.36838 6.48315 3.38322 6.48014 3.39817L6.19775 4.80185H3.18826C2.79062 4.80185 2.46826 5.1242 2.46826 5.52185C2.46826 5.91949 2.79062 6.24185 3.18826 6.24185H16.4119C16.8095 6.24185 17.1319 5.91949 17.1319 5.52185C17.1319 5.1242 16.8095 4.80185 16.4119 4.80185H13.4073L13.1219 3.39686C13.119 3.38251 13.1156 3.36825 13.1119 3.35411C12.9107 2.60217 12.2289 2.07999 11.4519 2.07999ZM11.9379 4.80185L11.7165 3.71167C11.6793 3.59816 11.5727 3.51999 11.4519 3.51999H8.15504H8.15257V3.51999C8.03027 3.51957 7.92349 3.59764 7.88596 3.71149L7.6666 4.80185H11.9379ZM4.21469 7.31943C4.61128 7.29045 4.95627 7.58846 4.98525 7.98505L5.47481 14.6855L5.47482 14.6856C5.54856 15.6965 6.39044 16.4791 7.403 16.4791H12.1974C13.2108 16.4791 14.0519 15.6964 14.1256 14.6864L14.1257 14.6864L14.6152 7.98506C14.6441 7.58847 14.9891 7.29046 15.3857 7.31943C15.7823 7.3484 16.0803 7.69338 16.0513 8.08997L15.5618 14.7912L15.5618 14.7913C15.4332 16.5535 13.9658 17.9191 12.1974 17.9191H7.403C5.63545 17.9191 4.1673 16.5535 4.03864 14.7905L4.03864 14.7904L3.54907 8.08998C3.5201 7.69339 3.81811 7.34841 4.21469 7.31943Z"
+                                                              class="fill-alert-400 hover:fill-alert-500"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </ng-container>
+                                <button type="button"
+                                        class="inline-flex gap-[10px] mt-2 items-center justify-center text-primary-400"
+                                        (click)="addTransferPersonDetails()">
+                                    <svg width="16"
+                                         height="16"
+                                         viewBox="0 0 16 16"
+                                         fill="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd"
+                                              clip-rule="evenodd"
+                                              d="M8.69402 3.16669C8.69402 2.75247 8.35823 2.41669 7.94402 2.41669C7.5298 2.41669 7.19402 2.75247 7.19402 3.16669V7.19405H3.16666C2.75244 7.19405 2.41666 7.52983 2.41666 7.94405C2.41666 8.35826 2.75244 8.69405 3.16666 8.69405H7.19402V12.7214C7.19402 13.1356 7.5298 13.4714 7.94402 13.4714C8.35823 13.4714 8.69402 13.1356 8.69402 12.7214V8.69405H12.7214C13.1356 8.69405 13.4714 8.35826 13.4714 7.94405C13.4714 7.52983 13.1356 7.19405 12.7214 7.19405H8.69402V3.16669Z"
+                                              fill="#0D99FF" />
+                                    </svg>
+                                    Add More
+                                </button>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+            </div>
+        </div>
+
+        <div class="rounded-[10px] border border-[#E1E3E5] mt-4">
+            <div (click)="showBond = !showBond" class="flex justify-between items-center rounded-[10px] border border-[#E1E3E5] bg-gray-100 p-4 cursor-pointer">
+                <h2 class="text-[#121B26] font-inter text-[16px] font-semibold">Bond</h2>
+                <span class="transition-transform duration-300 ease-in-out" [ngClass]="{ 'rotate-icon': showBond }">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16.3912 9.59961L11.7952 14.1956L7.19922 9.59961" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="px-4" *ngIf="showBond">
+                <div class="py-3">
+                    <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                        <span *ngIf="isSurvingSpouseAlive">10.</span> <span *ngIf="!isSurvingSpouseAlive">6.</span>
+                        Applicant offers the attached bond in the amount of
+                    </h6>
+                    <div class="inline-flex gap-2 pl-6">
+                        <label class="ts-card-radio">
+                            <input type="radio" (click)="onChangeRadioClickBond('manual')" name="_bond"
+                                [value]="surveyModal.inventoryClientDetails.doesApplicantOfferAttachedBondInAmountOfManual"
+                                [checked]="surveyModal.inventoryClientDetails.doesApplicantOfferAttachedBondInAmountOfManual" />
+                            <span class="ts-block"> Manual </span>
+                        </label>
+                        <label class="ts-card-radio">
+                            <input type="radio" (click)="onChangeRadioClickBond('auto')" name="_bond"
+                                [value]="surveyModal.inventoryClientDetails.doesApplicantOfferAttachedBondInAmountOfAuto"
+                                [checked]="surveyModal.inventoryClientDetails.doesApplicantOfferAttachedBondInAmountOfAuto" />
+                            <span class="ts-block"> Auto </span>
+                        </label>
+                        <label class="ts-card-radio">
+                            <input type="radio" name="_bond" (click)="onChangeRadioClickBond('default')"
+                                [value]="surveyModal.inventoryClientDetails.doesApplicantOfferAttachedBondInAmountOfDefault"
+                                [checked]="surveyModal.inventoryClientDetails.doesApplicantOfferAttachedBondInAmountOfDefault" />
+                            <span class="ts-block"> No Bond </span>
+                        </label>
+                    </div>
+                    <section class="gridWrapper pl-6" *ngIf="surveyModal.inventoryClientDetails.doesApplicantOfferAttachedBondInAmountOfManual">
+                        <div class="tableContainer overflow-x-auto my-2">
+                            <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                                <thead role="none" style="display: none">
+                                    <tr>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <ng-container>
+                                        <tr>
+                                            <td>
+                                                <div class="flex gap-6 items-center">
+                                                    <!-- Amount -->
+                                                    <div>
+                                                        <label for="bondAmountManual">Amount</label>
+                                                        <div class="spacingTd" style="display: flex; text-align: center">
+                                                            <input type="text" style="width:100px; text-align: center" value="US $"
+                                                                disabled="disabled"
+                                                                class="block focus:bg-focusBg w-full rounded-l-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 ng-pristine ng-valid ng-touched customHover" />
+                                                            <input type="text"
+                                                                name="additionalBond"
+                                                                (keypress)="validateNo($event)"
+                                                                (blur)="validateNoRoundOff($event)"
+                                                                placeholder="Enter Amount"
+                                                                (input)="onPropertyChange('additionalBond'); isBondAmountValid = true"
+                                                                [(ngModel)]="surveyModal.inventoryClientDetails.additionalBond"
+                                                                [ngClass]="{'red-border': !isBondAmountValid}"
+                                                                class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+                                                        </div>
+                                                    </div>
+                                                    <!-- Bond Date -->
+                                                    <div class="bond-date-picker" style="width:250px">
+                                                        <label for="bondDateManual">Bond Date</label>
+                                                        <div class="spacingTd relative">
+                                                            <input type="text"
+                                                                [ngModel]="surveyModal.inventoryClientDetails.applicantOffersAttachedBondList[0]?.bondDate"
+                                                                (ngModelChange)="onBondDateChange($event)"
+                                                                name="bondDateManual" [ngModelOptions]="{ standalone: true }"
+                                                                placeholder="Select Date"
+                                                                [ngClass]="{'red-border': !isBondDateValid}"
+                                                                class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover cursor-pointer"
+                                                                readonly [matDatepicker]="bondDatePickerManual"
+                                                                (click)="bondDatePickerManual.open()" />
+                                                            <button class="absolute right-[20px] top-[50%] translate-y-[-50%]"
+                                                                type="button"
+                                                                (click)="$event.stopPropagation(); bondDatePickerManual.open()">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="20"
+                                                                    viewBox="0 0 18 20" fill="none">
+                                                                    <path d="M1.57715 7.83691H16.4304" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M12.7021 11.0916H12.7099" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M9.00391 11.0916H9.01163" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M5.29785 11.0916H5.30557" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M12.7021 14.3303H12.7099" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M9.00391 14.3303H9.01163" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M5.29785 14.3303H5.30557" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M12.3701 1.66675V4.40906" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M5.6377 1.66675V4.40906" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                                        d="M12.5319 2.98267H5.4758C3.02856 2.98267 1.5 4.34594 1.5 6.85185V14.3932C1.5 16.9385 3.02856 18.3333 5.4758 18.3333H12.5242C14.9791 18.3333 16.5 16.9622 16.5 14.4563V6.85185C16.5077 4.34594 14.9868 2.98267 12.5319 2.98267Z"
+                                                                        stroke="#68717C" stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                </svg>
+                                                            </button>
+                                                            <mat-datepicker #bondDatePickerManual></mat-datepicker>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </ng-container>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="gridWrapper pl-6" *ngIf="surveyModal.inventoryClientDetails.doesApplicantOfferAttachedBondInAmountOfAuto">
+                        <div class="tableContainer overflow-x-auto my-2">
+                            <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                                <thead role="none" style="display: none">
+                                    <tr>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <ng-container>
+                                        <tr>
+                                            <td>
+                                                <div class="flex gap-6 items-center">
+                                                    <div>
+                                                        <label for="bondAmount">Amount</label>
+                                                        <div class="spacingTd" style="display: flex; text-align: center">
+                                                            <input type="text" readonly style="width:100px; text-align: center"
+                                                                value="US $" disabled="disabled"
+                                                                class="block focus:bg-focusBg w-full rounded-l-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 ng-pristine ng-valid ng-touched customHover " />
+                                                            <input type="text" disabled="disabled" readonly 
+                                                                name="bondAmount"
+                                                                [value]="surveyModal.inventoryClientDetails.additionalBond || surveyModal.inventoryClientDetails.applicantOffersAttachedBondList[0]?.amount || ''"
+                                                                class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900  customHover" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="bond-date-picker" style="width:250px">
+                                                        <label for="bondDate">Bond Date</label>
+                                                        <div class="spacingTd relative">
+                                                            <input type="text"
+                                                                [ngModel]="surveyModal.inventoryClientDetails.applicantOffersAttachedBondList[0]?.bondDate"
+                                                                (ngModelChange)="onBondDateChange($event)"
+                                                                name="bondDate" [ngModelOptions]="{ standalone: true }"
+                                                                placeholder="Select Date"
+                                                                [ngClass]="{'red-border': !isBondDateValid}"
+                                                                class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover cursor-pointer"
+                                                                readonly [matDatepicker]="bondDatePicker"
+                                                                (click)="bondDatePicker.open()" />
+                                                            <button class="absolute right-[20px] top-[50%] translate-y-[-50%]"
+                                                                type="button"
+                                                                (click)="$event.stopPropagation(); bondDatePicker.open()">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="20"
+                                                                    viewBox="0 0 18 20" fill="none">
+                                                                    <path d="M1.57715 7.83691H16.4304" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M12.7021 11.0916H12.7099" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M9.00391 11.0916H9.01163" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M5.29785 11.0916H5.30557" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M12.7021 14.3303H12.7099" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M9.00391 14.3303H9.01163" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M5.29785 14.3303H5.30557" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M12.3701 1.66675V4.40906" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path d="M5.6377 1.66675V4.40906" stroke="#68717C"
+                                                                        stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                                        d="M12.5319 2.98267H5.4758C3.02856 2.98267 1.5 4.34594 1.5 6.85185V14.3932C1.5 16.9385 3.02856 18.3333 5.4758 18.3333H12.5242C14.9791 18.3333 16.5 16.9622 16.5 14.4563V6.85185C16.5077 4.34594 14.9868 2.98267 12.5319 2.98267Z"
+                                                                        stroke="#68717C" stroke-width="1.5" stroke-linecap="round"
+                                                                        stroke-linejoin="round" />
+                                                                </svg>
+                                                            </button>
+                                                            <mat-datepicker #bondDatePicker></mat-datepicker>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </ng-container>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-[10px] border border-[#E1E3E5] mt-4">
+            <div (click)="showServiceInventoryHearing = !showServiceInventoryHearing" class="flex justify-between items-center rounded-[10px] border border-[#E1E3E5] bg-gray-100 p-4 cursor-pointer">
+                <h2 class="text-[#121B26] font-inter text-[16px] font-semibold">Service of Inventory Hearing</h2>
+                <span class="transition-transform duration-300 ease-in-out" [ngClass]="{ 'rotate-icon': showServiceInventoryHearing }">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16.3912 9.59961L11.7952 14.1956L7.19922 9.59961" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="px-4" *ngIf="showServiceInventoryHearing">
+                <div class="py-3">
+                    <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                        <span *ngIf="isSurvingSpouseAlive">11.</span> <span *ngIf="!isSurvingSpouseAlive">7.</span> Waiver of Notice of hearing on inventory
+                    </h6>
+                    <section class="gridWrapper pl-6">
+                        <div class="tableContainer overflow-x-auto my-2">
+                            <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                                <thead role="none" style="display: none">
+                                    <tr>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <mat-form-field class="w-full matMultiSelectOutline">
+                                        <mat-select style="font-size: 14px"
+                                                    name="selectedWaivers"
+                                                    [(ngModel)]="selectedWaivers"
+                                                    (ngModelChange)="(selectedWaivers)"
+                                                    [ngModelOptions]="{ standalone: true }"
+                                                    [compareWith]="compareSelectedItems"
+                                                    multiple
+                                                    placeholder="Waiver of Notice of hearing on inventory">
+                                            <mat-select-trigger>
+                                                <div class="fieldWrapper customField">
+                                                    <span *ngFor="let val of selectedWaivers; let i = index"
+                                                          class="chipWrapper"
+                                                          [attr.tabindex]="0"
+                                                          (keydown)="handleKeydown($event, i)"
+                                                          (focus)="setFocusedIndex(i)">
+                                                        {{ getWaivers(val) }}
+        
+                                                        <button class="crossIconWrapper" (click)="onWaiversRemoved(i)"
+                                                                tabindex="-1">
+                                                            <!-- Make button not focusable with Tab -->
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                                <path d="M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                <path d="M12 4L4 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                            </svg>
+                                                        </button>
+                                                    </span>
+        
+                                                    <span *ngIf="(selectedWaivers?.length || 0) > 7" class="example-additional-selection text-sm">
+                                                        (+{{ (selectedWaivers.length || 0) - 7}}
+                                                        {{ selectedWaivers.length === 8 ? 'other' : 'others' }})
+                                                    </span>
+                                                </div>
+                                            </mat-select-trigger>
+                                            <mat-option *ngIf="decedentHeir && decedentHeir.length > 0"
+                                                        [value]="'all'"
+                                                        [class.selected-option]="isAllSelected()"
+                                                        (click)="$event.stopPropagation(); toggleSelectAll()">
+                                                Select All
+                                            </mat-option>
+                                            <mat-option style="font-size: 14px"
+                                                        *ngFor="let topping of waiverClassList; let i = index"
+                                                        [value]="topping.value"
+                                                        (click)="waiverSelected(topping.property, i, topping?.value)">
+                                                <span>{{ topping.property }}</span>
+                                            </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+        
+                                    <ng-container *ngFor="
+                                        let personEntitledToWaiver of onSaveWaiver;
+                                        let i = index
+                                        ">
+                                        <tr>
+                                            <td>
+                                                <div class="spacingTd">
+                                                    <input type="text"
+                                                           [ngModelOptions]="{ standalone: true }"
+                                                           #field="ngModel"
+                                                           (change)="updateWaiverElement($event, i)"
+                                                           placeholder="Waiver of Notice of hearing on inventory"
+                                                           id="personEntitledToWaiver_{{ i }}"
+                                                           name="personEntitledToWaiver_{{ i }}"
+                                                           [value]="personEntitledToWaiver"
+                                                           [ngModel]="personEntitledToWaiver"
+                                                           class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+        
+                                                </div>
+                                            </td>
+                                            <td role="button">
+                                                <div class="spacingTd">
+                                                    <button (click)="removeWaiverDetails(i)"
+                                                            _ngcontent-ng-c4273852468=""
+                                                            role="button"
+                                                            type="button"
+                                                            class="p-[8px] rounded-[4px] transition-all hover:bg-alert-300 border border-transparent hover:scale-[.95] focus:scale-[.90] focus:bg-alert-300 focus:outline-none outline-none">
+                                                        <svg _ngcontent-ng-c4273852468=""
+                                                             xmlns="http://www.w3.org/2000/svg"
+                                                             width="20"
+                                                             height="20"
+                                                             viewBox="0 0 20 20"
+                                                             fill="none"
+                                                             class="mx-auto">
+                                                            <path _ngcontent-ng-c4273852468=""
+                                                                  fill-rule="evenodd"
+                                                                  clip-rule="evenodd"
+                                                                  d="M11.4519 2.07999H8.1561C7.37675 2.07795 6.69277 2.59977 6.49058 3.35366C6.48663 3.36838 6.48315 3.38322 6.48014 3.39817L6.19775 4.80185H3.18826C2.79062 4.80185 2.46826 5.1242 2.46826 5.52185C2.46826 5.91949 2.79062 6.24185 3.18826 6.24185H16.4119C16.8095 6.24185 17.1319 5.91949 17.1319 5.52185C17.1319 5.1242 16.8095 4.80185 16.4119 4.80185H13.4073L13.1219 3.39686C13.119 3.38251 13.1156 3.36825 13.1119 3.35411C12.9107 2.60217 12.2289 2.07999 11.4519 2.07999ZM11.9379 4.80185L11.7165 3.71167C11.6793 3.59816 11.5727 3.51999 11.4519 3.51999H8.15504H8.15257V3.51999C8.03027 3.51957 7.92349 3.59764 7.88596 3.71149L7.6666 4.80185H11.9379ZM4.21469 7.31943C4.61128 7.29045 4.95627 7.58846 4.98525 7.98505L5.47481 14.6855L5.47482 14.6856C5.54856 15.6965 6.39044 16.4791 7.403 16.4791H12.1974C13.2108 16.4791 14.0519 15.6964 14.1256 14.6864L14.1257 14.6864L14.6152 7.98506C14.6441 7.58847 14.9891 7.29046 15.3857 7.31943C15.7823 7.3484 16.0803 7.69338 16.0513 8.08997L15.5618 14.7912L15.5618 14.7913C15.4332 16.5535 13.9658 17.9191 12.1974 17.9191H7.403C5.63545 17.9191 4.1673 16.5535 4.03864 14.7905L4.03864 14.7904L3.54907 8.08998C3.5201 7.69339 3.81811 7.34841 4.21469 7.31943Z"
+                                                                  class="fill-alert-400 hover:fill-alert-500"></path>
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </ng-container>
+                                    <button type="button"
+                                            class="inline-flex gap-[10px] mt-2 items-center justify-center text-primary-400"
+                                            (click)="addWaiverDetails()">
+                                        <svg width="16"
+                                             height="16"
+                                             viewBox="0 0 16 16"
+                                             fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd"
+                                                  clip-rule="evenodd"
+                                                  d="M8.69402 3.16669C8.69402 2.75247 8.35823 2.41669 7.94402 2.41669C7.5298 2.41669 7.19402 2.75247 7.19402 3.16669V7.19405H3.16666C2.75244 7.19405 2.41666 7.52983 2.41666 7.94405C2.41666 8.35826 2.75244 8.69405 3.16666 8.69405H7.19402V12.7214C7.19402 13.1356 7.5298 13.4714 7.94402 13.4714C8.35823 13.4714 8.69402 13.1356 8.69402 12.7214V8.69405H12.7214C13.1356 8.69405 13.4714 8.35826 13.4714 7.94405C13.4714 7.52983 13.1356 7.19405 12.7214 7.19405H8.69402V3.16669Z"
+                                                  fill="#0D99FF" />
+                                        </svg>
+                                        Add More
+                                    </button>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+        
+                <div class="py-3">
+                    <h6 class="text-gray-900 text-sm font-semibold  mb-3.5 flex gap-[4px]">
+                        <span *ngIf="isSurvingSpouseAlive">12.</span> <span *ngIf="!isSurvingSpouseAlive">8.</span>
+        
+                        The hearing on the inventory of decedent's assets  will be held
+        
+                        <div class="spacingTd relative">
+                            <input type="text"
+                                   required
+                                   [(ngModel)]="surveyModal.inventoryClientDetails.hearingOnAssetApplicationDate"
+                                   name="dob"
+                                   [ngModelOptions]="{ standalone: true }"
+                                   placeholder="MM/DD/YYYY"
+                                   class="cursor-pointer w-[120px]"
+                                   readonly
+                                   [matDatepicker]="dateOfDeathPickerAsset"
+                                   (click)="dateOfDeathPickerAsset.open()" />
+                            <button class="absolute right-[20px] top-[50%] translate-y-[-50%]" (click)="$event.stopPropagation(); dateOfDeathPickerAsset.open()">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     width="18"
+                                     height="20"
+                                     viewBox="0 0 18 20"
+                                     fill="none">
+                                    <path d="M1.57715 7.83691H16.4304"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M12.7021 11.0916H12.7099"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M9.00391 11.0916H9.01163"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M5.29785 11.0916H5.30557"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M12.7021 14.3303H12.7099"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M9.00391 14.3303H9.01163"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M5.29785 14.3303H5.30557"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M12.3701 1.66675V4.40906"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M5.6377 1.66675V4.40906"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path fill-rule="evenodd"
+                                          clip-rule="evenodd"
+                                          d="M12.5319 2.98267H5.4758C3.02856 2.98267 1.5 4.34594 1.5 6.85185V14.3932C1.5 16.9385 3.02856 18.3333 5.4758 18.3333H12.5242C14.9791 18.3333 16.5 16.9622 16.5 14.4563V6.85185C16.5077 4.34594 14.9868 2.98267 12.5319 2.98267Z"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                            <mat-datepicker #dateOfDeathPickerAsset></mat-datepicker>
+                        </div>
+                        , at
+        
+                        <input [ngxTimepicker]="dateOfDeathTimePickerAsset"
+                               [(ngModel)]="this.surveyModal.inventoryClientDetails.hearingOnAssetApplicationTime"
+                               class="border-[1.5px] w-[80px] pl-[4px]"
+                               [formControl]="formControlItem"
+                               (click)="splitValue(formControlItem.value)"
+                               (keydown)="onTimePickerKeyDown($event, dateOfDeathTimePickerAsset)" />
+        
+                        <ngx-material-timepicker #dateOfDeathTimePickerAsset></ngx-material-timepicker>
+        
+                        hearing
+                        in this Court.
+                    </h6>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-[10px] border border-[#E1E3E5] mt-4">
+            <div (click)="showNoticeOfMedicaid = !showNoticeOfMedicaid" class="flex justify-between items-center rounded-[10px] border border-[#E1E3E5] bg-gray-100 p-4 cursor-pointer">
+                <h2 class="text-[#121B26] font-inter text-[16px] font-semibold">Notice to Medicaid</h2>
+                <span class="transition-transform duration-300 ease-in-out" [ngClass]="{ 'rotate-icon': showNoticeOfMedicaid }">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16.3912 9.59961L11.7952 14.1956L7.19922 9.59961" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="px-4" *ngIf="showNoticeOfMedicaid">
+                <div class="py-3">
+                    <h6 class="text-gray-900 text-sm font-semibold mb-3.5 flex gap-[4px]">
+
+                        <span *ngIf="isSurvingSpouseAlive">13.</span> <span *ngIf="!isSurvingSpouseAlive">9.</span>
+                        Medicaid service completed on
+                        <div class="spacingTd relative">
+                            <input type="text"
+                                   required
+                                   [(ngModel)]="surveyModal.inventoryClientDetails.hearingOnApplicationDate"
+                                   name="dob"
+                                   [ngModelOptions]="{ standalone: true }"
+                                   placeholder="MM/DD/YYYY"
+                                   class="cursor-pointer w-[120px]"
+                                   readonly
+                                   [matDatepicker]="dateOfDeathPickerRemote"
+                                   (click)="dateOfDeathPickerRemote.open()" />
+                            <button class="absolute right-[20px] top-[50%] translate-y-[-50%]" href="javascript:void(0);" (click)="$event.stopPropagation(); dateOfDeathPickerRemote.open()">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     width="18"
+                                     height="20"
+                                     viewBox="0 0 18 20"
+                                     fill="none">
+                                    <path d="M1.57715 7.83691H16.4304"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M12.7021 11.0916H12.7099"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M9.00391 11.0916H9.01163"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M5.29785 11.0916H5.30557"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M12.7021 14.3303H12.7099"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M9.00391 14.3303H9.01163"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M5.29785 14.3303H5.30557"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M12.3701 1.66675V4.40906"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M5.6377 1.66675V4.40906"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path fill-rule="evenodd"
+                                          clip-rule="evenodd"
+                                          d="M12.5319 2.98267H5.4758C3.02856 2.98267 1.5 4.34594 1.5 6.85185V14.3932C1.5 16.9385 3.02856 18.3333 5.4758 18.3333H12.5242C14.9791 18.3333 16.5 16.9622 16.5 14.4563V6.85185C16.5077 4.34594 14.9868 2.98267 12.5319 2.98267Z"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                            <mat-datepicker #dateOfDeathPickerRemote></mat-datepicker>
+                        </div>
+                    </h6>
+                </div>
+        
+                <div class="py-3">
+                    <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                        <span *ngIf="isSurvingSpouseAlive">14.</span> <span *ngIf="!isSurvingSpouseAlive">10.</span>
+                        Check all applicable boxes:
+                    </h6>
+                    <section class="gridWrapper pl-6">
+                        <div class="tableContainer overflow-x-auto my-2">
+                            <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                                <thead role="none" style="display: none">
+                                    <tr>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <ng-container>
+                                        <tr>
+                                            <td>
+                                                <div class="spacingTd checkWrapper"
+                                                     style="display: flex;
+                                                             align-items: flex-start;
+                                                             flex-direction: column;
+                                                             justify-content: flex-start;
+                                                             flex-wrap: wrap;
+                                                             column-gap: 60px;
+                                                             row-gap: 16px
+                                                                             ">
+        
+                                                    <div class="inpuBox">
+                                                        <label class="switch flex items-center gap-2" for="isCopyOfScheduleOfAssets">
+                                                            <input type="checkbox"
+                                                                   name="isCopyOfScheduleOfAssets"
+                                                                   id="isCopyOfScheduleOfAssets"
+                                                                   class="cursor-pointer"
+                                                                   [value]="true"
+                                                                   [(ngModel)]="surveyModal.inventoryClientDetails.isCopyOfScheduleOfAssets">
+        
+                                                            <small class="cursor-pointer" style="font-size: 0.875rem;">
+                                                                A copy of the Schedule of Assets (Form 6.1) or Assets and Liabilities (Form 5.1) is attached.
+                                                            </small>
+                                                        </label>
+                                                    </div>
+        
+                                                    <div class="inpuBox">
+                                                        <label class="flex gap-2 items-start" for="isScheduleOfAnyOtherRealProperty">
+                                                            <input type="checkbox"
+                                                                   name="isScheduleOfAnyOtherRealProperty"
+                                                                   id="isScheduleOfAnyOtherRealProperty"
+                                                                   class="cursor-pointer mt-1"
+                                                                   [value]="true"
+                                                                   [(ngModel)]="surveyModal.inventoryClientDetails.isScheduleOfAnyOtherRealProperty">
+                                                            <small class="cursor-pointer" style="font-size: 0.875rem;">
+                                                                A schedule of any other real and personal property and other assets in which the Decedent had any legal title or interest at the time of death (to the extent of the interest), including assets conveyed to a survivor, heir, or assign of the individual through joint tenancy, tenancy in common, survivorship, life estate, living trust, or other arrangements.
+                                                            </small>
+                                                        </label>
+                                                    </div>
+        
+                                                    <div class="inpuBox">
+                                                        <label class="switch flex items-center gap-2" for="isSpouseOfDecedent">
+                                                            <input type="checkbox"
+                                                                   name="isSpouseOfDecedent"
+                                                                   id="isSpouseOfDecedent"
+                                                                   class="cursor-pointer"
+                                                                   [value]="true"
+                                                                   [(ngModel)]="surveyModal.inventoryClientDetails.isSpouseOfDecedent">
+                                                            <small class="cursor-pointer" style="font-size: 0.875rem;">
+                                                                The spouse of the Decedent was subject to the Medicaid Estate Recovery Program, a separate notice is being submitted for the pre-deceased spouse.
+                                                            </small>
+                                                        </label>
+                                                    </div>
+        
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </ng-container>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex justify-end mt-6">
+            <div class="gap-3 inline-flex">
+                <button type="button"
+                        class="px-3 py-2 bg-white rounded-lg border border-neutral-300 justify-center items-center flex text-typo-900 text-sm font-medium transition-all hover:bg-alert-100 hover:border-alert-100 hover:text-alert-500"
+                        (click)="goToPrevStep()">
+                    Back
+                </button>
+                <button 
+                    [disabled]="isReadOnlyMode"
+                    [class.pointer-events-none]="isReadOnlyMode"
+                    [class.opacity-50]="isReadOnlyMode"
+                    (click)="isReadOnlyMode ? null : goToNextStep()" type="submit"
+                        class="px-3 py-2 bg-primary-400 rounded-lg justify-center items-center flex text-white text-sm font-medium transition-all hover:bg-primary-500">
+                    Save & Next
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

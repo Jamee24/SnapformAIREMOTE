@@ -1,0 +1,24 @@
+// THEME AND COLOR
+$black: #000000 !default;
+$white: #ffffff !default;
+
+// GRAY
+$theme-gray-50: #FBFBFB !default;
+$theme-gray-100: #EAECEF !default;
+$theme-gray-200: #D5D9DF !default;
+$theme-gray-300: #ABB4BF !default;
+$theme-gray-400: #828EA0 !default;
+$theme-gray-500: #6D7B90 !default;
+$theme-gray-600: #586980 !default;
+$theme-gray-700: #435670 !default;
+$theme-gray-800: #2E4360 !default;
+$theme-gray-900: #121b26 !default;
+
+
+// PATH & FONT NAME
+$font: 'Inter' !default;
+$font-awesome: "Font Awesome 5 Free" !default;
+$imgpath : "~src/assets/images/" !default;
+$font-path : "~assets/fonts" !default;
+$icon-font-path : "~assets/fonts/icons" !default;
+$url : $imgpath !default;

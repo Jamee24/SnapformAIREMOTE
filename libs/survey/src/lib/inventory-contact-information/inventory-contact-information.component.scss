@@ -1,0 +1,212 @@
+.customHover{
+    border: 1px solid #CDD0D3;
+    transition: all ease-in-out 0.1s;
+  }
+  
+  .customHover:hover{
+     border: 1px solid #0D99FF;
+  }
+  
+  .customHover:focus{
+    border: 2px solid #0D99FF !important;
+  }
+  
+  .rotate-icon {
+    transform: rotate(180deg);
+    transition: transform 0.3s ease;
+  }
+
+  .checkWrapper .checkbox {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    margin-top: 10px;
+  }
+  
+  // .checkWrapper 
+  // .checkbox input {
+  //   position: absolute;
+  //   width: 0;
+  //   left: 50px;
+  //   height: 0;
+  //   opacity: 0;
+  //   cursor: pointer;
+  // }
+  
+  .checkWrapper .checkbox .checkmark {
+    position: relative;
+    display: block;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 5px;
+    outline: 1px solid #CDD0D3;
+    transition: all 0.2s ease;
+  }
+  
+  .checkWrapper .checkbox:hover .checkmark {
+    background: #f4f4f5;
+    transition: all 0.2s ease;
+  }
+  
+  .checkWrapper .checkbox input:checked ~ .checkmark {
+    background: #0D99FF;
+    outline: 1px solid #0D99FF;
+  }
+  
+  .checkWrapper .checkbox input[type="radio"] ~ .checkmark {
+    border-radius: 50%;
+  }
+  
+  .checkWrapper .checkbox .checkmark::after {
+    position: absolute;
+    display: block;
+    content: "";
+    left: 50%;
+    top: 40%;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -50%) rotate(45deg);
+    -webkit-transform: translate(-50%, -50%) rotate(45deg);
+    -moz-transform: translate(-50%, -50%) rotate(45deg);
+    -ms-transform: translate(-50%, -50%) rotate(45deg);
+    opacity: 0;
+    transition: all 0.2s ease;
+  }
+  
+  
+  .checkWrapper .checkbox input:checked ~ .checkmark::after {
+    opacity: 1;
+    transition: all 0.2s ease;
+  }
+  
+  
+  
+  .inpuBox{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  
+  .inpuBox .labelText{
+    font-size: 14px;
+    font-weight: 400;
+    color: #2E4360;
+    font-family: "Inter", sans-serif;
+  }
+  
+  .checkWrapper .checkbox input:checked ~ .labelText {
+    font-weight: 500;
+   }
+   
+
+   .inputWrapper {
+    width: 100%;
+    max-width: 624px;
+   }
+  
+/* Matchip related CSS */
+
+::ng-deep .mat-mdc-chip {
+    margin-right: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+.chipWrapper {
+    border-radius: var(--Border-Radius-Small, 6px);
+    background: var(--Colors-Greyscale-300, #E1E3E5);
+    display: flex;
+    padding: 4px 4px 4px var(--Border-Radius-Medium, 8px);
+    align-items: center;
+    gap: 4px;
+    color: var(--Colors-Typography-Main, #121B26);
+    font-feature-settings: 'clig' off, 'liga' off;
+    /* Body/Medium/Medium */
+    font-family: Inter;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px; /* 166.667% */
+    text-transform: capitalize;
+}
+
+
+// ::ng-deep .mat-mdc-chip.mat-mdc-standard-chip{
+// border: 1px solid #0D99FF;
+// background-color: #fff !important;
+
+// }
+
+
+::ng-deep .mdc-evolution-chip__text-label {
+    font-size: 12px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+
+.crossIconWrapper {
+    width: 20px;
+    height: 20px;
+    //  background-color: #cdd0d3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    display: block;
+    border: none;
+    outline: none;
+}
+
+.fieldWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+::ng-deep .mdc-list-item__primary-text {
+    color: var(--Text-Main, #121B26) !important;
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Inter;
+    font-size: 16px !important;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 150% */
+}
+
+.selected-option {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+  border-radius: 8px
+}
+
+::ng-deep .selected-option .mat-pseudo-checkbox {
+  background-color: #0d99ff !important;
+  border-color: #0d99ff !important;
+}
+
+::ng-deep .selected-option .mat-pseudo-checkbox::after {
+  position: absolute;
+  opacity: 9999 !important;
+  width: 10px !important;
+  height: 10px !important;
+  left: 2px !important;
+  top: -1px !important;
+  color: white !important;
+  content: "";
+  border-bottom: 2px solid currentColor;
+  display: block !important;
+  transition: opacity 90ms cubic-bezier(0, 0, 0.2, 0.1)
+}

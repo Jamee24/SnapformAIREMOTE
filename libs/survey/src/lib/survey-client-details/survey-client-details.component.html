@@ -1,0 +1,2004 @@
+﻿<style type="text/css">
+    #childrenTable input:disabled {
+        background-color: #f0f0f0 !important;
+        border: 0;
+    }
+
+    .tooltip {
+        position: relative;
+        display: inline-block;
+        cursor: default;
+    }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            padding: 0.25em 0.5em;
+            color: #fff;
+            text-align: center;
+            border-radius: 0.25em;
+            white-space: nowrap;
+            /* Position the tooltip */
+            position: absolute;
+            z-index: 1;
+            top: 100%;
+            left: 100%;
+            transition-property: visibility;
+            transition-delay: 0s;
+            background-color: white;
+            color: black;
+            border: 1px solid black;
+            border-color: rgb(228 228 231 / var(--tw-border-opacity));
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            transition-delay: 0.3s;
+        }
+
+    .mat-mdc-option .mdc-list-item__primary-text {
+        width: 100% !important;
+        margin-top: 12px;
+    }
+</style>
+
+<div class="decendentAssetsWrap">
+    <form (keydown.enter)="$event.preventDefault()">
+        <div class="justify-start items-start gap-2 flex">
+            <div class="w-0.5 h-6 bg-primary-400 rounded-sm"></div>
+            <div class="text-center text-typo-900 text-base font-semibold leading-normal">
+                User Interview
+            </div>
+        </div>
+        <div class="rounded-[10px] border border-[#E1E3E5] mt-4">
+            <div (click)="showCommon = !showCommon" class="flex justify-between items-center rounded-[10px] border border-[#E1E3E5] bg-gray-100 p-4 cursor-pointer">
+                <h2 class="text-[#121B26] font-inter text-[16px] font-semibold">Common Questions</h2>
+                <span class="transition-transform duration-300 ease-in-out" [ngClass]="{ 'rotate-icon': showCommon }">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16.3912 9.59961L11.7952 14.1956L7.19922 9.59961" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="px-4" *ngIf="showCommon">
+                <div class="py-3">
+            <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                1. Did Decedent leave a Will?
+            </h6>
+            <div class="inline-flex gap-2 pl-6">
+                <label class="ts-card-radio">
+                    <input type="radio"
+                           (click)="selectingValues()"
+                           [(ngModel)]="surveyModal.openingClientDetails.didNotLeaveWill"
+                           name="didNotLeaveWill"
+                           [value]="true" />
+                    <span class="ts-block"> Yes </span>
+                </label>
+                <label class="ts-card-radio">
+                    <input type="radio"
+                           (click)="deselectingValues()"
+                           name="didNotLeaveWill"
+                           [(ngModel)]="surveyModal.openingClientDetails.didNotLeaveWill"
+                           [value]="false" />
+                    <span class="ts-block"> No </span>
+                </label>
+            </div>
+
+            <div class="gridWrapper pl-6" *ngIf="surveyModal.openingClientDetails.didNotLeaveWill">
+                <div class="tableContainer mb-2">
+                    <div class="w-full lg:!w-full pt-[16px]">
+                        <label class="labelBeneficiary">Select Beneficiary</label>
+                        <mat-form-field class="w-full matMultiSelectOutline">
+                            <mat-select style="font-size: 14px"
+                                        name="selectedCountry"
+                                        [(ngModel)]="selectedCountry"
+                                        (ngModelChange)="(selectedCountry)"
+                                        [ngModelOptions]="{ standalone: true }"
+                                        multiple
+                                        [compareWith]="compareSelectedItems"
+                                        placeholder="Select beneficiary">
+                                <mat-select-trigger>
+                                    <div class="fieldWrapper customField">
+                                        <span *ngFor="let val of selectedCountry  | slice : 0 : 7; let i = index"
+                                              class="chipWrapper">
+                                            {{ getBeneficiaries(val) }}
+
+                                            <button class="crossIconWrapper" (click)="onRemoved(val)">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                    <path d="M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    <path d="M12 4L4 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                </svg>
+                                            </button>
+                                        </span>
+
+                                        <span *ngIf="(selectedCountry?.length || 0) > 7"
+                                              class="example-additional-selection text-sm">
+
+                                            (+{{ (selectedCountry.length || 0) - 7}}
+                                            {{ selectedCountry.length === 8 ? 'other' : 'others' }})
+                                        </span>
+                                    </div>
+                                </mat-select-trigger>
+                                <mat-option
+                                    *ngIf="decedentHeir && decedentHeir.length > 0"
+                                    [value]="'all'"
+                                    [class.selected-option]="isAllSelected()"
+                                    (click)="toggleSelectAll()">
+                                    Select All
+                                </mat-option>
+                                <mat-option style="font-size: 14px"
+                                            *ngFor="let topping of childrenClassList; let i = index"
+                                            [value]="topping.value"
+                                            (click)="beneficiarySelected(topping.property, i, topping?.value)">
+                                    <span class="flex items-center justify-between">
+                                        <span>
+                                            <span *ngIf="topping.isCharitable!=undefined">
+                                                {{ topping.property }} | {{ topping.relationShip }}
+                                            </span>
+                                            <span *ngIf="topping.isCharitable==undefined">
+                                                {{ topping.property }} | {{ topping.relationShip }}
+                                            </span>
+                                        </span>
+                                        <span>
+                                            <span style="position:relative;float:right;display:flex" *ngIf="topping.isCharitable!=undefined">
+                                                <div>
+                                                    <button style="background-color: white; border: 1px solid; color: black; height: 29px" (click)="$event.stopPropagation();openLocationModal(topping,i,'edit')" type="button" role="button"
+                                                            class="px-3 py-2 bg-primary-400 rounded-lg justify-center items-center flex text-white text-sm font-medium transition-all hover:bg-primary-500">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
+                                                            <path d="M12.0655 17.0358H18.1094M9.79339 5.00071L14.3369 8.48998M11.2594 3.16233C11.9058 2.38982 13.0677 2.27655 13.8562 2.90978C13.8998 2.94413 15.3006 4.03232 15.3006 4.03232C16.1669 4.55599 16.436 5.66925 15.9005 6.51882C15.8721 6.56432 7.95266 16.4704 7.95266 16.4704C7.68919 16.7991 7.28924 16.9931 6.8618 16.9978L3.82898 17.0358L3.14565 14.1436C3.04993 13.7369 3.14565 13.3098 3.40913 12.9811L11.2594 3.16233Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        </svg> Edit
+                                                    </button>
+                                                </div>
+                                                <div style="margin-left:10px">
+                                                    <button style="background-color: white; border: 1px solid; color: red; height: 29px" (click)="$event.stopPropagation();openLocationModal(topping,i,'delete')" type="button" role="button"
+                                                            class="px-3 py-2 bg-primary-400 rounded-lg justify-center items-center flex text-white text-sm font-medium transition-all hover:bg-primary-500">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z" fill="currentColor" />
+                                                        </svg> Delete
+                                                    </button>
+                                                </div>
+                                            </span>
+                                        </span>
+                                    </span>
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+
+                    <table id="childrenTable" aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table"
+                           *ngIf="childrens.length > 0">
+                        <thead role="none" style="display: none">
+                            <tr>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <ng-container *ngFor="let children of childrens; let i = index">
+
+                                <tr>
+                                    <td class="w-full border-t border-secondary-300 py-[10px]">
+                                        <div class="flex items-start gap-2">
+                                            <div class="spacingTd flex-1">
+                                                <label for="Name"
+                                                       class="text-[12px] font-normal leading-[20px] capitalize text-typo-900">
+                                                    Name <sup class="text-red-400">*</sup>
+                                                </label>
+                                                <input type="text"
+                                                       [ngClass]="{
+                                                                             'red-border':
+                                                                               !isNameValid[i] && isSubmitted
+                                                                           }"
+                                                       (keyup)="valuechange()"
+                                                       required
+                                                       [(ngModel)]="children.childrenName"
+                                                       placeholder="Name"
+                                                       [ngModelOptions]="{ standalone: true }"
+                                                       id="Name"
+                                                       class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+
+                                            </div>
+                                            <div class="spacingTd flex-1">
+                                                <label for="streetAddress"
+                                                       class="text-[12px] font-normal leading-[20px] capitalize text-typo-900">
+                                                    Street Address
+                                                    <sup class="text-red-400">*</sup>
+                                                </label>
+                                                <input type="text"
+                                                       (keyup)="valuechange()"
+                                                       required
+                                                       [(ngModel)]="children.streetAddress1"
+                                                       placeholder="Street Address"
+                                                       [ngModelOptions]="{ standalone: true }"
+                                                       id="streetAddress"
+                                                       [ngClass]="{
+                                                          'red-border':
+                                                            !isStreetAddressValid[i] && isSubmitted
+                                                        }"
+                                                       class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+
+                                            </div>
+                                            <div class="spacingTd flex-1">
+                                                <label for="city"
+                                                       class="text-[12px] font-normal leading-[20px] capitalize text-typo-900">City <sup class="text-red-400">*</sup></label>
+                                                <input type="text"
+                                                       (keyup)="valuechange()"
+                                                       required
+                                                       [(ngModel)]="children.city"
+                                                       placeholder="City"
+                                                       [ngModelOptions]="{ standalone: true }"
+                                                       id="city"
+                                                       [ngClass]="{
+                                                                   'red-border':
+                                                                     !isCityValid[i] && isSubmitted
+                                                                 }"
+                                                       class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+
+                                            </div>
+
+                                            <div class="spacingTd flex-1">
+                                                <label for="State"
+                                                       class="text-[12px] font-normal leading-[20px] capitalize text-typo-900">State<sup class="text-red-400">*</sup></label>
+                                                <div class="rounded-md hasInputSelect !max-w-full h-[46px]">
+                                                    <select name="state"
+                                                            required
+                                                            [(ngModel)]="children.state"
+                                                            class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover">
+                                                        <option value="AK">Alaska</option>
+                                                        <option value="AL">Alabama</option>
+                                                        <option value="AR">Arkansas</option>
+                                                        <option value="AS">American Samoa</option>
+                                                        <option value="AZ">Arizona</option>
+                                                        <option value="CA">California</option>
+                                                        <option value="CO">Colorado</option>
+                                                        <option value="CT">Connecticut</option>
+                                                        <option value="DC">District of Columbia</option>
+                                                        <option value="DE">Delaware</option>
+                                                        <option value="FL">Florida</option>
+                                                        <option value="GA">Georgia</option>
+                                                        <option value="GU">Guam</option>
+                                                        <option value="HI">Hawaii</option>
+                                                        <option value="IA">Iowa</option>
+                                                        <option value="ID">Idaho</option>
+                                                        <option value="IL">Illinois</option>
+                                                        <option value="IN">Indiana</option>
+                                                        <option value="KS">Kansas</option>
+                                                        <option value="KY">Kentucky</option>
+                                                        <option value="LA">Louisiana</option>
+                                                        <option value="MA">Massachusetts</option>
+                                                        <option value="MD">Maryland</option>
+                                                        <option value="ME">Maine</option>
+                                                        <option value="MI">Michigan</option>
+                                                        <option value="MN">Minnesota</option>
+                                                        <option value="MO">Missouri</option>
+                                                        <option value="MP">Northern Mariana Islands</option>
+                                                        <option value="MS">Mississippi</option>
+                                                        <option value="MT">Montana</option>
+                                                        <option value="NC">North Carolina</option>
+                                                        <option value="ND">North Dakota</option>
+                                                        <option value="NE">Nebraska</option>
+                                                        <option value="NH">New Hampshire</option>
+                                                        <option value="NJ">New Jersey</option>
+                                                        <option value="NM">New Mexico</option>
+                                                        <option value="NV">Nevada</option>
+                                                        <option value="NY">New York</option>
+                                                        <option value="OH" selected="selected">Ohio</option>
+                                                        <option value="OK">Oklahoma</option>
+                                                        <option value="OR">Oregon</option>
+                                                        <option value="PA">Pennsylvania</option>
+                                                        <option value="PR">Puerto Rico</option>
+                                                        <option value="RI">Rhode Island</option>
+                                                        <option value="SC">South Carolina</option>
+                                                        <option value="SD">South Dakota</option>
+                                                        <option value="TN">Tennessee</option>
+                                                        <option value="TX">Texas</option>
+                                                        <option value="UM">
+                                                            United States Minor Outlying Islands
+                                                        </option>
+                                                        <option value="UT">Utah</option>
+                                                        <option value="VA">Virginia</option>
+                                                        <option value="VI">Virgin Islands, U.S.</option>
+                                                        <option value="VT">Vermont</option>
+                                                        <option value="WA">Washington</option>
+                                                        <option value="WI">Wisconsin</option>
+                                                        <option value="WV">West Virginia</option>
+                                                        <option value="WY">Wyoming</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="spacingTd shrink-0 ">
+                                                <label for="zipCode"
+                                                       class="text-[12px] font-normal leading-[20px] capitalize text-typo-900">Zip Code<sup class="text-red-400">*</sup></label>
+                                                <input type="text"
+                                                       (keyup)="valuechange()"
+                                                       [(ngModel)]="children.zipCode"
+                                                       (keypress)="validateNo($event)"
+                                                       required
+                                                       pattern="[0-9]*"
+                                                       maxlength="5"
+                                                       placeholder="Zip Code"
+                                                       [ngModelOptions]="{ standalone: true }"
+                                                       id="zipCode"
+                                                       [ngClass]="{
+                                                                     'red-border':
+                                                                       !iszipCodeValid[i] && isSubmitted
+                                                                   }"
+                                                       class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+                                            </div>
+
+                                            <div class="spacingTd w-[80px] mt-6 grid place-items-center" (keydown.enter)="$event.preventDefault()">
+                                                <button type="button" role="button"
+                                                        (click)="deleteChildren(i)"
+                                                        class="p-[8px] rounded-[4px] transition-all hover:bg-alert-300 border border-transparent hover:scale-[.95] focus:scale-[.90] focus:bg-alert-300 focus:outline-none outline-none">
+                                                    <svg class="mx-auto"
+                                                         xmlns="http://www.w3.org/2000/svg"
+                                                         width="20"
+                                                         height="20"
+                                                         viewBox="0 0 20 20"
+                                                         fill="none">
+                                                        <path fill-rule="evenodd"
+                                                              class="fill-alert-400 hover:fill-alert-500"
+                                                              clip-rule="evenodd"
+                                                              d="M11.4519 2.07999H8.1561C7.37675 2.07795 6.69277 2.59977 6.49058 3.35366C6.48663 3.36838 6.48315 3.38322 6.48014 3.39817L6.19775 4.80185H3.18826C2.79062 4.80185 2.46826 5.1242 2.46826 5.52185C2.46826 5.91949 2.79062 6.24185 3.18826 6.24185H16.4119C16.8095 6.24185 17.1319 5.91949 17.1319 5.52185C17.1319 5.1242 16.8095 4.80185 16.4119 4.80185H13.4073L13.1219 3.39686C13.119 3.38251 13.1156 3.36825 13.1119 3.35411C12.9107 2.60217 12.2289 2.07999 11.4519 2.07999ZM11.9379 4.80185L11.7165 3.71167C11.6793 3.59816 11.5727 3.51999 11.4519 3.51999H8.15504H8.15257V3.51999C8.03027 3.51957 7.92349 3.59764 7.88596 3.71149L7.6666 4.80185H11.9379ZM4.21469 7.31943C4.61128 7.29045 4.95627 7.58846 4.98525 7.98505L5.47481 14.6855L5.47482 14.6856C5.54856 15.6965 6.39044 16.4791 7.403 16.4791H12.1974C13.2108 16.4791 14.0519 15.6964 14.1256 14.6864L14.1257 14.6864L14.6152 7.98506C14.6441 7.58847 14.9891 7.29046 15.3857 7.31943C15.7823 7.3484 16.0803 7.69338 16.0513 8.08997L15.5618 14.7912L15.5618 14.7913C15.4332 16.5535 13.9658 17.9191 12.1974 17.9191H7.403C5.63545 17.9191 4.1673 16.5535 4.03864 14.7905L4.03864 14.7904L3.54907 8.08998C3.5201 7.69339 3.81811 7.34841 4.21469 7.31943Z" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start gap-2 marginTop">
+                                            <div class="spacingTd shrink-0">
+                                                <label for="Phoneno"
+                                                       class="text-[12px] font-normal leading-[20px] capitalize text-typo-900">Phone no.</label>
+                                                <input type="text"
+                                                       (keyup)="valuechange()"
+                                                       [(ngModel)]="children.phoneNo"
+                                                       id="Phoneno"
+                                                       [ngModelOptions]="{ standalone: true }"
+                                                       maxlength="14"
+                                                       (keypress)="validateNo($event)"
+                                                       placeholder="(XXX)-XXX-XXXX"
+                                                       (input)="applyMask($event, i)"
+                                                       mask="(000)-000-0000"
+                                                       [ngClass]="{
+           'red-border':
+             !isPhoneNumberValid[i] && isSubmitted
+         }"
+                                                       class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+
+
+                                            </div>
+                                            <div class="spacingTd shrink-0">
+                                                <label for="bodyType"
+                                                       class="text-[12px] font-normal leading-[20px] capitalize text-typo-900">
+                                                    Date of Birth
+                                                </label>
+                                                <div class="spacingTd relative">
+                                                    <input type="text"
+                                                           [disabled]="children.isCharitableTrust!=null ? children.isCharitableTrust:false"
+                                                           (keyup)="valuechange()"
+                                                           [(ngModel)]="children.dateOfBirth"
+                                                           name="dob"
+                                                           [max]="maxDate"
+                                                           [ngModelOptions]="{ standalone: true }"
+                                                           placeholder="MM/DD/YYYY"
+                                                           class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover"
+                                                           readonly
+                                                           [matDatepicker]="dateOfDeathPicker"
+                                                           (click)="dateOfDeathPicker.open()" />
+                                                    <button class="absolute right-[20px] top-[50%] translate-y-[-50%]" href="javascript:void(0);" (click)="$event.stopPropagation(); dateOfDeathPicker.open()">
+                                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                                             width="18"
+                                                             height="20"
+                                                             viewBox="0 0 18 20"
+                                                             fill="none">
+                                                            <path d="M1.57715 7.83691H16.4304"
+                                                                  stroke="#68717C"
+                                                                  stroke-width="1.5"
+                                                                  stroke-linecap="round"
+                                                                  stroke-linejoin="round" />
+                                                            <path d="M12.7021 11.0916H12.7099"
+                                                                  stroke="#68717C"
+                                                                  stroke-width="1.5"
+                                                                  stroke-linecap="round"
+                                                                  stroke-linejoin="round" />
+                                                            <path d="M9.00391 11.0916H9.01163"
+                                                                  stroke="#68717C"
+                                                                  stroke-width="1.5"
+                                                                  stroke-linecap="round"
+                                                                  stroke-linejoin="round" />
+                                                            <path d="M5.29785 11.0916H5.30557"
+                                                                  stroke="#68717C"
+                                                                  stroke-width="1.5"
+                                                                  stroke-linecap="round"
+                                                                  stroke-linejoin="round" />
+                                                            <path d="M12.7021 14.3303H12.7099"
+                                                                  stroke="#68717C"
+                                                                  stroke-width="1.5"
+                                                                  stroke-linecap="round"
+                                                                  stroke-linejoin="round" />
+                                                            <path d="M9.00391 14.3303H9.01163"
+                                                                  stroke="#68717C"
+                                                                  stroke-width="1.5"
+                                                                  stroke-linecap="round"
+                                                                  stroke-linejoin="round" />
+                                                            <path d="M5.29785 14.3303H5.30557"
+                                                                  stroke="#68717C"
+                                                                  stroke-width="1.5"
+                                                                  stroke-linecap="round"
+                                                                  stroke-linejoin="round" />
+                                                            <path d="M12.3701 1.66675V4.40906"
+                                                                  stroke="#68717C"
+                                                                  stroke-width="1.5"
+                                                                  stroke-linecap="round"
+                                                                  stroke-linejoin="round" />
+                                                            <path d="M5.6377 1.66675V4.40906"
+                                                                  stroke="#68717C"
+                                                                  stroke-width="1.5"
+                                                                  stroke-linecap="round"
+                                                                  stroke-linejoin="round" />
+                                                            <path fill-rule="evenodd"
+                                                                  clip-rule="evenodd"
+                                                                  d="M12.5319 2.98267H5.4758C3.02856 2.98267 1.5 4.34594 1.5 6.85185V14.3932C1.5 16.9385 3.02856 18.3333 5.4758 18.3333H12.5242C14.9791 18.3333 16.5 16.9622 16.5 14.4563V6.85185C16.5077 4.34594 14.9868 2.98267 12.5319 2.98267Z"
+                                                                  stroke="#68717C"
+                                                                  stroke-width="1.5"
+                                                                  stroke-linecap="round"
+                                                                  stroke-linejoin="round" />
+                                                        </svg>
+                                                    </button>
+                                                    <mat-datepicker #dateOfDeathPicker></mat-datepicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="spacingTd flex item-center gap-2" style="margin-top:3% !important">
+                                                <label for="isCharitableTrust"
+                                                       class="text-[12px] font-normal leading-[20px] capitalize text-typo-900">Is Charitable Trust</label>
+                                                <input type="checkbox"
+                                                       [name]="'isCharitableTrust' + i"
+                                                       [(ngModel)]="children.isCharitableTrust"
+                                                       (change)="charitableTrustClicked($event,children,i)"
+                                                       class="relative w-[36px] h-[22px] bg-gray-300 checked:bg-none checked:bg-primary-400 border-2 border-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 ring-1 ring-transparent focus:border-primary-400 focus:ring-primary-400 ring-offset-white focus:outline-none appearance-none before:inline-block before:w-4 before:h-4 before:bg-white before:translate-x-0 checked:before:translate-x-full before:shadow before:rounded-full before:transform before:ring-0 before:transition before:ease-in-out before:duration-200" />
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+                    </table>
+
+                    <button type="button"
+                            class="gap-[10px] items-center justify-center text-primary-400 flex"
+                            (click)="addBeneficialDetails()">
+                        <svg width="16"
+                             height="16"
+                             viewBox="0 0 16 16"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                  clip-rule="evenodd"
+                                  d="M8.69402 3.16669C8.69402 2.75247 8.35823 2.41669 7.94402 2.41669C7.5298 2.41669 7.19402 2.75247 7.19402 3.16669V7.19405H3.16666C2.75244 7.19405 2.41666 7.52983 2.41666 7.94405C2.41666 8.35826 2.75244 8.69405 3.16666 8.69405H7.19402V12.7214C7.19402 13.1356 7.5298 13.4714 7.94402 13.4714C8.35823 13.4714 8.69402 13.1356 8.69402 12.7214V8.69405H12.7214C13.1356 8.69405 13.4714 8.35826 13.4714 7.94405C13.4714 7.52983 13.1356 7.19405 12.7214 7.19405H8.69402V3.16669Z"
+                                  fill="#0D99FF" />
+                        </svg>
+                        Add additional beneficiaries
+                    </button>
+                </div>
+            </div>
+                </div>
+                <div class="py-3">
+            <h6 class="text-gray-900 text-sm font-semibold mb-3.5 flex">
+                2. Title of fiduciary
+                <div class="tooltip">
+                    <img src="/assets/images/brand/question.svg" alt="Question" />
+                    <span class="tooltiptext" style="text-align: left">
+                        Executor:<b>
+                            An executor is a person who is responsible for the execution of
+                            the Will,
+                        </b><br />
+                        Administrator:<b>
+                            A person appointed by a court to administer the estate of a
+                            deceased person who left no Will,
+                        </b><br />
+                        Administrator with Will annexed:<b>
+                            a person appointed by a court to fill the role of an executor of a
+                            Will when an executor is unspecified or unavailable.
+                        </b>
+                    </span>
+                </div>
+            </h6>
+            <section class="gridWrapper pl-6">
+                <div class="tableContainer overflow-x-auto my-2">
+                    <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                        <thead role="none" style="display: none">
+                            <tr>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <ng-container>
+                                <tr>
+                                    <td>
+                                        <div class="spacingTd"
+                                             style="display: flex; text-align: center">
+                                            <select [(ngModel)]="surveyModal.openingClientDetails.title"
+                                                    id="type"
+                                                    [ngModelOptions]="{ standalone: true }"
+                                                    class="block mt-[3px] focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover">
+                                                <option value="" selected disabled hidden>
+                                                    Select Title
+                                                </option>
+                                                <option value="Executor">Executor</option>
+                                                <option value="Administrator">Administrator</option>
+                                                <option value="Administrator with will annexed">
+                                                    Administrator with Will annexed
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+                </div>
+                <div class="py-3">
+            <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                3. A supplemental application for ancillary administration is attached
+            </h6>
+            <div class="inline-flex gap-2 pl-6">
+                <label class="ts-card-radio">
+                    <input type="radio"
+                           name="isAttachedSupplementalApplication"
+                           [(ngModel)]="
+                surveyModal.openingClientDetails.isAttachedSupplementalApplication
+              "
+                           class="opacity-0 absolute"
+                           [value]="true" />
+                    <span class="ts-block"> Yes </span>
+                </label>
+                <label class="ts-card-radio">
+                    <input type="radio"
+                           name="isAttachedSupplementalApplication"
+                           [(ngModel)]="
+                surveyModal.openingClientDetails.isAttachedSupplementalApplication
+              "
+                           class=""
+                           [value]="false" />
+                    <span class="ts-block"> No </span>
+                </label>
+            </div>
+                </div>
+                <div class="py-3">
+            <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                4. Personal property
+            </h6>
+
+            <div class="inline-flex gap-2 pl-6">
+
+                <label class="ts-card-radio">
+                    <input type="radio"
+                           (click)="onChangeRadioClickPersonalProperty('manual')"
+                           name="_personalProperty"
+                           [value]="!surveyModal.openingClientDetails.personalPropertyAuto"
+                           [checked]="!surveyModal.openingClientDetails.personalPropertyAuto" />
+                    <span class="ts-block"> Manual </span>
+                </label>
+                <label class="ts-card-radio">
+                    <input type="radio"
+                           (click)="onChangeRadioClickPersonalProperty('auto')"
+                           name="_personalProperty"
+                           [value]="surveyModal.openingClientDetails.personalPropertyAuto"
+                           [checked]="surveyModal.openingClientDetails.personalPropertyAuto" />
+                    <span class="ts-block"> Auto </span>
+                </label>
+            </div>
+
+            <section class="gridWrapper pl-6">
+                <div class="tableContainer overflow-x-auto my-2">
+                    <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                        <thead role="none" style="display: none">
+                            <tr>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <ng-container>
+                                <tr>
+                                    <td>
+                                        <div class="spacingTd"
+                                             style="display: flex; text-align: center">
+                                            <input type="text"
+                                                   style="width: 15%; text-align: center"
+                                                   value="US $"
+                                                   disabled="disabled"
+                                                   class="block focus:bg-focusBg w-full rounded-l-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 ng-pristine ng-valid ng-touched customHover" />
+                                            <input type="text"
+                                                   placeholder="Enter Personal property"
+                                                   name="personalProperty"
+                                                   (keypress)="validateNo($event);checkForValue()"
+                                                   [disabled]="surveyModal.openingClientDetails.personalPropertyAuto"
+                                                   (blur)="validateNoRoundOff($event,surveyModal.openingClientDetails.personalProperty)"
+                                                   (input)="onPropertyChange('personalProperty')"
+                                                   [(ngModel)]="
+                    surveyModal.openingClientDetails.personalProperty
+                  "
+                                                   class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900  customHover" />
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+                </div>
+                <div class="py-3">
+            <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                5. Annual real property rentals
+            </h6>
+            <div class="inline-flex gap-2 pl-6">
+
+                <label class="ts-card-radio">
+                    <input type="radio"
+                           (click)="onChangeRadioClickRealProperty('manual')"
+                           name="_annualRealProperty"
+                           [value]="!surveyModal.openingClientDetails.isRealPropertyAuto"
+                           [checked]="!surveyModal.openingClientDetails.isRealPropertyAuto" />
+                    <span class="ts-block"> Manual </span>
+                </label>
+                <label class="ts-card-radio">
+                    <input type="radio"
+                           (click)="onChangeRadioClickRealProperty('auto')"
+                           name="_annualRealProperty"
+                           [value]="surveyModal.openingClientDetails.isRealPropertyAuto"
+                           [checked]="surveyModal.openingClientDetails.isRealPropertyAuto" />
+                    <span class="ts-block"> Auto </span>
+                </label>
+            </div>
+
+            <section class="gridWrapper pl-6">
+                <div class="tableContainer overflow-x-auto my-2">
+                    <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                        <thead role="none" style="display: none">
+                            <tr>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <ng-container>
+                                <tr>
+                                    <td>
+                                        <div class="spacingTd"
+                                             style="display: flex; text-align: center">
+                                            <input type="text"
+                                                   style="width: 15%; text-align: center"
+                                                   value="US $"
+                                                   (keypress)="validateNo($event)"
+                                                   disabled="disabled"
+                                                   class="block focus:bg-focusBg w-full rounded-l-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 ng-pristine ng-valid ng-touched  customHover" />
+
+                                            <input type="text"
+                                                   [disabled]="surveyModal.openingClientDetails.isRealPropertyAuto"
+                                                   name="annualRealPropertyRentals"
+                                                   (keypress)="validateNo($event)"
+                                                   (blur)="validateNoRoundOff($event, surveyModal.openingClientDetails.annualRealPropertyRentals)"
+                                                   (keyup)="checkForValue17()"
+                                                   (input)="onPropertyChange('annualRealPropertyRentals')"
+                                                   placeholder="Enter Annual real property rentals"
+                                                   [(ngModel)]="surveyModal.openingClientDetails.annualRealPropertyRentals"
+                                                   class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+                </div>
+                <div class="py-3">
+            <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                6. Real property
+            </h6>
+            <section class="gridWrapper pl-6">
+                <div class="tableContainer overflow-x-auto my-2">
+                    <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                        <thead role="none" style="display: none">
+                            <tr>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <ng-container>
+                                <tr>
+                                    <td>
+                                        <div class="spacingTd"
+                                             style="display: flex; text-align: center">
+                                            <input type="text"
+                                                   style="width: 15%; text-align: center"
+                                                   value="US $"
+                                                   disabled="disabled"
+                                                   class="block focus:bg-focusBg w-full rounded-l-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 ng-pristine ng-valid ng-touched customHover" />
+
+                                            <input type="text"
+                                                   name="realProperty"
+                                                   (keypress)="validateNo($event);checkForValue()"
+                                                   (keyup)="checkForValue17()"
+                                                   (blur)="validateNoRoundOff($event,surveyModal.openingClientDetails.realProperty)"
+                                                   placeholder="Real property"
+                                                   (input)="onPropertyChange('realProperty')"
+                                                   [(ngModel)]="
+                            surveyModal.openingClientDetails.realProperty
+                          "
+                                                   class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover " />
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+                </div>
+            </div>
+        </div>  
+        
+        <div class="rounded-[10px] border border-[#E1E3E5] mt-4">
+            <div (click)="showBond = !showBond" class="flex justify-between items-center rounded-[10px] border border-[#E1E3E5] bg-gray-100 p-4 cursor-pointer">
+                <h2 class="text-[#121B26] font-inter text-[16px] font-semibold">Bond</h2>
+                <span class="transition-transform duration-300 ease-in-out" [ngClass]="{ 'rotate-icon': showBond }">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16.3912 9.59961L11.7952 14.1956L7.19922 9.59961" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="px-4" *ngIf="showBond">
+                <div class="py-3">
+            <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                7. Why is bond being dispensed with? (Only one of the following may apply.)
+            </h6>
+            <section class="gridWrapper pl-6">
+                <div class="tableContainer overflow-x-auto my-2">
+                    <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                        <thead role="none" style="display: none">
+                            <tr>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <ng-container>
+                                <tr>
+                                    <td>
+                                        <div class="spacingTd checkWrapper"
+                                             styleS="display: flex;
+                                     align-items: flex-start;
+                                     flex-direction: column;
+                                     justify-content: flex-start;
+                                     flex-wrap: wrap;
+                                     column-gap: 60px;
+                                     row-gap: 16px
+                                     ">
+
+                                            <div class="inpuBox">
+                                                <label class="switch flex items-center gap-2" for="isApplicantCompanyInOhio">
+                                                    <input type="radio"
+                                                           (click)="changeInDispensedBondModel('isApplicantCompanyInOhio')"
+                                                           name="isApplicantCompanyInOhio"
+                                                           id="isApplicantCompanyInOhio"
+                                                           class="cursor-pointer"
+                                                           [value]=""
+                                                           [checked]="surveyModal.openingClientDetails.isApplicantCompanyInOhio">
+
+                                                    <small class="cursor-pointer" style="font-size: 0.875rem;">
+                                                        Applicant is a trust company duly qualified in Ohio, and bond is dispensed with by law
+                                                    </small>
+                                                </label>
+                                            </div>
+
+                                            <div class="inpuBox" *ngIf="!surveyModal.openingClientDetails.didNotLeaveWill">
+                                                <label class="switch flex items-center gap-2" for="isEntitledTheEntireNetProceedOfEstate">
+                                                    <input type="radio"
+                                                            (click)="changeInDispensedBondModel('isEntitledTheEntireNetProceedOfEstate')"
+                                                           name="isEntitledTheEntireNetProceedOfEstate"
+                                                           id="isEntitledTheEntireNetProceedOfEstate"
+                                                           class="cursor-pointer"
+                                                           [checked]="surveyModal.openingClientDetails.isEntitledTheEntireNetProceedOfEstate">
+                                                    <small class="cursor-pointer" style="font-size: 0.875rem;">
+                                                        Applicant is the surviving spouse or next of kin entitled to the entire net proceeds of the estate and there is no will. Bond is dispensed with by law
+                                                    </small>
+                                                </label>
+                                            </div>
+
+                                            <div class="inpuBox" *ngIf="surveyModal.openingClientDetails.didNotLeaveWill">
+                                                <label class="switch flex items-center gap-2" for="isBondDispensedByWill">
+                                                    <input type="radio"
+                                                            (click)="changeInDispensedBondModel('isBondDispensedByWill')"
+                                                           name="isBondDispensedByWill"
+                                                           id="isBondDispensedByWill"
+                                                           class="cursor-pointer"
+                                                           [checked]="surveyModal.openingClientDetails.isBondDispensedByWill">
+                                                    <small class="cursor-pointer" style="font-size: 0.875rem;">
+                                                        Bond is dispensed with by the Will
+                                                    </small>
+                                                </label>
+                                            </div>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+                </div>
+                <div class="py-3">
+                    <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                        8. Applicant offers the attached bond in the amount of
+                    </h6>
+                    <div class="inline-flex gap-2 pl-6">
+                        <label class="ts-card-radio">
+                            <input type="radio" (click)="onChangeRadioClick('manual')" name="_bond"
+                                [value]="surveyModal.openingClientDetails.doesApplicantOfferAttachedBondInAmountOfManual"
+                                [checked]="surveyModal.openingClientDetails.doesApplicantOfferAttachedBondInAmountOfManual" />
+                            <span class="ts-block"> Manual </span>
+                        </label>
+                        <label class="ts-card-radio">
+                            <input type="radio" (click)="onChangeRadioClick('auto')" name="_bond"
+                                [value]="surveyModal.openingClientDetails.doesApplicantOfferAttachedBondInAmountOfAuto"
+                                [checked]="surveyModal.openingClientDetails.doesApplicantOfferAttachedBondInAmountOfAuto" />
+                            <span class="ts-block"> Auto </span>
+                        </label>
+                        <label class="ts-card-radio">
+                            <input type="radio" name="_bond" (click)="onChangeRadioClick('default')"
+                                [value]="surveyModal.openingClientDetails.doesApplicantOfferAttachedBondInAmountOfDefault"
+                                [checked]="surveyModal.openingClientDetails.doesApplicantOfferAttachedBondInAmountOfDefault" />
+                            <span class="ts-block"> No Bond </span>
+                        </label>
+                    </div>
+                    <div>
+                        <section class="gridWrapper pl-6" *ngIf="surveyModal.openingClientDetails.doesApplicantOfferAttachedBondInAmountOfManual">
+                            <div class="tableContainer overflow-x-auto my-2">
+                                <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                                    <thead role="none" style="display: none">
+                                        <tr>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <ng-container>
+                                            <tr>
+                                                <td>
+                                                    <div class="flex gap-6 items-center">
+                                                        <!-- Amount -->
+                                                        <div>
+                                                            <label for="bondAmountManual">Amount</label>
+                                                            <div class="spacingTd" style="display: flex; text-align: center">
+                                                                <input type="text" style="width:100px; text-align: center" value="US $"
+                                                                    disabled="disabled"
+                                                                    class="block focus:bg-focusBg w-full rounded-l-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 ng-pristine ng-valid ng-touched customHover " />
+                                                                <input type="text"
+                                                                    placeholder="Enter Amount"
+                                                                    name="isApplicantOffersAttachedBondTxt" (keypress)="validateNo($event)"
+                                                                    (blur)="validateNoRoundOff($event,surveyModal.openingClientDetails.isApplicantOffersAttachedBondTxt)"
+                                                                    (input)="onPropertyChange('isApplicantOffersAttachedBondTxt'); isBondAmountValid = true"
+                                                                    [(ngModel)]="surveyModal.openingClientDetails.isApplicantOffersAttachedBondTxt"
+                                                                    [ngClass]="{'red-border': !isBondAmountValid}"
+                                                                    class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900  customHover" />
+                                                            </div>
+                                                        </div>
+                                                        <!-- Bond Date -->
+                                                        <div class="bond-date-picker" style="width:250px">
+                                                            <label for="bondDateManual">Bond Date</label>
+                                                            <div class="spacingTd relative">
+                                                                <input type="text"
+                                                                    [ngModel]="surveyModal.openingClientDetails.applicantOffersAttachedBondList?.bondDate"
+                                                                    (ngModelChange)="onBondDateChange($event)"
+                                                                    name="bondDateManual" [ngModelOptions]="{ standalone: true }"
+                                                                    placeholder="Select Date"
+                                                                    [ngClass]="{'red-border': !isBondDateValid}"
+                                                                    class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover cursor-pointer"
+                                                                    readonly [matDatepicker]="bondDatePickerManual"
+                                                                    (click)="bondDatePickerManual.open()" />
+                                                                <button class="absolute right-[20px] top-[50%] translate-y-[-50%]"
+                                                                    type="button"
+                                                                    (click)="$event.stopPropagation(); bondDatePickerManual.open()">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="20"
+                                                                        viewBox="0 0 18 20" fill="none">
+                                                                        <path d="M1.57715 7.83691H16.4304" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M12.7021 11.0916H12.7099" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M9.00391 11.0916H9.01163" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M5.29785 11.0916H5.30557" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M12.7021 14.3303H12.7099" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M9.00391 14.3303H9.01163" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M5.29785 14.3303H5.30557" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M12.3701 1.66675V4.40906" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M5.6377 1.66675V4.40906" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                                                            d="M12.5319 2.98267H5.4758C3.02856 2.98267 1.5 4.34594 1.5 6.85185V14.3932C1.5 16.9385 3.02856 18.3333 5.4758 18.3333H12.5242C14.9791 18.3333 16.5 16.9622 16.5 14.4563V6.85185C16.5077 4.34594 14.9868 2.98267 12.5319 2.98267Z"
+                                                                            stroke="#68717C" stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </button>
+                                                                <mat-datepicker #bondDatePickerManual></mat-datepicker>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </ng-container>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                        <section class="gridWrapper pl-6" *ngIf="
+                  surveyModal.openingClientDetails
+                    .doesApplicantOfferAttachedBondInAmountOfAuto
+                ">
+                            <div class="tableContainer overflow-x-auto my-2">
+                                <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                                    <thead role="none" style="display: none">
+                                        <tr>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <ng-container>
+                                            <tr>
+                                                <td>
+                                                    <div class="flex gap-6 items-center">
+                                                        <!-- Amount -->
+                                                        <div>
+                                                            <label for="bondAmount">Amount</label>
+                                                            <div class="spacingTd" style="display: flex; text-align: center">
+                                                                <input type="text" readonly style="width:100px; text-align: center"
+                                                                    value="US $" disabled="disabled"
+                                                                    class="block focus:bg-focusBg w-full rounded-l-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 ng-pristine ng-valid ng-touched customHover " />
+                                                                <input type="text" disabled="disabled" readonly 
+                                                                     name="isApplicantOffersAttachedBondTxt"
+                                                                     (keypress)="validateNo($event)"
+                                                                     (blur)="validateNoRoundOff($event,surveyModal.openingClientDetails.isApplicantOffersAttachedBondTxt)"
+                                                                     [value]="surveyModal.openingClientDetails.applicantOffersAttachedBondList?.amount || surveyModal.openingClientDetails.applicantOffersAttachedBondList?.amount || ''"
+                                                                     [(ngModel)]="surveyModal.openingClientDetails.isApplicantOffersAttachedBondTxt"
+                                                                     class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900  customHover" />
+                                                            </div>
+                                                        </div>
+                                                        <!-- Add Date Picker -->
+                                                        <div class="bond-date-picker" style="width:250px">
+                                                            <label for="bondDate">Bond Date</label>
+                                                            <div class="spacingTd relative">
+                                                                <input type="text"
+                                                                    [ngModel]="surveyModal.openingClientDetails.applicantOffersAttachedBondList?.bondDate"
+                                                                    (ngModelChange)="onBondDateChange($event)"
+                                                                    name="bondDate" required [ngModelOptions]="{ standalone: true }"
+                                                                    placeholder="Select Date"
+                                                                    [ngClass]="{'red-border': !isBondDateValid}"
+                                                                    class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover cursor-pointer"
+                                                                    readonly [matDatepicker]="bondDatePicker"
+                                                                    (click)="bondDatePicker.open()" />
+                                                                <button class="absolute right-[20px] top-[50%] translate-y-[-50%]"
+                                                                    type="button"
+                                                                    (click)="$event.stopPropagation(); bondDatePicker.open()">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="20"
+                                                                        viewBox="0 0 18 20" fill="none">
+                                                                        <path d="M1.57715 7.83691H16.4304" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M12.7021 11.0916H12.7099" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M9.00391 11.0916H9.01163" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M5.29785 11.0916H5.30557" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M12.7021 14.3303H12.7099" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M9.00391 14.3303H9.01163" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M5.29785 14.3303H5.30557" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M12.3701 1.66675V4.40906" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path d="M5.6377 1.66675V4.40906" stroke="#68717C"
+                                                                            stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                                                            d="M12.5319 2.98267H5.4758C3.02856 2.98267 1.5 4.34594 1.5 6.85185V14.3932C1.5 16.9385 3.02856 18.3333 5.4758 18.3333H12.5242C14.9791 18.3333 16.5 16.9622 16.5 14.4563V6.85185C16.5077 4.34594 14.9868 2.98267 12.5319 2.98267Z"
+                                                                            stroke="#68717C" stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </button>
+                                                                <mat-datepicker #bondDatePicker></mat-datepicker>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </ng-container>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-[10px] border border-[#E1E3E5] mt-4">
+            <div (click)="showWaivers = !showWaivers" class="flex justify-between items-center rounded-[10px] border border-[#E1E3E5] bg-gray-100 p-4 cursor-pointer">
+                <h2 class="text-[#121B26] font-inter text-[16px] font-semibold">Waivers</h2>
+                <span class="transition-transform duration-300 ease-in-out" [ngClass]="{ 'rotate-icon': showWaivers }">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16.3912 9.59961L11.7952 14.1956L7.19922 9.59961" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+            <div class="px-4" *ngIf="showWaivers">
+                <div class="py-3">
+            <h6 class="text-gray-900 text-sm font-semibold  mb-3.5">
+                9. Waiver of right to administer
+            </h6>
+            <section class="gridWrapper pl-6">
+                <div class="tableContainer overflow-x-auto my-2">
+                    <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                        <thead role="none" style="display: none">
+                            <tr>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <mat-form-field class="w-full matMultiSelectOutline">
+                                <mat-select style="font-size: 14px"
+                                            name="selectedPerson"
+                                            [(ngModel)]="selectedPerson"
+                                            (ngModelChange)="(selectedPerson)"
+                                            [ngModelOptions]="{ standalone: true }"
+                                            multiple
+                                            [compareWith]="compareSelectedItems"
+                                            placeholder="Persons entitled to administer decedent's estate">
+                                    <mat-select-trigger>
+
+                                        <div class="fieldWrapper customField">
+                                            <span *ngFor="let val of selectedPerson; let i = index"
+                                                  class="chipWrapper">
+                                                {{ getPerson(val) }}
+
+                                                <button class="crossIconWrapper" (click)="onPersonRemoved(i)">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                        <path d="M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M12 4L4 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </button>
+                                            </span>
+
+
+
+                                            <span *ngIf="(selectedPerson?.length || 0) > 7"
+                                                  class="example-additional-selection text-sm">
+
+                                                (+{{ (selectedPerson.length || 0) - 7}}
+                                                {{ selectedPerson.length === 8 ? 'other' : 'others' }})
+                                            </span>
+                                        </div>
+
+
+                                    </mat-select-trigger>
+                                    <mat-option
+                                        *ngIf="decedentHeir && decedentHeir.length > 0"
+                                        [value]="'all'"
+                                        [class.selected-option]="isAllPersonsSelected()"
+                                        (click)="$event.stopPropagation(); toggleSelectAllPersons()">
+                                        Select All
+                                    </mat-option>
+                                    <mat-option style="font-size: 14px"
+                                                *ngFor="let topping of personClassList; let i = index"
+                                                [value]="topping.value"
+                                                (click)="personSelected(topping.property, i, topping?.value)">
+                                        <span>
+                                            {{ topping.property }}
+                                        </span>
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <ng-container *ngFor="
+                    let personEntitledToAdminister of isPersonEntitledToAdminister;
+                    let i = index
+                  ">
+                                <tr>
+                                    <td>
+                                        <div class="spacingTd">
+                                            <input type="text"
+                                                   [ngModelOptions]="{ standalone: true }"
+                                                   #field="ngModel"
+                                                   (change)="updateElement($event, i)"
+                                                   placeholder="Persons entitled to administer decedent's estate"
+                                                   id="isPersonEntitledToAdminister_{{ i }}"
+                                                   name="isPersonEntitledToAdminister_{{ i }}"
+                                                   [value]="personEntitledToAdminister"
+                                                   [ngModel]="personEntitledToAdminister"
+                                                   class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+
+                                        </div>
+                                    </td>
+                                    <td role="button">
+                                        <div class="spacingTd">
+                                            <button type="button" (click)="removeAdminsterDetails(i)"
+                                                    _ngcontent-ng-c4273852468=""
+                                                    role="button"
+                                                    class="p-[8px] rounded-[4px] transition-all hover:bg-alert-300 border border-transparent hover:scale-[.95] focus:scale-[.90] focus:bg-alert-300 focus:outline-none outline-none">
+                                                <svg _ngcontent-ng-c4273852468=""
+                                                     xmlns="http://www.w3.org/2000/svg"
+                                                     width="20"
+                                                     height="20"
+                                                     viewBox="0 0 20 20"
+                                                     fill="none"
+                                                     class="mx-auto">
+                                                    <path _ngcontent-ng-c4273852468=""
+                                                          fill-rule="evenodd"
+                                                          clip-rule="evenodd"
+                                                          d="M11.4519 2.07999H8.1561C7.37675 2.07795 6.69277 2.59977 6.49058 3.35366C6.48663 3.36838 6.48315 3.38322 6.48014 3.39817L6.19775 4.80185H3.18826C2.79062 4.80185 2.46826 5.1242 2.46826 5.52185C2.46826 5.91949 2.79062 6.24185 3.18826 6.24185H16.4119C16.8095 6.24185 17.1319 5.91949 17.1319 5.52185C17.1319 5.1242 16.8095 4.80185 16.4119 4.80185H13.4073L13.1219 3.39686C13.119 3.38251 13.1156 3.36825 13.1119 3.35411C12.9107 2.60217 12.2289 2.07999 11.4519 2.07999ZM11.9379 4.80185L11.7165 3.71167C11.6793 3.59816 11.5727 3.51999 11.4519 3.51999H8.15504H8.15257V3.51999C8.03027 3.51957 7.92349 3.59764 7.88596 3.71149L7.6666 4.80185H11.9379ZM4.21469 7.31943C4.61128 7.29045 4.95627 7.58846 4.98525 7.98505L5.47481 14.6855L5.47482 14.6856C5.54856 15.6965 6.39044 16.4791 7.403 16.4791H12.1974C13.2108 16.4791 14.0519 15.6964 14.1256 14.6864L14.1257 14.6864L14.6152 7.98506C14.6441 7.58847 14.9891 7.29046 15.3857 7.31943C15.7823 7.3484 16.0803 7.69338 16.0513 8.08997L15.5618 14.7912L15.5618 14.7913C15.4332 16.5535 13.9658 17.9191 12.1974 17.9191H7.403C5.63545 17.9191 4.1673 16.5535 4.03864 14.7905L4.03864 14.7904L3.54907 8.08998C3.5201 7.69339 3.81811 7.34841 4.21469 7.31943Z"
+                                                          class="fill-alert-400 hover:fill-alert-500"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                            <button type="button"
+                                    class="inline-flex gap-[10px] items-center justify-center text-primary-400"
+                                    (click)="addAdministerDetails()">
+                                <svg width="16"
+                                     height="16"
+                                     viewBox="0 0 16 16"
+                                     fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd"
+                                          clip-rule="evenodd"
+                                          d="M8.69402 3.16669C8.69402 2.75247 8.35823 2.41669 7.94402 2.41669C7.5298 2.41669 7.19402 2.75247 7.19402 3.16669V7.19405H3.16666C2.75244 7.19405 2.41666 7.52983 2.41666 7.94405C2.41666 8.35826 2.75244 8.69405 3.16666 8.69405H7.19402V12.7214C7.19402 13.1356 7.5298 13.4714 7.94402 13.4714C8.35823 13.4714 8.69402 13.1356 8.69402 12.7214V8.69405H12.7214C13.1356 8.69405 13.4714 8.35826 13.4714 7.94405C13.4714 7.52983 13.1356 7.19405 12.7214 7.19405H8.69402V3.16669Z"
+                                          fill="#0D99FF" />
+                                </svg>
+                                Add More
+                            </button>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+                </div>
+                <div class="py-3">
+            <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                10. Select waiver of Notice and Citation of Hearing on Appointment of Fiduciary
+            </h6>
+            <section class="gridWrapper pl-6">
+                <div class="tableContainer my-2">
+                    <div class="w-full lg:!w-full pt-[16px]">
+                        <mat-form-field class="w-full matMultiSelectOutline">
+                            <mat-select style="font-size: 14px"
+                                        name="selectedWaiversNoitice"
+                                        [(ngModel)]="selectedWaiversNoitice"
+                                        (ngModelChange)="(selectedWaiversNoitice)"
+                                        [ngModelOptions]="{ standalone: true }"
+                                        multiple
+                                        [compareWith]="compareSelectedItems"
+                                        placeholder="Add Waiver..">
+                                <mat-select-trigger>
+                                    <div class="fieldWrapper customField">
+
+                                        <span *ngFor="let val of selectedWaiversNoitice  | slice : 0 : 7; let i = index"
+                                              class="chipWrapper">
+                                            {{ getWaiverNotice(val) }}
+
+                                            <button class="crossIconWrapper" (click)="onRemovedWaiver(val)">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                    <path d="M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    <path d="M12 4L4 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                </svg>
+                                            </button>
+                                        </span>
+
+                                        <span *ngIf="(selectedWaiversNoitice?.length || 0) > 7"
+                                              class="example-additional-selection text-sm">
+                                            (+{{ (selectedWaiversNoitice.length || 0) - 7}}
+                                            {{ selectedWaiversNoitice.length === 8 ? 'other' : 'others' }})
+                                        </span>
+                                    </div>
+                                </mat-select-trigger>
+                                <mat-option
+                                    *ngIf="decedentHeir && decedentHeir.length > 0"
+                                    [value]="'all'"
+                                    [class.selected-option]="isAllWaiversSelected()"
+                                    (click)="$event.stopPropagation(); toggleSelectAllWaivers()">
+                                    Select All
+                                </mat-option>
+                                <mat-option style="font-size: 14px"
+                                            *ngFor="let topping of selectedWaiversNoticeClassList; let i = index"
+                                            [value]="topping.value"
+                                            (click)="
+                                                      waiverNoticeSelected(topping, i)
+                                                    ">
+                                    <span>
+                                        {{ topping.property }}
+                                    </span>
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+
+                    <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table"
+                           *ngIf="waiverNoiticeList.length > 0">
+                        <thead role="none" style="display: none">
+                            <tr>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <ng-container *ngFor="let children of waiverNoiticeList; let i = index">
+
+                                <tr>
+                                    <td class="w-full border-t border-secondary-300 py-[10px]">
+                                        <div class="flex items-start gap-2">
+                                            <div class="spacingTd flex-1">
+                                                <label for="Name"
+                                                       class="text-[12px] font-normal leading-[20px] capitalize text-typo-900">Name <sup class="text-red-400">*</sup></label>
+                                                <input type="text"
+                                                       [ngClass]="{
+                                                         'red-border':
+                                                           !isNameValidForWaiver[i] && isSubmitted
+                                                       }"
+                                                       (keyup)="valuechangeForWaiver()"
+                                                       required
+                                                       [(ngModel)]="children.childrenName"
+                                                       placeholder="Name"
+                                                       [ngModelOptions]="{ standalone: true }"
+                                                       id="Name"
+                                                       class="block  focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900" />
+
+                                            </div>
+                                            <div class="spacingTd flex-1">
+                                                <label for="streetAddress"
+                                                       class="text-[12px] font-normal leading-[20px] capitalize text-typo-900">
+                                                    Street Address
+                                                    <sup class="text-red-400">*</sup>
+                                                </label>
+                                                <input type="text"
+                                                       (keyup)="valuechangeForWaiver()"
+                                                       required
+                                                       [(ngModel)]="children.address"
+                                                       placeholder="Street Address"
+                                                       [ngModelOptions]="{ standalone: true }"
+                                                       id="streetAddress"
+                                                       [ngClass]="{
+                                      'red-border':
+                                        !isStreetAddressValid[i] && isSubmitted
+                                    }"
+                                                       class="block  focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900" />
+
+                                            </div>
+                                            <div class="spacingTd flex-1">
+                                                <label for="city"
+                                                       class="text-[12px] font-normal leading-[20px] capitalize text-typo-900">City <sup class="text-red-400">*</sup></label>
+                                                <input type="text"
+                                                       (keyup)="valuechangeForWaiver()"
+                                                       required
+                                                       [(ngModel)]="children.city"
+                                                       placeholder="City"
+                                                       [ngModelOptions]="{ standalone: true }"
+                                                       id="city"
+                                                       [ngClass]="{
+                                               'red-border':
+                                                 !isCityValidForWaiver[i] && isSubmitted
+                                             }"
+                                                       class="block  focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900" />
+
+                                            </div>
+
+                                            <div class="spacingTd flex-1">
+                                                <label for="State"
+                                                       class="text-[12px] font-normal leading-[20px] capitalize text-typo-900">State<sup class="text-red-400">*</sup></label>
+                                                <div class="rounded-md hasInputSelect !max-w-full h-[46px]">
+                                                    <select name="state"
+                                                            required
+                                                            [(ngModel)]="children.state"
+                                                            class="block w-full rounded-md border-0 py-3 px-3 text-gray-900 shadow-sm outline-0 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-400 text-sm font-normal">
+                                                        <option value="AK">Alaska</option>
+                                                        <option value="AL">Alabama</option>
+                                                        <option value="AR">Arkansas</option>
+                                                        <option value="AS">American Samoa</option>
+                                                        <option value="AZ">Arizona</option>
+                                                        <option value="CA">California</option>
+                                                        <option value="CO">Colorado</option>
+                                                        <option value="CT">Connecticut</option>
+                                                        <option value="DC">District of Columbia</option>
+                                                        <option value="DE">Delaware</option>
+                                                        <option value="FL">Florida</option>
+                                                        <option value="GA">Georgia</option>
+                                                        <option value="GU">Guam</option>
+                                                        <option value="HI">Hawaii</option>
+                                                        <option value="IA">Iowa</option>
+                                                        <option value="ID">Idaho</option>
+                                                        <option value="IL">Illinois</option>
+                                                        <option value="IN">Indiana</option>
+                                                        <option value="KS">Kansas</option>
+                                                        <option value="KY">Kentucky</option>
+                                                        <option value="LA">Louisiana</option>
+                                                        <option value="MA">Massachusetts</option>
+                                                        <option value="MD">Maryland</option>
+                                                        <option value="ME">Maine</option>
+                                                        <option value="MI">Michigan</option>
+                                                        <option value="MN">Minnesota</option>
+                                                        <option value="MO">Missouri</option>
+                                                        <option value="MP">Northern Mariana Islands</option>
+                                                        <option value="MS">Mississippi</option>
+                                                        <option value="MT">Montana</option>
+                                                        <option value="NC">North Carolina</option>
+                                                        <option value="ND">North Dakota</option>
+                                                        <option value="NE">Nebraska</option>
+                                                        <option value="NH">New Hampshire</option>
+                                                        <option value="NJ">New Jersey</option>
+                                                        <option value="NM">New Mexico</option>
+                                                        <option value="NV">Nevada</option>
+                                                        <option value="NY">New York</option>
+                                                        <option value="OH" selected="selected">Ohio</option>
+                                                        <option value="OK">Oklahoma</option>
+                                                        <option value="OR">Oregon</option>
+                                                        <option value="PA">Pennsylvania</option>
+                                                        <option value="PR">Puerto Rico</option>
+                                                        <option value="RI">Rhode Island</option>
+                                                        <option value="SC">South Carolina</option>
+                                                        <option value="SD">South Dakota</option>
+                                                        <option value="TN">Tennessee</option>
+                                                        <option value="TX">Texas</option>
+                                                        <option value="UM">
+                                                            United States Minor Outlying Islands
+                                                        </option>
+                                                        <option value="UT">Utah</option>
+                                                        <option value="VA">Virginia</option>
+                                                        <option value="VI">Virgin Islands, U.S.</option>
+                                                        <option value="VT">Vermont</option>
+                                                        <option value="WA">Washington</option>
+                                                        <option value="WI">Wisconsin</option>
+                                                        <option value="WV">West Virginia</option>
+                                                        <option value="WY">Wyoming</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="spacingTd flex-1">
+                                                <label for="zipCode"
+                                                       class="text-[12px] font-normal leading-[20px] capitalize text-typo-900">Zip Code <sup class="text-red-400">*</sup></label>
+                                                <input type="text" maxlength="5"
+                                                       [ngClass]="{
+                                                                     'red-border':
+                                                                       !iszipCodeValidForWaiver[i] && isSubmitted
+                                                                   }"
+                                                       (keyup)="valuechangeForWaiver()"
+                                                       required
+                                                       [(ngModel)]="children.zipCode"
+                                                       placeholder="Zip Code"
+                                                       [ngModelOptions]="{ standalone: true }"
+                                                       id="zipCode"
+                                                       class="block  focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900" />
+
+                                            </div>
+
+                                            <div class="spacingTd w-[80px] mt-6 grid place-items-center" (keydown.enter)="$event.preventDefault()">
+                                                <button type="button" role="button"
+                                                        (click)="deleteWaiver(i)"
+                                                        class="p-[8px] rounded-[4px] transition-all hover:bg-alert-300 border border-transparent hover:scale-[.95] focus:scale-[.90] focus:bg-alert-300 focus:outline-none outline-none">
+                                                    <svg class="mx-auto"
+                                                         xmlns="http://www.w3.org/2000/svg"
+                                                         width="20"
+                                                         height="20"
+                                                         viewBox="0 0 20 20"
+                                                         fill="none">
+                                                        <path fill-rule="evenodd"
+                                                              class="fill-alert-400 hover:fill-alert-500"
+                                                              clip-rule="evenodd"
+                                                              d="M11.4519 2.07999H8.1561C7.37675 2.07795 6.69277 2.59977 6.49058 3.35366C6.48663 3.36838 6.48315 3.38322 6.48014 3.39817L6.19775 4.80185H3.18826C2.79062 4.80185 2.46826 5.1242 2.46826 5.52185C2.46826 5.91949 2.79062 6.24185 3.18826 6.24185H16.4119C16.8095 6.24185 17.1319 5.91949 17.1319 5.52185C17.1319 5.1242 16.8095 4.80185 16.4119 4.80185H13.4073L13.1219 3.39686C13.119 3.38251 13.1156 3.36825 13.1119 3.35411C12.9107 2.60217 12.2289 2.07999 11.4519 2.07999ZM11.9379 4.80185L11.7165 3.71167C11.6793 3.59816 11.5727 3.51999 11.4519 3.51999H8.15504H8.15257V3.51999C8.03027 3.51957 7.92349 3.59764 7.88596 3.71149L7.6666 4.80185H11.9379ZM4.21469 7.31943C4.61128 7.29045 4.95627 7.58846 4.98525 7.98505L5.47481 14.6855L5.47482 14.6856C5.54856 15.6965 6.39044 16.4791 7.403 16.4791H12.1974C13.2108 16.4791 14.0519 15.6964 14.1256 14.6864L14.1257 14.6864L14.6152 7.98506C14.6441 7.58847 14.9891 7.29046 15.3857 7.31943C15.7823 7.3484 16.0803 7.69338 16.0513 8.08997L15.5618 14.7912L15.5618 14.7913C15.4332 16.5535 13.9658 17.9191 12.1974 17.9191H7.403C5.63545 17.9191 4.1673 16.5535 4.03864 14.7905L4.03864 14.7904L3.54907 8.08998C3.5201 7.69339 3.81811 7.34841 4.21469 7.31943Z" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+                    </table>
+                    <button type="button"
+                            class="gap-[10px] items-center justify-center text-primary-400 flex"
+                            (click)="addWavierNoticeDetails()">
+                        <svg width="16"
+                             height="16"
+                             viewBox="0 0 16 16"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                  clip-rule="evenodd"
+                                  d="M8.69402 3.16669C8.69402 2.75247 8.35823 2.41669 7.94402 2.41669C7.5298 2.41669 7.19402 2.75247 7.19402 3.16669V7.19405H3.16666C2.75244 7.19405 2.41666 7.52983 2.41666 7.94405C2.41666 8.35826 2.75244 8.69405 3.16666 8.69405H7.19402V12.7214C7.19402 13.1356 7.5298 13.4714 7.94402 13.4714C8.35823 13.4714 8.69402 13.1356 8.69402 12.7214V8.69405H12.7214C13.1356 8.69405 13.4714 8.35826 13.4714 7.94405C13.4714 7.52983 13.1356 7.19405 12.7214 7.19405H8.69402V3.16669Z"
+                                  fill="#0D99FF" />
+                        </svg>
+                        Add More
+                    </button>
+                </div>
+            </section>
+                </div>
+                <div class="py-3" *ngIf="surveyModal.openingClientDetails.didNotLeaveWill">
+            <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                11. Waiver of Notice of probate of Will
+            </h6>
+            <section class="gridWrapper pl-6">
+                <div class="tableContainer overflow-x-auto my-2">
+                    <table aria-describedby="" class="border-separate border-spacing-y-[8px] w-full custom-Table">
+                        <thead role="none" style="display: none">
+                            <tr>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <mat-form-field class="w-full matMultiSelectOutline">
+                                <mat-select style="font-size: 14px"
+                                            name="selectedWaivers"
+                                            [(ngModel)]="selectedWaivers"
+                                            (ngModelChange)="(selectedWaivers)"
+                                            [ngModelOptions]="{ standalone: true }"
+                                            multiple
+                                            [compareWith]="compareSelectedItems"
+                                            placeholder="Waiver of Notice of probate of Will">
+                                    <mat-select-trigger>
+
+                                        <div class="fieldWrapper customField">
+                                            <span *ngFor="let val of selectedWaivers; let i = index"
+                                                  class="chipWrapper">
+                                                {{ getWaivers(val) }}
+
+                                                <button class="crossIconWrapper" (click)="onWaiversRemoved(i)">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                                        <path d="M4 4L12 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M12 4L4 12" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </button>
+                                            </span>
+
+
+
+                                            <span *ngIf="(selectedWaivers?.length || 0) > 7"
+                                                  class="example-additional-selection text-sm">
+
+                                                (+{{ (selectedWaivers.length || 0) - 7}}
+                                                {{ selectedWaivers.length === 8 ? 'other' : 'others' }})
+                                            </span>
+                                        </div>
+
+
+                                    </mat-select-trigger>
+                                    <mat-option
+                                        *ngIf="decedentHeir && decedentHeir.length > 0"
+                                        [value]="'all'"
+                                        [class.selected-option]="isAllWaiverItemsSelected()"
+                                        (click)="$event.stopPropagation(); toggleSelectAllWaiverItems()">
+                                        Select All
+                                    </mat-option>
+                                    <mat-option style="font-size: 14px"
+                                                *ngFor="let topping of waiverClassList; let i = index"
+                                                [value]="topping.value"
+                                                (click)="waiverSelected(topping.property, i, topping?.value)">
+                                        <span>
+                                            {{ topping.property }}
+                                        </span>
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <ng-container *ngFor="
+               let waiverPerson of waiverPersonList;
+               let i = index
+             ">
+                                <tr>
+                                    <td>
+                                        <div class="spacingTd">
+                                            <input type="text"
+                                                   [ngModelOptions]="{ standalone: true }"
+                                                   #field="ngModel"
+                                                   (change)="updateWaiver($event, i)"
+                                                   placeholder="Waiver of Notice of probate of Will"
+                                                   id="waiverPerson{{ i }}"
+                                                   name="waiverPerson_{{ i }}"
+                                                   [value]="waiverPerson"
+                                                   [ngModel]="waiverPerson"
+                                                   class="block focus:bg-focusBg w-full rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover" />
+
+                                        </div>
+                                    </td>
+                                    <td role="button">
+                                        <div class="spacingTd">
+                                            <button type="button" (click)="removeWaiverDetails(i)"
+                                                    _ngcontent-ng-c4273852468=""
+                                                    role="button"
+                                                    class="p-[8px] rounded-[4px] transition-all hover:bg-alert-300 border border-transparent hover:scale-[.95] focus:scale-[.90] focus:bg-alert-300 focus:outline-none outline-none">
+                                                <svg _ngcontent-ng-c4273852468=""
+                                                     xmlns="http://www.w3.org/2000/svg"
+                                                     width="20"
+                                                     height="20"
+                                                     viewBox="0 0 20 20"
+                                                     fill="none"
+                                                     class="mx-auto">
+                                                    <path _ngcontent-ng-c4273852468=""
+                                                          fill-rule="evenodd"
+                                                          clip-rule="evenodd"
+                                                          d="M11.4519 2.07999H8.1561C7.37675 2.07795 6.69277 2.59977 6.49058 3.35366C6.48663 3.36838 6.48315 3.38322 6.48014 3.39817L6.19775 4.80185H3.18826C2.79062 4.80185 2.46826 5.1242 2.46826 5.52185C2.46826 5.91949 2.79062 6.24185 3.18826 6.24185H16.4119C16.8095 6.24185 17.1319 5.91949 17.1319 5.52185C17.1319 5.1242 16.8095 4.80185 16.4119 4.80185H13.4073L13.1219 3.39686C13.119 3.38251 13.1156 3.36825 13.1119 3.35411C12.9107 2.60217 12.2289 2.07999 11.4519 2.07999ZM11.9379 4.80185L11.7165 3.71167C11.6793 3.59816 11.5727 3.51999 11.4519 3.51999H8.15504H8.15257V3.51999C8.03027 3.51957 7.92349 3.59764 7.88596 3.71149L7.6666 4.80185H11.9379ZM4.21469 7.31943C4.61128 7.29045 4.95627 7.58846 4.98525 7.98505L5.47481 14.6855L5.47482 14.6856C5.54856 15.6965 6.39044 16.4791 7.403 16.4791H12.1974C13.2108 16.4791 14.0519 15.6964 14.1256 14.6864L14.1257 14.6864L14.6152 7.98506C14.6441 7.58847 14.9891 7.29046 15.3857 7.31943C15.7823 7.3484 16.0803 7.69338 16.0513 8.08997L15.5618 14.7912L15.5618 14.7913C15.4332 16.5535 13.9658 17.9191 12.1974 17.9191H7.403C5.63545 17.9191 4.1673 16.5535 4.03864 14.7905L4.03864 14.7904L3.54907 8.08998C3.5201 7.69339 3.81811 7.34841 4.21469 7.31943Z"
+                                                          class="fill-alert-400 hover:fill-alert-500"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-container>
+                            <button type="button"
+                                    class="inline-flex gap-[10px] items-center justify-center text-primary-400"
+                                    (click)="addWaiverDetails()">
+                                <svg width="16"
+                                     height="16"
+                                     viewBox="0 0 16 16"
+                                     fill="none"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd"
+                                          clip-rule="evenodd"
+                                          d="M8.69402 3.16669C8.69402 2.75247 8.35823 2.41669 7.94402 2.41669C7.5298 2.41669 7.19402 2.75247 7.19402 3.16669V7.19405H3.16666C2.75244 7.19405 2.41666 7.52983 2.41666 7.94405C2.41666 8.35826 2.75244 8.69405 3.16666 8.69405H7.19402V12.7214C7.19402 13.1356 7.5298 13.4714 7.94402 13.4714C8.35823 13.4714 8.69402 13.1356 8.69402 12.7214V8.69405H12.7214C13.1356 8.69405 13.4714 8.35826 13.4714 7.94405C13.4714 7.52983 13.1356 7.19405 12.7214 7.19405H8.69402V3.16669Z"
+                                          fill="#0D99FF" />
+                                </svg>
+                                Add More
+                            </button>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+                </div>
+            </div>
+        </div>
+        <ng-container *ngIf="surveyModal.openingClientDetails.didNotLeaveWill">
+            <div class="rounded-[10px] border border-[#E1E3E5] mt-4">
+                <div (click)="showNoticeOfProbate = !showNoticeOfProbate" class="flex justify-between items-center rounded-[10px] border border-[#E1E3E5] bg-gray-100 p-4 cursor-pointer">
+                    <h2 class="text-[#121B26] font-inter text-[16px] font-semibold">Notice of Probate of Will</h2>
+                    <span class="transition-transform duration-300 ease-in-out" [ngClass]="{ 'rotate-icon': showNoticeOfProbate }">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16.3912 9.59961L11.7952 14.1956L7.19922 9.59961" stroke="#041325" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </div>
+                <div *ngIf="showNoticeOfProbate" class="p-4">
+                    <div class="py-3" *ngIf="surveyModal.openingClientDetails.didNotLeaveWill">
+                <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                    12. Decedent's Will has been admitted to probate in this Court
+                </h6>
+                <div class="inline-flex gap-2 pl-6">
+                    <label class="ts-card-radio">
+                        <input type="radio"
+                               [(ngModel)]="surveyModal.openingClientDetails.isWillAdmittedToCourt"
+                               name="isWillAdmittedToCourt"
+                               class="opacity-0 absolute"
+                               [value]="true" />
+                        <span class="ts-block"> Yes </span>
+                    </label>
+                    <label class="ts-card-radio">
+                        <input type="radio"
+                               name="isWillAdmittedToCourt"
+                               [(ngModel)]="surveyModal.openingClientDetails.isWillAdmittedToCourt"
+                               class=""
+                               [value]="false"
+                               (change)="surveyModal.openingClientDetails.willAdmissionDate = null" />
+                        <span class="ts-block"> No </span>
+                    </label>
+                </div>
+                <div class="pl-6 mt-2" *ngIf="surveyModal.openingClientDetails.isWillAdmittedToCourt">
+                    <label class="text-[12px] font-normal leading-[20px] text-typo-900">Date Will was admitted to probate</label>
+                    <div class="spacingTd shrink-0">
+                        <div class="spacingTd relative" style="width: 210px;">
+                            <input type="text"
+                                   [(ngModel)]="surveyModal.openingClientDetails.willAdmissionDate"
+                                   [ngModelOptions]="{ standalone: true }"
+                                   placeholder="MM/DD/YYYY"
+                                   class="block cursor-pointer focus:bg-focusBg rounded-md py-3 px-3 text-sm font-normal border-[1.5px] border-secondary-400 placeholder:opacity-1 placeholder:text-typo-300 transition-all outline-none focus:border-secondary-900 focus:placeholder:text-typo-900 text-typo-900 customHover"
+                                   readonly
+                                   [matDatepicker]="dateOfDeathPicker"
+                                   (click)="dateOfDeathPicker.open()" />
+                            <button class="absolute right-[20px] top-[50%] translate-y-[-50%]" href="javascript:void(0);" (click)="$event.stopPropagation(); dateOfDeathPicker.open()">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     width="18"
+                                     height="20"
+                                     viewBox="0 0 18 20"
+                                     fill="none">
+                                    <path d="M1.57715 7.83691H16.4304"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M12.7021 11.0916H12.7099"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M9.00391 11.0916H9.01163"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M5.29785 11.0916H5.30557"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M12.7021 14.3303H12.7099"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M9.00391 14.3303H9.01163"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M5.29785 14.3303H5.30557"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M12.3701 1.66675V4.40906"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path d="M5.6377 1.66675V4.40906"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                    <path fill-rule="evenodd"
+                                          clip-rule="evenodd"
+                                          d="M12.5319 2.98267H5.4758C3.02856 2.98267 1.5 4.34594 1.5 6.85185V14.3932C1.5 16.9385 3.02856 18.3333 5.4758 18.3333H12.5242C14.9791 18.3333 16.5 16.9622 16.5 14.4563V6.85185C16.5077 4.34594 14.9868 2.98267 12.5319 2.98267Z"
+                                          stroke="#68717C"
+                                          stroke-width="1.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                            <mat-datepicker #dateOfDeathPicker></mat-datepicker>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                    <div class="py-3">
+                <h6 class="text-gray-900 text-sm font-semibold mb-3.5 gap-[4px] flex items-center">
+                    13. The hearing on the application Will be held
+                    <div class="spacingTd relative">
+                        <input type="text"
+                               required
+                               [(ngModel)]="surveyModal.openingClientDetails.hearingOnApplicationDate"
+                               name="dob"
+                               [ngModelOptions]="{ standalone: true }"
+                               placeholder="MM/DD/YYYY"
+                               class="outline-none cursor-pointer w-[150px] border-[1.5px] border-secondary-400 rounded-md py-2 px-3 text-sm"
+                               readonly
+                               [matDatepicker]="dateOfDeathPicker"
+                               (click)="dateOfDeathPicker.open()" />
+                        <button class="absolute right-[20px] top-[50%] translate-y-[-50%]" href="javascript:void(0);" (click)="$event.stopPropagation(); dateOfDeathPicker.open()">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="18"
+                                 height="20"
+                                 viewBox="0 0 18 20"
+                                 fill="none">
+                                <path d="M1.57715 7.83691H16.4304"
+                                      stroke="#68717C"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                                <path d="M12.7021 11.0916H12.7099"
+                                      stroke="#68717C"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                                <path d="M9.00391 11.0916H9.01163"
+                                      stroke="#68717C"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                                <path d="M5.29785 11.0916H5.30557"
+                                      stroke="#68717C"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                                <path d="M12.7021 14.3303H12.7099"
+                                      stroke="#68717C"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                                <path d="M9.00391 14.3303H9.01163"
+                                      stroke="#68717C"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                                <path d="M5.29785 14.3303H5.30557"
+                                      stroke="#68717C"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                                <path d="M12.3701 1.66675V4.40906"
+                                      stroke="#68717C"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                                <path d="M5.6377 1.66675V4.40906"
+                                      stroke="#68717C"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                                <path fill-rule="evenodd"
+                                      clip-rule="evenodd"
+                                      d="M12.5319 2.98267H5.4758C3.02856 2.98267 1.5 4.34594 1.5 6.85185V14.3932C1.5 16.9385 3.02856 18.3333 5.4758 18.3333H12.5242C14.9791 18.3333 16.5 16.9622 16.5 14.4563V6.85185C16.5077 4.34594 14.9868 2.98267 12.5319 2.98267Z"
+                                      stroke="#68717C"
+                                      stroke-width="1.5"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <mat-datepicker #dateOfDeathPicker></mat-datepicker>
+                    </div>
+                    , at
+                    <!-- {{formControlItem.value | json}} -->
+    
+                    <input [ngxTimepicker]="picker"
+                           [(ngModel)]="
+                  this.surveyModal.openingClientDetails.hearingOnApplicationTime
+                "
+                           class="border-[1.5px] w-[80px] pl-[4px]"
+                           [formControl]="formControlItem"
+                           (click)="splitValue(formControlItem.value)" />
+    
+                    <ngx-material-timepicker #picker></ngx-material-timepicker>
+    
+                    hearing
+                    in this Court.
+                </h6>
+                    </div>
+
+                    <div class="py-3">
+                        <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                            14. Are you presenting a will for admission?
+                        </h6>
+                        <div class="pl-6">
+                            <div class="inpuBox">
+                                <label class="switch flex items-center gap-2" for="applicationToProbateWill">
+                                    <input type="radio"
+                                        id="applicationToProbateWill"
+                                        (click)="changeProbateWill('applicationToProbateWill')"
+                                        name="probateWill"
+                                        class="cursor-pointer"
+                                        [checked]="surveyModal.openingClientDetails.applicationToProbateWill === true">
+                                    <small style="font-size: 0.875rem;">
+                                        Application to Probate Will
+                                    </small>
+                                </label>
+                                <label class="switch flex items-center gap-2" for="applicationToFileWillForRecord">
+                                    <input type="radio"
+                                        id="applicationToFileWillForRecord"
+                                        (click)="changeProbateWill('applicationToFileWillForRecord')"
+                                        name="probateWill"
+                                        class="cursor-pointer"
+                                        [checked]="surveyModal.openingClientDetails.applicationToFileWillForRecord === true">
+                                    <small style="font-size: 0.875rem;">
+                                        Application to File Will for Record Only
+                                    </small>
+                                </label>
+                                <label class="switch flex items-center gap-2" for="applicationToAdmitLostWillToProbate">
+                                    <input type="radio"
+                                        id="applicationToAdmitLostWillToProbate"
+                                        (click)="changeProbateWill('applicationToAdmitLostWillToProbate')"
+                                        name="probateWill"
+                                        class="cursor-pointer"
+                                        [checked]="surveyModal.openingClientDetails.applicationToAdmitLostWillToProbate === true">
+                                    <small style="font-size: 0.875rem;">
+                                        Application to Admit Lost Will to Probate is being filed with this form. 
+                                    </small>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="py-3">
+                        <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                            15. Are you presenting unaltered wills or codicils to the court?
+                        </h6>
+                        <div class="pl-6">
+                            <!-- Main checkbox -->
+                            <span class="text-[#121B26] mb-3 font-inter text-[14px] font-normal leading-[20px] flex items-start gap-2">
+                                The following unaltered document(s) shall be presented to the court for filing
+                            </span>
+
+                            <!-- Nested checkboxes container -->
+                            <div class="pl-6 space-y-4">
+                                
+                                <!-- Original last will and testament -->
+                                <div class="space-y-2">
+                                    <label for="lastWillTestament" name="lastWillAndTestament" class="text-[#121B26] font-inter text-[14px] font-normal leading-[20px] flex items-center gap-2">
+                                        <input id="lastWillTestament" class="cursor-pointer" type="checkbox" [ngModelOptions]="{standalone: true}" 
+                                        [(ngModel)]="surveyModal.openingClientDetails.lastWillAndTestament" 
+                                        (change)="onLastWillTestamentChange($event)">
+                                        Last will and testament dated
+                                        <div class="flex items-center gap-3" *ngIf="surveyModal.openingClientDetails.lastWillAndTestament">
+                                            <div class="relative">
+                                                <input type="text"
+                                                    [(ngModel)]="surveyModal.openingClientDetails.lastWillAndTestamentDate"
+                                                    name="lastWillDate"
+                                                    [ngModelOptions]="{ standalone: true }"
+                                                    placeholder="MM/DD/YYYY"
+                                                    readonly
+                                                    class="outline-none cursor-pointer w-[150px] border-[1.5px] border-secondary-400 rounded-md py-2 px-3 text-sm"
+                                                    [matDatepicker]="lastWillDatePicker"
+                                                    (click)="lastWillDatePicker.open()" />
+                                                <button style="right: 8px" class="absolute top-[50%] translate-y-[-50%]" type="button" (click)="$event.stopPropagation()">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 18 20" fill="none">
+                                                        <path d="M1.57715 7.83691H16.4304" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M12.7021 11.0916H12.7099" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M9.00391 11.0916H9.01163" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M5.29785 11.0916H5.30557" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M12.7021 14.3303H12.7099" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M9.00391 14.3303H9.01163" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M5.29785 14.3303H5.30557" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M12.3701 1.66675V4.40906" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M5.6377 1.66675V4.40906" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5319 2.98267H5.4758C3.02856 2.98267 1.5 4.34594 1.5 6.85185V14.3932C1.5 16.9385 3.02856 18.3333 5.4758 18.3333H12.5242C14.9791 18.3333 16.5 16.9622 16.5 14.4563V6.85185C16.5077 4.34594 14.9868 2.98267 12.5319 2.98267Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </button>
+                                                <mat-datepicker #lastWillDatePicker></mat-datepicker>
+                                            </div>
+                                            <span class="text-[14px] text-typo-900"> and consisting of</span>
+                                            <input type="number"
+                                                [(ngModel)]="surveyModal.openingClientDetails.lastWillAndTestamentPages"
+                                                name="lastWillPages"
+                                                [ngModelOptions]="{ standalone: true }"
+                                                placeholder="0"
+                                                appNumeric
+                                                min="1"
+                                                class="no-arrows outline-none w-[80px] border-[1.5px] border-secondary-400 rounded-md py-2 px-3 text-sm" />
+                                            <span class="text-[14px] text-typo-900">pages.</span>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <!-- One or more original codicils -->
+                                <div class="space-y-2">
+                                    <label for="oneOrMoreCodicils" name="oneOrMoreCodicils" class="text-[#121B26] font-inter text-[14px] font-normal leading-[20px] flex items-center gap-2">
+                                        <input type="checkbox" id="oneOrMoreCodicils" class="cursor-pointer" [ngModelOptions]="{standalone: true}" 
+                                            [(ngModel)]="surveyModal.openingClientDetails.oneOrMoreCodicils" (change)="onOneOrMoreCodicilsChange($event)">
+                                        One or more codicils dated
+                                        <div class="flex items-center gap-3" *ngIf="surveyModal.openingClientDetails.oneOrMoreCodicils">
+                                            <div class="relative">
+                                                <input type="text"
+                                                    [(ngModel)]="surveyModal.openingClientDetails.oneOrMoreCodicilsDate"
+                                                    name="codicilsDate"
+                                                    [ngModelOptions]="{ standalone: true }"
+                                                    placeholder="MM/DD/YYYY"
+                                                    readonly
+                                                    class="outline-none cursor-pointer w-[150px] border-[1.5px] border-secondary-400 rounded-md py-2 px-3 text-sm"
+                                                    [matDatepicker]="codicilsDatePicker"
+                                                    (click)="codicilsDatePicker.open()" />
+                                                <button style="right: 8px;" class="absolute top-[50%] translate-y-[-50%]" type="button" (click)="$event.stopPropagation(); codicilsDatePicker.open()">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 18 20" fill="none">
+                                                        <path d="M1.57715 7.83691H16.4304" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M12.7021 11.0916H12.7099" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M9.00391 11.0916H9.01163" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M5.29785 11.0916H5.30557" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M12.7021 14.3303H12.7099" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M9.00391 14.3303H9.01163" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M5.29785 14.3303H5.30557" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M12.3701 1.66675V4.40906" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M5.6377 1.66675V4.40906" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5319 2.98267H5.4758C3.02856 2.98267 1.5 4.34594 1.5 6.85185V14.3932C1.5 16.9385 3.02856 18.3333 5.4758 18.3333H12.5242C14.9791 18.3333 16.5 16.9622 16.5 14.4563V6.85185C16.5077 4.34594 14.9868 2.98267 12.5319 2.98267Z" stroke="#68717C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </button>
+                                                <mat-datepicker #codicilsDatePicker></mat-datepicker>
+                                            </div>
+                                            <span class="text-[14px] text-typo-900"> and consisting of</span>
+                                            <input type="number"
+                                                [(ngModel)]="surveyModal.openingClientDetails.oneOrMoreCodicilsPages"
+                                                name="codicilsPages"
+                                                [ngModelOptions]="{ standalone: true }"
+                                                placeholder="0"
+                                                appNumeric
+                                                min="1"
+                                                class="no-arrows outline-none w-[80px] border-[1.5px] border-secondary-400 rounded-md py-2 px-3 text-sm"/>
+                                            <span class="text-[14px] text-typo-900">pages.</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <!-- Independent checkboxes below nested options -->
+                            <div class="mt-4 space-y-3">
+                                <span class="text-[#121B26] mb-3 font-inter text-[14px] font-normal leading-[20px] flex items-start gap-2">I hereby notify the court that:</span> 
+                                <div class="pl-6 space-y-4">
+                                    <label for="presentUnalteredDocuments" name="iWillPresentTheOriginalUnalteredDocuments" class="text-[#121B26] font-inter text-[14px] font-normal leading-[20px] flex items-start gap-2">
+                                        <input id="presentUnalteredDocuments" type="checkbox" class="mt-1 cursor-pointer" [ngModelOptions]="{standalone: true}" [(ngModel)]="surveyModal.openingClientDetails.iWillPresentTheOriginalUnalteredDocuments">
+                                        I will present the original, unaltered documents listed above to the court within fourteen days of filing of the Notice of Presentation of Will.
+                                    </label>
+                                    <label for="documentsOnDeposit" name="documentsListedAboveAreNowPhysicallyPresent" class="text-[#121B26] font-inter text-[14px] font-normal leading-[20px] flex items-start gap-2">
+                                        <input id="documentsOnDeposit" type="checkbox" class="mt-1 cursor-pointer" [ngModelOptions]="{standalone: true}" [(ngModel)]="surveyModal.openingClientDetails.documentsListedAboveAreNowPhysicallyPresent">
+                                        The documents listed above are now physically present at the court (either on deposit or otherwise previously delivered).
+                                    </label>
+    
+                                    <label for="willIsLost" name="decedentsOriginalLastWillIsLost" class="mt-2 text-[#121B26] font-inter text-[14px] font-normal leading-[20px] flex items-start gap-2">
+                                        <input  id="willIsLost" type="checkbox" class="mt-1 cursor-pointer" [ngModelOptions]="{standalone: true}" [(ngModel)]="surveyModal.openingClientDetails.decedentsOriginalLastWillIsLost">
+                                        The decedent’s original last will is lost, destroyed, or spoliated. I am e-filing copies of any relevant documents for reference as part of the lost will proceedings.
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="py-3">
+                        <h6 class="text-gray-900 text-sm font-semibold mb-3.5">
+                            16. Certificate of Service of Notice of Probate of Will
+                        </h6>
+                        <div class="pl-6">
+                            <label for="waivedNoticeOfWill" name="haveWaivedNoticeOfWill" class="text-[#121B26] mb-1 font-inter text-[14px] font-normal cursor-pointer leading-[20px] flex items-start gap-2">
+                                <input type="checkbox" class="mt-1" id="waivedNoticeOfWill" [ngModelOptions]="{standalone: true}" [(ngModel)]="surveyModal.openingClientDetails.haveWaivedNoticeOfWill">
+                                Have waived notice of the admission of this Will to probate. The waivers are filed herein.
+                            </label>
+                            <label for="receivedNoticeOfWill" name="isReceivedNoticeOfAdmission" class="text-[#121B26] mb-1 font-inter text-[14px] font-normal cursor-pointer leading-[20px] flex items-start gap-2">
+                                <input type="checkbox" class="mt-1" id="receivedNoticeOfWill" [ngModelOptions]="{standalone: true}" [(ngModel)]="surveyModal.openingClientDetails.isReceivedNoticeOfAdmission">
+                                Have received notice of the admission of this Will to probate.
+                            </label>
+                            <label for="notifiedForHearing" name="haveBeenNotified" class="text-[#121B26] mb-1 font-inter text-[14px] font-normal cursor-pointer leading-[20px] flex items-start gap-2">
+                                <input type="checkbox" class="mt-1" id="notifiedForHearing" [ngModelOptions]="{standalone: true}" [(ngModel)]="surveyModal.openingClientDetails.haveBeenNotified">
+                                Have been notified of the hearing on the probate of this will or a contest as to jurisdiction.
+                            </label>
+                            <label for="evidenceOfNotification" name="evidenceOfNotification" class="text-[#121B26] mb-1 font-inter text-[14px] font-normal cursor-pointer leading-[20px] flex items-start gap-2">
+                                <input type="checkbox" class="mt-1" id="evidenceOfNotification" [ngModelOptions]="{standalone: true}" [(ngModel)]="surveyModal.openingClientDetails.evidenceOfNotification">
+                                Evidence of notification is filed herein. 
+                            </label>
+                            <label for="notBeenNotified" name="haveNotBeenNotified" class="text-[#121B26] mb-1 font-inter text-[14px] font-normal cursor-pointer leading-[20px] flex items-start gap-2">
+                                <input type="checkbox" class="mt-1" id="notBeenNotified" [ngModelOptions]="{standalone: true}" [(ngModel)]="surveyModal.openingClientDetails.haveNotBeenNotified">
+                                Have not been notified because their names or places of residence are unknown and cannot with reasonable diligence be ascertained. 
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </ng-container>
+
+        <div class="flex justify-end mt-6">
+            <div class="gap-3 inline-flex">
+                <button type="button"
+                        class="px-3 py-2 bg-white rounded-lg border border-neutral-300 justify-center items-center flex text-typo-900 text-sm font-medium transition-all hover:bg-alert-100 hover:border-alert-100 hover:text-alert-500"
+                        (click)="goToPrevStep()">
+                    Back
+                </button>
+                <button type="submit"
+                 [disabled]="isReadOnlyMode"
+              [class.pointer-events-none]="isReadOnlyMode"
+              [class.opacity-50]="isReadOnlyMode"
+                        (click)="isReadOnlyMode ? null : saveOpeningSurveyByFetch(true)"
+                        class="px-3 py-2 bg-primary-400 rounded-lg justify-center items-center flex text-white text-sm font-medium transition-all hover:bg-primary-500">
+                    Save & Finish
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

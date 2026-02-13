@@ -1,0 +1,81 @@
+<div class="py-3" *ngIf="isDataLoaded">
+    <div class="mb-6">
+        <h3 class="title">Vehicles</h3>
+        <app-table-listing
+            [tableName]="'Vehicle'"
+            [tableData]="vehicleData"
+            (btnClick)="getClickInfo($event)"
+        ></app-table-listing>
+    </div>
+    <div class="mb-6">
+        <h3 class="title">Real Estate Properties</h3>
+        <app-table-listing 
+            [tableName]="'Real Estate Properties'"
+            [tableData]="realEstatesData"
+            (btnClick)="getClickInfo($event)"
+        ></app-table-listing>
+    </div>
+    <div class="mb-6">
+        <h3 class="title">Bank Account</h3>
+        <app-table-listing 
+            [tableName]="'Bank Account'"
+            [symbolInfo]="bankAccountSymbolInfo"
+            [tableData]="bankAccountsData"
+            (btnClick)="getClickInfo($event)"
+        ></app-table-listing>
+    </div>
+    <div class="mb-6">
+        <h3 class="title">Uncashed Cheque</h3>
+        <app-table-listing 
+            [tableName]="'Uncashed Cheque'"
+            [symbolInfo]="unCashedChequeSymbolInfo"
+            [tableData]="uncashedChequesData"
+            (btnClick)="getClickInfo($event)"
+        ></app-table-listing>
+    </div>
+    <div class="mb-6">
+        <h3 class="title">Business</h3>
+        <app-table-listing 
+            [tableName]="'Business'"
+            [symbolInfo]="businessSymbolInfo"
+            [tableData]="businessData"
+            (btnClick)="getClickInfo($event)"
+        ></app-table-listing>
+    </div>
+    <div class="mb-6">
+        <h3 class="title">Investments</h3>
+        <app-table-listing 
+            [tableName]="'Investments'"
+            [symbolInfo]="investmentSymbolInfo"
+            [tableData]="investmentsData"
+            (btnClick)="getClickInfo($event)"
+        ></app-table-listing>
+    </div>
+    <div class="mb-6">
+        <h3 class="title">Life Insurance Policies</h3>
+        <app-table-listing 
+            [tableName]="'Life Insurance Policies'"
+            [symbolInfo]="lifeInsuranceSymbolInfo"
+            [tableData]="lifeInsuranceData"
+            (btnClick)="getClickInfo($event)"
+        ></app-table-listing>
+    </div>
+    <div class="mb-6">
+        <h3 class="title">Personal Property</h3>
+        <app-table-listing 
+            [tableName]="'Personal Property'"
+            [symbolInfo]="personalPropertySymbolInfo"
+            [tableData]="personalPropertyData"
+            (btnClick)="getClickInfo($event)"
+        ></app-table-listing>
+    </div>
+    <div class="mb-6">
+        <h3 class="title">Settlement or Judgment Award</h3>
+        <app-table-listing 
+            [tableName]="'Settlement or Judgment Award'"
+            [symbolInfo]="settlementSymbolInfo"
+            [tableData]="settlementJudgementData"
+            (btnClick)="getClickInfo($event)"
+        ></app-table-listing>
+    </div>
+</div>

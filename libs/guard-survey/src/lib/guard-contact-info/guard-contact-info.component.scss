@@ -1,0 +1,379 @@
+@import '../../../../survey/src/theme/tailwind-setup.scss';
+
+.ts-card-radio {
+  @apply relative;
+
+  & * {
+    @apply transition-all;
+
+    &:before {
+      @apply transition-all;
+    }
+  }
+
+  & > input[type='radio'] {
+    @apply opacity-0 absolute;
+    &:focus {
+      & + span,
+      & + .ts-block {
+        @apply ring-2 ring-primary-400;
+      }
+    }
+    &:checked {
+      & + span,
+      & + .ts-block {
+        @apply bg-primary-50 border-primary-400;
+
+        &:before {
+          @apply bg-primary-400 border-primary-400 shadow-[inset_0_0_0_2px_rgba(255,255,255,1)];
+        }
+
+        & > span {
+          @apply border-primary-400;
+
+          &:before {
+            @apply bg-primary-400;
+          }
+        }
+      }
+    }
+  }
+
+  .ts-block {
+    @apply cursor-pointer min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs before:content-[''];
+    &:before {
+      @apply h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full;
+    }
+  }
+
+  & > span {
+    @apply cursor-pointer;
+  }
+}
+.guard-contact-info {
+  .bg-blue {
+    background-color: #0d99ff;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 20px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: '';
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider {
+    background-color: #2196f3;
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(14px);
+  }
+
+  .hover-border:hover {
+    border-color: #0d99ff;
+  }
+
+  .placeholder-text {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .save-btn {
+    color: #fff;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .back-btn {
+    color: #121b26;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .add-more-text {
+    color: #0d99ff;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: unset !important;
+    border: 1px solid #cdd0d3 !important;
+    margin-top: 2px !important;
+    border-radius: 6px !important;
+  }
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    flex: auto;
+    margin-top: 20px !important;
+    height: 45px !important;
+  }
+
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: white !important;
+  }
+
+  /* my-component.styles.scss */
+
+  ::ng-deep .mdc-text-field--filled {
+    --mdc-filled-text-field-active-indicator-height: 0px !important;
+    --mdc-filled-text-field-focus-active-indicator-height: 0px !important;
+    --mdc-filled-text-field-container-shape: 4px;
+    border-top-left-radius: var(--mdc-filled-text-field-container-shape);
+    border-top-right-radius: var(--mdc-filled-text-field-container-shape);
+    // border-bottom-right-radius: 0;
+    // border-bottom-left-radius: 0;
+  }
+
+  ::ng-deep
+    .mat-mdc-form-field-type-mat-select.mat-form-field-appearance-fill
+    .mat-mdc-floating-label {
+    font-size: 14px !important;
+  }
+
+  //  ::ng-deep  .mat-mdc-text-field-wrapper .mat-mdc-form-field-infix .mat-mdc-floating-label {
+  //     top: 15px !important;
+  // }
+
+  ::ng-deep .mat-primary .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-full,
+  .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-full {
+    background: #0d99ff;
+    border-radius: 5px;
+  }
+
+  ::ng-deep
+    .mdc-text-field--no-label:not(.mdc-text-field--outlined):not(
+      .mdc-text-field--textarea
+    )
+    .mat-mdc-form-field-infix {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+  }
+
+  ::ng-deep .mat-pseudo-checkbox {
+    border-radius: 5px !important;
+  }
+
+  ::ng-deep .mat-mdc-chip {
+    margin-right: 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  ::ng-deep .mdc-evolution-chip__text-label {
+    font-size: 12px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  ::ng-deep .mdc-list-item__primary-text {
+    color: var(--Text-Main, #121b26) !important;
+    font-feature-settings: 'clig' off, 'liga' off;
+    font-family: Inter;
+    font-size: 16px !important;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 150% */
+  }
+
+  ::ng-deep .mat-mdc-option:focus.mdc-list-item,
+  .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+    border-radius: 10px !important;
+    background: var(--Border-Border-2, #e1e3e5) !important;
+  }
+
+  ::ng-deep .mat-mdc-option:focus.mdc-list-item:hover {
+    border-radius: 10px !important;
+  }
+
+  ::ng-deep .mat-mdc-option {
+    margin: 10px !important;
+  }
+  ::ng-deep .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+    background-color: var(--mat-option-hover-state-layer-color);
+    border-radius: 10px !important;
+  }
+
+  ::ng-deep .mdc-list-item--selected {
+    background: var(--Colors-Primary-50, #f1f9ff) !important;
+    border-radius: 10px !important;
+  }
+
+  ::ng-deep .matMultiSelectOutline .mat-mdc-text-field-wrapper:focus {
+    border: 2px solid var(--Colors-Primary-Main, #0d99ff) !important;
+    border-radius: 4px !important;
+  }
+  ::ng-deep .mat-form-field-appearance-outline.mat-form-field-disabled,
+  ::ng-deep .mat-form-field-outline {
+    opacity: 0 !important;
+  }
+
+  ::ng-deep div.mat-mdc-select-panel {
+    border-radius: var(--Border-Radius-Medium, 8px) !important;
+    border: 1px solid var(--Border-Border-2, #e1e3e5) !important;
+    background: var(--Colors-Background-White, #fff) !important;
+
+    /* Shadow/Small */
+    box-shadow: 0px 4px 8px 0px rgba(205, 208, 211, 0.2) !important;
+  }
+
+  ::ng-deep
+    .mdc-text-field--outlined:not(
+      .mdc-text-field--disabled
+    ).mdc-text-field--focused
+    .mdc-notched-outline__leading,
+  ::ng-deep
+    .mdc-text-field--outlined:not(
+      .mdc-text-field--disabled
+    ).mdc-text-field--focused
+    .mdc-notched-outline__notch,
+  ::ng-deep
+    .mdc-text-field--outlined:not(
+      .mdc-text-field--disabled
+    ).mdc-text-field--focused
+    .mdc-notched-outline__trailing {
+    border-color: #0d99ff !important;
+    border-width: 2px !important;
+  }
+
+  ::ng-deep
+    .mdc-text-field--outlined:not(
+      .mdc-text-field--disabled
+    ).mdc-text-field--focused
+    .mdc-notched-outline__notch {
+    border-left: none !important;
+    border-right: none !important;
+  }
+
+  ::ng-deep .mat-mdc-form-field-focus-overlay {
+    background-color: #fff !important;
+  }
+
+  ::ng-deep .mat-mdc-form-field-infix {
+    min-height: 44px !important;
+  }
+
+  ::ng-deep .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    &:hover {
+      border-color: #0d99ff !important;
+    }
+  }
+
+  ::ng-deep .mat-mdc-form-field-icon-suffix {
+    bottom: 3px !important;
+  }
+
+  ::ng-deep
+    .mat-mdc-text-field-wrapper
+    .mat-mdc-form-field-infix
+    .mat-mdc-floating-label {
+    top: 20px !important;
+  }
+
+  // Specific styles for the date picker component
+  ::ng-deep .mat-mdc-form-field.date-picker-field .mat-mdc-text-field-wrapper {
+    width: 280px !important;
+  }
+
+  ::ng-deep
+    .mat-mdc-text-field-wrapper
+    .mat-mdc-form-field-infix
+    .mat-mdc-floating-label {
+    color: #6d7b90;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  // Specific styles for the second date picker
+  ::ng-deep .date-picker-2 .mat-mdc-text-field-wrapper {
+    width: 200px !important;
+  }
+
+  ::ng-deep .date-picker-2 .mat-mdc-text-field-wrapper {
+    margin-top: 0px !important;
+    padding-left: 0px !important;
+  }
+
+  ::ng-deep
+    .date-picker-2
+    .mdc-text-field--no-label:not(.mdc-text-field--outlined):not(
+      .mdc-text-field--textarea
+    )
+    .mat-mdc-form-field-infix {
+    padding-top: 0px !important;
+  }
+
+  ::ng-deep
+    .date-picker-2
+    .mdc-text-field--no-label:not(.mdc-text-field--textarea)
+    .mat-mdc-form-field-input-control.mdc-text-field__input,
+  .mat-mdc-text-field-wrapper .mat-mdc-form-field-input-control {
+    height: 44px !important;
+    &:disabled {
+      border: 1px solid #cdd0d3;
+    }
+  }
+
+  ::ng-deep
+    .mdc-text-field--filled:not(.mdc-text-field--disabled)
+    .mdc-text-field__input {
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+  
+  ::ng-deep .mat-mdc-form-field-icon-suffix {
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  ::ng-deep .date-field .mdc-text-field--no-label:not(.mdc-text-field--outlined):not(
+    .mdc-text-field--textarea
+  )
+  .mat-mdc-form-field-infix {
+    padding-top: 10px !important;
+  }
+
+}

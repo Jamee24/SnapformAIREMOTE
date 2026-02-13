@@ -1,0 +1,21 @@
+.deleteIcon svg {
+  color: red;
+}
+
+
+.customHover{
+  border: 1px solid #CDD0D3;
+  transition: all ease-in-out 0.1s;
+}
+
+.customHover:hover{
+   border: 1px solid #0D99FF;
+}
+
+.customHover:focus{
+  border: 2px solid #0D99FF !important;
+}
+
+.red-border {
+    border: 1px solid red !important;
+}

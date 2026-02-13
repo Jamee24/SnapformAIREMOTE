@@ -1,0 +1,983 @@
+<div class="py-8 px-6 guard-source-income">
+    <form [formGroup]="additionalAssestsForm">
+        <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-5">
+            Additional Assets Belonging To The Ward
+        </h2>
+        <!-- Form Fields -->
+        <!-- 01 -->
+        <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4">
+            Did you find any more vehicles that are paid off?
+        </h2>
+        <div class="flex gap-3 mb-4">
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasMotorVehicles" formControlName="hasMotorVehicles"
+                    class="opacity-0 absolute" [value]="true" (change)="onMotorVehiclesChange(true)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    Yes
+                </span>
+            </label>
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasMotorVehicles" formControlName="hasMotorVehicles"
+                    class="opacity-0 absolute" [value]="false" (change)="onMotorVehiclesChange(false)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    No
+                </span>
+            </label>
+        </div>
+        <div *ngIf="additionalAssestsForm.get('hasMotorVehicles')?.value === true" formArrayName="motorVehicles">
+            <div *ngFor="let vehicle of motorVehicles.controls; let i = index" [formGroupName]="i"
+                class="flex flex-wrap gap-5 items-center mt-5">
+                <div class="flex flex-col gap-1 relative" style="width: 220px;">
+                    <label for="type" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Type of
+                        Vehicle <span class="text-alert-400">*</span></label>
+                    <select id="type"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        formControlName="type"
+                        [ngClass]="{'border-alert-400': (isSubmitted || vehicle.get('type')?.touched) && vehicle.get('type')?.invalid}">
+                        <option value="" hidden selected>Select Type</option>
+                        <option value="motorcycle">Motor Cycle</option>
+                        <option value="watercraft">Watercraft</option>
+                        <option value="car">Car</option>
+                        <option value="trailer">Trailer</option>
+                        <option value="mobile-home">Mobile Home</option>
+                        <option value="recreational-vehicle">Recreational Vehicle</option>
+                    </select>
+                    <div *ngIf="(isSubmitted || vehicle.get('type')?.touched) && vehicle.get('type')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 220px">
+                    <label for="year" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Year <span
+                            class="text-alert-400">*</span></label>
+                    <mat-form-field appearance="fill" class="w-full date-field"
+                        [ngClass]="{'error-border': (isSubmitted || vehicle.get('year')?.touched) && vehicle.get('year')?.invalid}">
+                        <input matInput readonly [matDatepicker]="picker" placeholder="Select Year"
+                            formControlName="year" (click)="picker.open()" class="cursor-pointer">
+                        <mat-datepicker-toggle matSuffix [for]="picker"
+                            (click)="$event.stopPropagation(); picker.open()"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>
+                    <div *ngIf="(isSubmitted || vehicle.get('year')?.touched) && vehicle.get('year')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 220px;">
+                    <label for="make" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Make <span
+                            class="text-alert-400">*</span></label>
+                    <input id="make"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Make" formControlName="make" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || vehicle.get('make')?.touched) && vehicle.get('make')?.invalid}">
+                    <div *ngIf="(isSubmitted || vehicle.get('make')?.touched) && vehicle.get('make')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 220px;">
+                    <label for="model" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Model</label>
+                    <input id="model"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Model" formControlName="model" type="text">
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 220px;">
+                    <label for="mileage" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Mileage
+                        (Miles)</label>
+                        <!-- (blur)="formatAmount('mileage', i)" -->
+                    <input id="mileage" (keydown)="formHelper.allowNumbersWithDecimals($event)"
+                        appNumberFormat 
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Mileage" formControlName="mileage" type="text">
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 220px;">
+                    <label for="bodyType" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Body
+                        Type</label>
+                    <input id="bodyType"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Body Type" formControlName="bodyType" type="text">
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 220px;">
+                    <label for="length"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Length</label>
+                    <input id="length" (keydown)="formHelper.allowNumbersWithDecimals($event)"
+                        appNumberFormat
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Length" formControlName="length" type="text">
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 220px;">
+                    <label for="serialNumber" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Mfrs.
+                        Serial No.</label>
+                    <input id="serialNumber"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Serial No." formControlName="serialNumber" type="text">
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 220px;">
+                    <label for="titleNumber" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Cert.
+                        of Title No.</label>
+                    <input id="titleNumber"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Title No." formControlName="titleNumber" type="text">
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 220px;">
+                    <label for="condition"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Condition</label>
+                    <input id="condition"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Condition" formControlName="condition" type="text">
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 220px;">
+                    <label for="color" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Color</label>
+                    <input id="color"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Color" formControlName="color" type="text">
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 220px;">
+                    <label for="value" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Value</label>
+                    <div class="relative amount-per-month-input">
+                        <span class="prepend">US $</span>
+                        <input id="value" (keydown)="formHelper.allowOnlyNumbers($event)"
+                            appNumberFormat
+                            class="!pl-[62px] w-full outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                            placeholder="Enter Value" formControlName="value" type="text">
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 mt-5">
+                    <label for="primaryAddress"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Appraised</label>
+                    <label class="flex items-center gap-2 switch">
+                        <input type="checkbox" formControlName="appraised" />
+                        <span class="slider round"></span>
+                    </label>
+                    <button *ngIf="i !== 0" type="button" (click)="removeMotorVehicle(i)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            class="text-alert-400">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+                                fill="currentColor" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <button type="button" (click)="addMotorVehicle()"
+                class="flex gap-1 items-center mt-4 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M8.69411 3.16699C8.69411 2.75278 8.35832 2.41699 7.94411 2.41699C7.52989 2.41699 7.19411 2.75278 7.19411 3.16699V7.19435H3.16675C2.75253 7.19435 2.41675 7.53014 2.41675 7.94435C2.41675 8.35856 2.75253 8.69435 3.16675 8.69435H7.19411V12.7217C7.19411 13.1359 7.52989 13.4717 7.94411 13.4717C8.35832 13.4717 8.69411 13.1359 8.69411 12.7217V8.69435H12.7214C13.1357 8.69435 13.4714 8.35856 13.4714 7.94435C13.4714 7.53014 13.1357 7.19435 12.7214 7.19435H8.69411V3.16699Z"
+                        fill="#0D99FF" />
+                </svg>
+                Add More
+            </button>
+        </div>
+        <hr class="mt-8 pb-6" />
+        <!-- 02 -->
+        <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4">
+            Did you find any more real estate?
+        </h2>
+        <div class="flex gap-3 mb-4">
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasRealProperty" formControlName="hasRealProperty" class="opacity-0 absolute"
+                    [value]="true" (change)="onRealPropertyChange(true)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    Yes
+                </span>
+            </label>
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasRealProperty" formControlName="hasRealProperty" class="opacity-0 absolute"
+                    [value]="false" (change)="onRealPropertyChange(false)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    No
+                </span>
+            </label>
+        </div>
+        <div *ngIf="additionalAssestsForm.get('hasRealProperty')?.value === true" formArrayName="realPropertyDetails">
+            <div *ngFor="let address of realPropertyDetails.controls; let i = index" [formGroupName]="i"
+                class="flex flex-wrap gap-5 items-center mt-5">
+                <div class="flex flex-col gap-1 relative" style="width: 580px;">
+                    <label for="streetAddress"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Street Address <span
+                            class="text-alert-400">*</span></label>
+                    <input id="streetAddress"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Street Address" formControlName="streetAddress" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || address.get('streetAddress')?.touched) && address.get('streetAddress')?.invalid}">
+                    <div *ngIf="(isSubmitted || address.get('streetAddress')?.touched) && address.get('streetAddress')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="state" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">State <span
+                            class="text-alert-400">*</span></label>
+                    <app-searchable-dropdown [items]="states" [displayKey]="'name'" [valueKey]="'value'"
+                        [isSelected]="'OH'" (valueSelected)="address.get('state')?.setValue($event)"
+                        [ngClass]="{'border-alert-400': (isSubmitted || address.get('state')?.touched) && address.get('state')?.invalid}">
+                    </app-searchable-dropdown>
+                    <div *ngIf="(isSubmitted || address.get('state')?.touched) && address.get('state')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="city" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">City <span
+                            class="text-alert-400">*</span></label>
+                    <input id="city"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter City" formControlName="city" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || address.get('city')?.touched) && address.get('city')?.invalid}">
+                    <div *ngIf="(isSubmitted || address.get('city')?.touched) && address.get('city')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="zipCode" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Zip Code
+                        <span class="text-alert-400">*</span></label>
+                    <input id="zipCode" (keydown)="formHelper.allowOnlyNumbers($event)" maxlength="5"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Zip Code" formControlName="zipCode" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || address.get('zipCode')?.touched) && address.get('zipCode')?.invalid}">
+                    <div *ngIf="(isSubmitted || address.get('zipCode')?.touched) && address.get('zipCode')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="postalOffice" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Postal
+                        Office <span class="text-alert-400">*</span></label>
+                    <input id="postalOffice"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Postal Office" formControlName="postalOffice" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || address.get('postalOffice')?.touched) && address.get('postalOffice')?.invalid}">
+                    <div *ngIf="(isSubmitted || address.get('postalOffice')?.touched) && address.get('postalOffice')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="addressType" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Address
+                        Type <span class="text-alert-400">*</span></label>
+                    <select id="addressType"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        formControlName="addressType"
+                        [ngClass]="{'border-alert-400': (isSubmitted || address.get('addressType')?.touched) && address.get('addressType')?.invalid}">
+                        <option value="" hidden selected>Select Address Type</option>
+                        <option value="residential">Residential</option>
+                        <option value="commercial">Commercial</option>
+                        <option value="undeveloped">Undeveloped</option>
+                    </select>
+                    <div *ngIf="(isSubmitted || address.get('addressType')?.touched) && address.get('addressType')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <button *ngIf="i !== 0" type="button" (click)="removeRealProperty(i)" class="mt-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        class="text-alert-400">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+                            fill="currentColor" />
+                    </svg>
+                </button>
+            </div>
+            <button type="button" (click)="addRealProeprty()"
+                class="flex gap-1 items-center mt-4 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M8.69411 3.16699C8.69411 2.75278 8.35832 2.41699 7.94411 2.41699C7.52989 2.41699 7.19411 2.75278 7.19411 3.16699V7.19435H3.16675C2.75253 7.19435 2.41675 7.53014 2.41675 7.94435C2.41675 8.35856 2.75253 8.69435 3.16675 8.69435H7.19411V12.7217C7.19411 13.1359 7.52989 13.4717 7.94411 13.4717C8.35832 13.4717 8.69411 13.1359 8.69411 12.7217V8.69435H12.7214C13.1357 8.69435 13.4714 8.35856 13.4714 7.94435C13.4714 7.53014 13.1357 7.19435 12.7214 7.19435H8.69411V3.16699Z"
+                        fill="#0D99FF" />
+                </svg>
+                Add More
+            </button>
+        </div>
+        <hr class="mt-6 pb-6" />
+        <!-- 03 -->
+        <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4">
+            Did you find any more bank accounts that do not have a joint-owner or TOD?
+        </h2>
+        <div class="flex gap-3 mb-4">
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasBankAccounts" formControlName="hasBankAccounts" class="opacity-0 absolute"
+                    [value]="true" (change)="onBankAccountsChange(true)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    Yes
+                </span>
+            </label>
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasBankAccounts" formControlName="hasBankAccounts" class="opacity-0 absolute"
+                    [value]="false" (change)="onBankAccountsChange(false)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    No
+                </span>
+            </label>
+        </div>
+        <div *ngIf="additionalAssestsForm.get('hasBankAccounts')?.value === true" formArrayName="bankAccounts">
+            <div *ngFor="let account of bankAccounts.controls; let i = index" [formGroupName]="i"
+                class="flex flex-wrap gap-5 items-center mt-5">
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="bankName" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Name of
+                        Bank </label>
+                    <input id="bankName"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Bank Name" formControlName="bankName" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || account.get('bankName')?.touched) && account.get('bankName')?.invalid}">
+                    <div *ngIf="(isSubmitted || account.get('bankName')?.touched) && account.get('bankName')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="accountNumber" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">
+                        Account Number 
+                    </label>
+                    <input id="accountNumber"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Account Number" formControlName="accountNumber" type="text"
+                        (keydown)="formHelper.allowOnlyNumbers($event)" appNumberFormat
+                        [ngClass]="{'border-alert-400': (isSubmitted || account.get('accountNumber')?.touched) && account.get('accountNumber')?.invalid}">
+                    <div *ngIf="(isSubmitted || account.get('accountNumber')?.touched) && account.get('accountNumber')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="accountBalance"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Amount/Value/Balance
+                        </label>
+                    <div class="relative amount-per-month-input">
+                        <span class="prepend"
+                            [ngClass]="{'border-alert-400': (isSubmitted || account.get('accountBalance')?.touched) && account.get('accountBalance')?.invalid}">US
+                            $</span>
+                        <input id="accountBalance" (keydown)="formHelper.allowOnlyNumbers($event)"
+                            appNumberFormat
+                            class="!pl-[62px] w-full outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                            placeholder="Enter Amount" formControlName="accountBalance" type="text"
+                            [ngClass]="{'border-alert-400': (isSubmitted || account.get('accountBalance')?.touched) && account.get('accountBalance')?.invalid}">
+                    </div>
+                    <div *ngIf="(isSubmitted || account.get('accountBalance')?.touched) && account.get('accountBalance')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+
+                <button *ngIf="i !== 0" type="button" (click)="removeBankAccount(i)" class="mt-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        class="text-alert-400">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+                            fill="currentColor" />
+                    </svg>
+                </button>
+            </div>
+            <button type="button" (click)="addBankAccount()"
+                class="flex gap-1 items-center mt-4 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M8.69411 3.16699C8.69411 2.75278 8.35832 2.41699 7.94411 2.41699C7.52989 2.41699 7.19411 2.75278 7.19411 3.16699V7.19435H3.16675C2.75253 7.19435 2.41675 7.53014 2.41675 7.94435C2.41675 8.35856 2.75253 8.69435 3.16675 8.69435H7.19411V12.7217C7.19411 13.1359 7.52989 13.4717 7.94411 13.4717C8.35832 13.4717 8.69411 13.1359 8.69411 12.7217V8.69435H12.7214C13.1357 8.69435 13.4714 8.35856 13.4714 7.94435C13.4714 7.53014 13.1357 7.19435 12.7214 7.19435H8.69411V3.16699Z"
+                        fill="#0D99FF" />
+                </svg>
+                Add More
+            </button>
+        </div>
+        <hr class="mt-8 pb-6" />
+        <!-- 04 -->
+        <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4">
+            Did you find any more uncashed checks?
+        </h2>
+        <div class="flex gap-3 mb-4">
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasUnCashedChecks" formControlName="hasUnCashedChecks"
+                    class="opacity-0 absolute" [value]="true" (change)="onUnCashedChecksChange(true)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    Yes
+                </span>
+            </label>
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasUnCashedChecks" formControlName="hasUnCashedChecks"
+                    class="opacity-0 absolute" [value]="false" (change)="onUnCashedChecksChange(false)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    No
+                </span>
+            </label>
+        </div>
+
+        <div *ngIf="additionalAssestsForm.get('hasUnCashedChecks')?.value === true" formArrayName="unCashedChecks">
+            <div *ngFor="let check of unCashedChecks.controls; let i = index" [formGroupName]="i"
+                class="flex flex-wrap gap-5 items-center mt-5">
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="payerName{{i}}"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Payer Name
+                        <span class="text-alert-400">*</span></label>
+                    <input id="payerName{{i}}"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Payer Name" formControlName="PayerName" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || check.get('PayerName')?.touched) && check.get('PayerName')?.invalid}">
+                    <div *ngIf="(isSubmitted || check.get('PayerName')?.touched) && check.get('PayerName')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="payerAmount{{i}}"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Amount
+                        <span class="text-alert-400">*</span></label>
+                    <div class="relative amount-per-month-input">
+                        <span class="prepend"
+                            [ngClass]="{'border-alert-400': (isSubmitted || check.get('PayerAmount')?.touched) && check.get('PayerAmount')?.invalid}">US
+                            $</span>
+                            <!-- (blur)="formatAmount('PayerAmount', i)" -->
+                        <input id="payerAmount{{i}}" (keydown)="formHelper.allowOnlyNumbers($event)"
+                        appNumberFormat
+                            class="!pl-[62px] w-full outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                            placeholder="Enter Amount" formControlName="PayerAmount" type="text"
+                            [ngClass]="{'border-alert-400': (isSubmitted || check.get('PayerAmount')?.touched) && check.get('PayerAmount')?.invalid}">
+                    </div>
+                    <div *ngIf="(isSubmitted || check.get('PayerAmount')?.touched) && check.get('PayerAmount')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+
+                <button *ngIf="i !== 0" type="button" (click)="removeUnCashedChecks(i)" class="mt-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        class="text-alert-400">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+                            fill="currentColor" />
+                    </svg>
+                </button>
+            </div>
+            <button type="button" (click)="addUnCashedCheck()"
+                class="flex gap-1 items-center mt-4 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M8.69411 3.16699C8.69411 2.75278 8.35832 2.41699 7.94411 2.41699C7.52989 2.41699 7.19411 2.75278 7.19411 3.16699V7.19435H3.16675C2.75253 7.19435 2.41675 7.53014 2.41675 7.94435C2.41675 8.35856 2.75253 8.69435 3.16675 8.69435H7.19411V12.7217C7.19411 13.1359 7.52989 13.4717 7.94411 13.4717C8.35832 13.4717 8.69411 13.1359 8.69411 12.7217V8.69435H12.7214C13.1357 8.69435 13.4714 8.35856 13.4714 7.94435C13.4714 7.53014 13.1357 7.19435 12.7214 7.19435H8.69411V3.16699Z"
+                        fill="#0D99FF" />
+                </svg>
+                Add More
+            </button>
+        </div>
+        <hr class="mt-8 pb-6" />
+        <!-- 05 -->
+        <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4">
+            Did you find any more businesses?
+        </h2>
+        <div class="flex gap-3 mb-4">
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasBusiness" formControlName="hasBusiness" class="opacity-0 absolute"
+                    [value]="true" (change)="onBusinessDetailsChange(true)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    Yes
+                </span>
+            </label>
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasBusiness" formControlName="hasBusiness" class="opacity-0 absolute"
+                    [value]="false" (change)="onBusinessDetailsChange(false)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    No
+                </span>
+            </label>
+        </div>
+        <div *ngIf="additionalAssestsForm.get('hasBusiness')?.value === true" formArrayName="businessDetails">
+            <div *ngFor="let business of businessDetails.controls; let i = index" [formGroupName]="i"
+                class="flex flex-wrap gap-5 items-center mt-5">
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="businessName" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Name
+                        <span class="text-alert-400">*</span></label>
+                    <input id="businessName"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Business Name" formControlName="businessName" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || business.get('businessName')?.touched) && business.get('businessName')?.invalid}">
+                    <div *ngIf="(isSubmitted || business.get('businessName')?.touched) && business.get('businessName')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="coOwnerName"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Co-Owner's Name (If
+                        Applicable)</label>
+                    <input id="coOwnerName"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Co-Owner's Name" formControlName="coOwnerName" type="text">
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 580px;">
+                    <label for="streetAddress"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Street Address <span
+                            class="text-alert-400">*</span></label>
+                    <input id="streetAddress"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Street Address" formControlName="streetAddress" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || business.get('streetAddress')?.touched) && business.get('streetAddress')?.invalid}">
+                    <div *ngIf="(isSubmitted || business.get('streetAddress')?.touched) && business.get('streetAddress')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="state" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">State <span
+                            class="text-alert-400">*</span></label>
+                    <app-searchable-dropdown [items]="states" [displayKey]="'name'" [valueKey]="'value'"
+                        [isSelected]="'OH'" (valueSelected)="business.get('state')?.setValue($event)"
+                        [ngClass]="{'border-alert-400': (isSubmitted || business.get('state')?.touched) && business.get('state')?.invalid}">
+                    </app-searchable-dropdown>
+                    <div *ngIf="(isSubmitted || business.get('state')?.touched) && business.get('state')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="city" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">City <span
+                            class="text-alert-400">*</span></label>
+                    <input id="city"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter City" formControlName="city" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || business.get('city')?.touched) && business.get('city')?.invalid}">
+                    <div *ngIf="(isSubmitted || business.get('city')?.touched) && business.get('city')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="zipCode" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Zip Code
+                        <span class="text-alert-400">*</span></label>
+                    <input id="zipCode"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Zip Code" (keydown)="formHelper.allowOnlyNumbers($event)" maxlength="5"
+                        formControlName="zipCode" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || business.get('zipCode')?.touched) && business.get('zipCode')?.invalid}">
+                    <div *ngIf="(isSubmitted || business.get('zipCode')?.touched) && business.get('zipCode')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="postalOffice" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Postal
+                        Office <span class="text-alert-400">*</span></label>
+                    <input id="postalOffice"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Postal Office" formControlName="postalOffice" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || business.get('postalOffice')?.touched) && business.get('postalOffice')?.invalid}">
+                    <div *ngIf="(isSubmitted || business.get('postalOffice')?.touched) && business.get('postalOffice')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="propertyType"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Property Type <span
+                            class="text-alert-400">*</span></label>
+                    <select id="propertyType"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        formControlName="propertyType"
+                        [ngClass]="{'border-alert-400': (isSubmitted || business.get('propertyType')?.touched) && business.get('propertyType')?.invalid}">
+                        <option value="" hidden selected>Select Property Type</option>
+                        <option value="corporation">Corporation</option>
+                        <option value="llc">LLC (Limited Liability Company)</option>
+                        <option value="other">Other Business Interests</option>
+                        <option value="partnership">Partnership</option>
+                    </select>
+                    <div *ngIf="(isSubmitted || business.get('propertyType')?.touched) && business.get('propertyType')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <button *ngIf="i !== 0" type="button" (click)="removeBusinessDetail(i)" class="mt-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        class="text-alert-400">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+                            fill="currentColor" />
+                    </svg>
+                </button>
+            </div>
+            <button type="button" (click)="addBusinessDetail()"
+                class="flex gap-1 items-center mt-4 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M8.69411 3.16699C8.69411 2.75278 8.35832 2.41699 7.94411 2.41699C7.52989 2.41699 7.19411 2.75278 7.19411 3.16699V7.19435H3.16675C2.75253 7.19435 2.41675 7.53014 2.41675 7.94435C2.41675 8.35856 2.75253 8.69435 3.16675 8.69435H7.19411V12.7217C7.19411 13.1359 7.52989 13.4717 7.94411 13.4717C8.35832 13.4717 8.69411 13.1359 8.69411 12.7217V8.69435H12.7214C13.1357 8.69435 13.4714 8.35856 13.4714 7.94435C13.4714 7.53014 13.1357 7.19435 12.7214 7.19435H8.69411V3.16699Z"
+                        fill="#0D99FF" />
+                </svg>
+                Add More
+            </button>
+        </div>
+
+        <hr class="mt-8 pb-6" />
+        <!-- 06 -->
+        <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4">
+            Did you find any more investments (stocks, bonds, CD, money market accounts, annuities, etc.) that do not
+            have a joint-owner or TOD?
+        </h2>
+        <div class="flex gap-3 mb-4">
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasInvestments" formControlName="hasInvestments" class="opacity-0 absolute"
+                    [value]="true" (change)="onInvestmentDetailsChange(true)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    Yes
+                </span>
+            </label>
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasInvestments" formControlName="hasInvestments" class="opacity-0 absolute"
+                    [value]="false" (change)="onInvestmentDetailsChange(false)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    No
+                </span>
+            </label>
+        </div>
+        <div *ngIf="additionalAssestsForm.get('hasInvestments')?.value === true" formArrayName="investmentDetails">
+            <div *ngFor="let investment of investmentDetails.controls; let i = index" [formGroupName]="i"
+                class="flex flex-wrap gap-5 items-center mt-5">
+
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="investmentName" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">
+                        Investment Name
+                        <span class="text-alert-400">*</span>
+                    </label>
+                    <input id="investmentName"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Name" formControlName="investmentName" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || investment.get('investmentName')?.touched) && investment.get('investmentName')?.invalid}">
+                    <div *ngIf="(isSubmitted || investment.get('investmentName')?.touched) && investment.get('investmentName')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="investmentAccountNumber"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">
+                        Account Number <span class="text-alert-400">*</span>
+                    </label>
+                    <input id="investmentAccountNumber"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Account Number" formControlName="investmentAccountNumber" type="text"
+                        (keydown)="formHelper.allowOnlyNumbers($event)"
+                        appNumberFormat
+                        [ngClass]="{'border-alert-400': (isSubmitted || investment.get('investmentAccountNumber')?.touched) && investment.get('investmentAccountNumber')?.invalid}">
+                    <div *ngIf="(isSubmitted || investment.get('investmentAccountNumber')?.touched) && investment.get('investmentAccountNumber')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="investmentCurrentValue"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">
+                        Current Value
+                    </label>
+                    <div class="relative amount-per-month-input">
+                        <span class="prepend"
+                            [ngClass]="{'border-alert-400': (isSubmitted || investment.get('investmentCurrentValue')?.touched) && investment.get('investmentCurrentValue')?.invalid}">US
+                            $</span>
+                        <input id="investmentCurrentValue"
+                            class="!pl-[62px] w-full outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                            (keydown)="formHelper.allowOnlyNumbers($event)"
+                            appNumberFormat placeholder="Enter Amount"
+                            formControlName="investmentCurrentValue" type="text">
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="investmentNumberOfStock"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">
+                        Number Of Stocks/Shares
+                    </label>
+                    <input id="investmentNumberOfStock"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Number Of Stocks/Shares" formControlName="investmentNumberOfStock"
+                        type="text" (keydown)="formHelper.allowOnlyNumbers($event)"
+                        appNumberFormat>
+                </div>
+
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="investmentValueAtTime"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">
+                        Value at time of death (Stocks)
+                    </label>
+                    <input id="investmentValueAtTime"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Value" formControlName="investmentValueAtTime" type="text"
+                        (keydown)="formHelper.allowOnlyNumbers($event)"
+                        appNumberFormat>
+                </div>
+
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="investmentValueAtTime"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">
+                        Per Unit Value (Stocks)
+                    </label>
+                    <input id="investmentPerUnit"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Per Unit Value" formControlName="investmentPerUnit" type="text"
+                        (keydown)="formHelper.allowOnlyNumbers($event)" appNumberFormat>
+                </div>
+
+                <button *ngIf="i !== 0" type="button" (click)="removeInvestmentDetail(i)" class="mt-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        class="text-alert-400">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+                            fill="currentColor" />
+                    </svg>
+                </button>
+            </div>
+            <button type="button" (click)="addInvestmentDetail()"
+                class="flex gap-1 items-center mt-4 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M8.69411 3.16699C8.69411 2.75278 8.35832 2.41699 7.94411 2.41699C7.52989 2.41699 7.19411 2.75278 7.19411 3.16699V7.19435H3.16675C2.75253 7.19435 2.41675 7.53014 2.41675 7.94435C2.41675 8.35856 2.75253 8.69435 3.16675 8.69435H7.19411V12.7217C7.19411 13.1359 7.52989 13.4717 7.94411 13.4717C8.35832 13.4717 8.69411 13.1359 8.69411 12.7217V8.69435H12.7214C13.1357 8.69435 13.4714 8.35856 13.4714 7.94435C13.4714 7.53014 13.1357 7.19435 12.7214 7.19435H8.69411V3.16699Z"
+                        fill="#0D99FF" />
+                </svg>
+                Add More
+            </button>
+        </div>
+        <hr class="mt-8 pb-6" />
+        <!-- 07 -->
+        <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4">
+            Did you find any more life insurance policies?
+        </h2>
+        <div class="flex gap-3 mb-4">
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasLifeInsurance" formControlName="hasLifeInsurance"
+                    class="opacity-0 absolute" [value]="true" (change)="onLifeInsuranceDetailsChange(true)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    Yes
+                </span>
+            </label>
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasLifeInsurance" formControlName="hasLifeInsurance"
+                    class="opacity-0 absolute" [value]="false" (change)="onLifeInsuranceDetailsChange(false)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    No
+                </span>
+            </label>
+        </div>
+        <div *ngIf="additionalAssestsForm.get('hasLifeInsurance')?.value === true" formArrayName="lifeInsuranceDetails">
+            <div *ngFor="let insurance of lifeInsuranceDetails.controls; let i = index" [formGroupName]="i"
+                class="flex flex-wrap gap-5 items-center mt-5">
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="policyName" class="text-[#121B26] font-inter text-[12px] font-normal leading-5">
+                        Insurance Company <span class="text-alert-400">*</span></label>
+                    <input id="policyName"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Insurance Company" formControlName="policyName" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || insurance.get('policyName')?.touched) && insurance.get('policyName')?.invalid}">
+                    <div *ngIf="(isSubmitted || insurance.get('policyName')?.touched) && insurance.get('policyName')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="currentValue"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Benefit Value <span
+                            class="text-alert-400">*</span></label>
+                    <div class="relative amount-per-month-input">
+                        <span class="prepend"
+                            [ngClass]="{'border-alert-400': (isSubmitted || insurance.get('currentValue')?.touched) && insurance.get('currentValue')?.invalid}">US
+                            $</span>
+                        <input id="currentValue" (keydown)="formHelper.allowOnlyNumbers($event)"
+                            appNumberFormat
+                            class="!pl-[62px] w-full outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                            placeholder="Enter Amount" formControlName="currentValue" type="text"
+                            [ngClass]="{'border-alert-400': (isSubmitted || insurance.get('currentValue')?.touched) && insurance.get('currentValue')?.invalid}">
+                    </div>
+                    <div *ngIf="(isSubmitted || insurance.get('currentValue')?.touched) && insurance.get('currentValue')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="beneficiaries"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Beneficiary Name <span
+                            class="text-alert-400">*</span></label>
+                    <input id="beneficiaries"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Beneficiary Name" formControlName="beneficiaries" type="text"
+                        [ngClass]="{'border-alert-400': (isSubmitted || insurance.get('beneficiaries')?.touched) && insurance.get('beneficiaries')?.invalid}">
+                    <div *ngIf="(isSubmitted || insurance.get('beneficiaries')?.touched) && insurance.get('beneficiaries')?.invalid"
+                        class="text-alert-400 text-[12px] absolute bottom-[-18px]">*required</div>
+                </div>
+                <button *ngIf="i !== 0" type="button" (click)="removeLifeInsuranceDetail(i)" class="mt-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        class="text-alert-400">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+                            fill="currentColor" />
+                    </svg>
+                </button>
+            </div>
+            <button type="button" (click)="addLifeInsuranceDetail()"
+                class="flex gap-1 items-center mt-4 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M8.69411 3.16699C8.69411 2.75278 8.35832 2.41699 7.94411 2.41699C7.52989 2.41699 7.19411 2.75278 7.19411 3.16699V7.19435H3.16675C2.75253 7.19435 2.41675 7.53014 2.41675 7.94435C2.41675 8.35856 2.75253 8.69435 3.16675 8.69435H7.19411V12.7217C7.19411 13.1359 7.52989 13.4717 7.94411 13.4717C8.35832 13.4717 8.69411 13.1359 8.69411 12.7217V8.69435H12.7214C13.1357 8.69435 13.4714 8.35856 13.4714 7.94435C13.4714 7.53014 13.1357 7.19435 12.7214 7.19435H8.69411V3.16699Z"
+                        fill="#0D99FF" />
+                </svg>
+                Add More
+            </button>
+        </div>
+        <hr class="mt-8 pb-6" />
+        <!-- 08 -->
+        <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4">
+            Did you find any more valuable personal property (jewelry, valuable collections, large electronics, etc.)?
+        </h2>
+        <div class="flex gap-3 mb-4">
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasOtherAssetsAndProperty" formControlName="hasOtherAssetsAndProperty"
+                    class="opacity-0 absolute" [value]="true" (change)="onOtherAssetsAndPropertyChange(true)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    Yes
+                </span>
+            </label>
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasOtherAssetsAndProperty" formControlName="hasOtherAssetsAndProperty"
+                    class="opacity-0 absolute" [value]="false" (change)="onOtherAssetsAndPropertyChange(false)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    No
+                </span>
+            </label>
+        </div>
+        <div *ngIf="additionalAssestsForm.get('hasOtherAssetsAndProperty')?.value === true"
+            formArrayName="otherAssetsAndPropertyDetails">
+            <div *ngFor="let otherAssets of otherAssetsAndPropertyDetails.controls; let i = index" [formGroupName]="i"
+                class="flex flex-wrap gap-5 items-center mt-5">
+
+                <div class="flex flex-col gap-1 relative mt-4" style="width: 280px">
+                    <label for="otherAssetsDescription"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Describe</label>
+                    <textarea id="otherAssetsDescription"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[100px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Description" formControlName="otherAssetsDescription">
+                    </textarea>
+                </div>
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="currentValue"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Current Value</label>
+                    <div class="relative amount-per-month-input">
+                        <span class="prepend">US$</span>
+                        <input id="currentValue" (keydown)="formHelper.allowOnlyNumbers($event)"
+                            appNumberFormat
+                            class="!pl-[62px] w-full outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                            placeholder="Enter Amount" formControlName="otherAssetsValue" type="text">
+                    </div>
+                </div>
+                <button *ngIf="i !== 0" type="button" (click)="removeOtherAssetsAndProperty(i)" class="mt-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        class="text-alert-400">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+                            fill="currentColor" />
+                    </svg>
+                </button>
+            </div>
+            <button type="button" (click)="addOtherAssetsAndProperty()"
+                class="flex gap-1 items-center mt-4 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M8.69411 3.16699C8.69411 2.75278 8.35832 2.41699 7.94411 2.41699C7.52989 2.41699 7.19411 2.75278 7.19411 3.16699V7.19435H3.16675C2.75253 7.19435 2.41675 7.53014 2.41675 7.94435C2.41675 8.35856 2.75253 8.69435 3.16675 8.69435H7.19411V12.7217C7.19411 13.1359 7.52989 13.4717 7.94411 13.4717C8.35832 13.4717 8.69411 13.1359 8.69411 12.7217V8.69435H12.7214C13.1357 8.69435 13.4714 8.35856 13.4714 7.94435C13.4714 7.53014 13.1357 7.19435 12.7214 7.19435H8.69411V3.16699Z"
+                        fill="#0D99FF" />
+                </svg>
+                Add More
+            </button>
+        </div>
+        <hr class="mt-8 pb-6" />
+        <!-- 09 -->
+        <h2 class="text-[#121B26] font-inter text-[16px] font-semibold leading-6 mb-4">
+            Did you find out that there is more money coming from someone or a settlement or judgment award?
+        </h2>
+        <div class="flex gap-3 mb-4">
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasMoreMoneyAwardJudgment" formControlName="hasMoreMoneyAwardJudgment"
+                    class="opacity-0 absolute" [value]="true" (change)="onMoreMoneyAwardJudgmentChange(true)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    Yes
+                </span>
+            </label>
+            <label class="ts-card-radio realative">
+                <input type="radio" name="hasMoreMoneyAwardJudgment" formControlName="hasMoreMoneyAwardJudgment"
+                    class="opacity-0 absolute" [value]="false" (change)="onMoreMoneyAwardJudgmentChange(false)" />
+                <span
+                    class="min-w-[65px] flex items-center p-2 bg-white border border-secondary-300 rounded-md text-gray-900 text-xs font-medium">
+                    <span
+                        class="h-4 w-4 border-2 border-secondary-300 rounded-full mr-1.5 text-center inline-flex items-center justify-center before:w-2 before:h-2 before:inline-block before:bg-white before:rounded-full"></span>
+                    No
+                </span>
+            </label>
+        </div>
+        <div *ngIf="additionalAssestsForm.get('hasMoreMoneyAwardJudgment')?.value === true"
+            formArrayName="MoreMoneyAwardJudgment">
+            <div *ngFor="let moreAwards of MoreMoneyAwardJudgment.controls; let i = index" [formGroupName]="i"
+                class="flex flex-wrap gap-5 items-center mt-5">
+
+                <div class="flex flex-col gap-1 relative" style="width: 220px">
+                    <label for="awardExpectedDate"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Expected Date</label>
+                    <mat-form-field appearance="fill" class="w-full date-field">
+                        <input matInput readonly [matDatepicker]="picker" placeholder="Select Date"
+                            formControlName="awardExpectedDate" (click)="picker.open()" class="cursor-pointer">
+                        <mat-datepicker-toggle matSuffix [for]="picker"
+                            (click)="$event.stopPropagation(); picker.open()"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+
+                <div class="flex flex-col gap-1 relative" style="width: 280px">
+                    <label 
+                        for="awardExpectedName"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">
+                        Name / Case Name
+                    </label>
+                    <input 
+                        type="text"
+                        id="awardExpectedName"
+                        class="outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                        placeholder="Enter Name" 
+                        formControlName="awardExpectedName" />
+                </div>
+
+                <div class="flex flex-col gap-1 relative" style="width: 280px;">
+                    <label for="awardExpectedAmount"
+                        class="text-[#121B26] font-inter text-[12px] font-normal leading-5">Expected Amount</label>
+                    <div class="relative amount-per-month-input">
+                        <span class="prepend">US$</span>
+                        <input id="awardExpectedAmount" (keydown)="formHelper.allowOnlyNumbers($event)"
+                            appNumberFormat
+                            class="!pl-[62px] w-full outline-0 text-[#6D7B90] font-inter text-[14px] font-normal rounded-md border bg-white h-[46px] px-3 py-1.5 hover-border placeholder-text placeholder:color-[#6D7B90]"
+                            placeholder="Enter Amount" formControlName="awardExpectedAmount" type="text" />
+                    </div>
+                </div>
+
+                <button *ngIf="i !== 0" type="button" (click)="removeMoreMoneyAwardJudgment(i)" class="mt-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        class="text-alert-400">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M13.7423 2.64002H9.78714C8.91702 2.63766 8.15348 3.22019 7.92779 4.06173C7.92384 4.07645 7.92036 4.09129 7.91736 4.10623L7.55523 5.90625H3.82593C3.42828 5.90625 3.10593 6.22861 3.10593 6.62625C3.10593 7.0239 3.42828 7.34625 3.82593 7.34625H19.6943C20.0919 7.34625 20.4143 7.0239 20.4143 6.62625C20.4143 6.22861 20.0919 5.90625 19.6943 5.90625H15.9711L15.6052 4.10492C15.6023 4.09057 15.5989 4.07632 15.5951 4.06217C15.3706 3.22291 14.6096 2.64002 13.7423 2.64002ZM14.5017 5.90625L14.1994 4.41792C14.1382 4.21806 13.9528 4.08002 13.7423 4.08002H9.78606H9.78359V4.08002C9.57114 4.07929 9.3853 4.2172 9.32355 4.41769L9.02408 5.90625H14.5017ZM5.06814 8.92696C5.46473 8.89799 5.80971 9.19599 5.83869 9.59258L6.42617 17.6332L6.42618 17.6333C6.52015 18.9215 7.59304 19.9189 8.88361 19.9189H14.6369C15.9285 19.9189 17.0004 18.9215 17.0944 17.6342L17.0944 17.6341L17.6818 9.59259C17.7108 9.19601 18.0558 8.89799 18.4524 8.92696C18.849 8.95593 19.147 9.30092 19.118 9.6975L18.5306 17.739L18.5306 17.7391C18.3817 19.7785 16.6835 21.3589 14.6369 21.3589H8.88361C6.83804 21.3589 5.13889 19.7786 4.99 17.7381L4.98999 17.738L4.40252 9.69752C4.37354 9.30093 4.67155 8.95594 5.06814 8.92696Z"
+                            fill="currentColor" />
+                    </svg>
+                </button>
+            </div>
+            <button type="button" (click)="addMoreMoneyAwardJudgment()"
+                class="flex gap-1 items-center mt-4 text-[#0D99FF] font-inter text-[14px] font-medium add-more-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M8.69411 3.16699C8.69411 2.75278 8.35832 2.41699 7.94411 2.41699C7.52989 2.41699 7.19411 2.75278 7.19411 3.16699V7.19435H3.16675C2.75253 7.19435 2.41675 7.53014 2.41675 7.94435C2.41675 8.35856 2.75253 8.69435 3.16675 8.69435H7.19411V12.7217C7.19411 13.1359 7.52989 13.4717 7.94411 13.4717C8.35832 13.4717 8.69411 13.1359 8.69411 12.7217V8.69435H12.7214C13.1357 8.69435 13.4714 8.35856 13.4714 7.94435C13.4714 7.53014 13.1357 7.19435 12.7214 7.19435H8.69411V3.16699Z"
+                        fill="#0D99FF" />
+                </svg>
+                Add More
+            </button>
+        </div>
+        <!-- /Form Fields -->
+
+
+        <hr class="mt-8">
+        <div class="flex gap-3 justify-end mt-6">
+            <button (click)="onBack()"
+                class="flex items-center text-[#121B26] font-inter text-[14px] font-medium h-[36px] px-3 py-2 rounded-md border border-[#CDD0D3] bg-white back-btn">Back</button>
+            <button (click)="onSubmit()"
+                class="text-white font-inter text-[14px] font-medium h-[36px] px-3 py-2 rounded-md bg-blue save-btn">Save
+                & Next</button>
+        </div>
+
+    </form>
+</div>

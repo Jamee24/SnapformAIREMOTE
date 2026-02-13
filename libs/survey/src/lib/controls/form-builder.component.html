@@ -1,0 +1,12 @@
+<label class="text-typo-900 text-xs font-normal leading-tight" *ngIf="label">{{label}}</label>
+<div class="mt-1 relative">
+  <ng-container [ngSwitch]="inputTypeId">
+    <ng-container *ngSwitchCase="controlTypeId.InputText">
+      <app-form-textbox [model]="model" [placeholder]="placeholder" [name]="name" (emitDataChange)="textValueChange($event)"></app-form-textbox>
+    </ng-container>
+    <ng-container *ngSwitchCase="controlTypeId.InputSelect">
+      <app-form-dropdown [model]="model" [placeholder]="placeholder" [name]="name" (emitDataChange)="textValueChange($event)" [data]="selectDropdownCollection"></app-form-dropdown>
+    </ng-container>
+    <div *ngSwitchDefault>output2</div>
+  </ng-container>
+</div>

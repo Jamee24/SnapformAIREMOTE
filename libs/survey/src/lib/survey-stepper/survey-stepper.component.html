@@ -1,0 +1,51 @@
+<style type="text/css">
+    .justify-start:hover {
+        cursor: pointer;
+    }
+
+    .text-alert-1400 {
+        color: grey !important;
+    }
+    .text-typo-300 {
+        color: rgb(171 180 191 / var(--tw-text-opacity)) !important;
+    }
+    .bg-blue-400 {
+        --tw-bg-opacity: 1 !important;
+        background-color: rgb(96 165 250 / var(--tw-bg-opacity));
+    }
+</style>
+
+
+<div class="w-full py-5 relative border-b border-solid border-zinc-200 flex justify-center">
+    <div class="flex flex-wrap gap-6">
+        <ng-container *ngFor="let item of steps; let i = index;">
+            <div (click)="goToStep(item.stepNo)" class="justify-start items-center gap-2.5 flex" *ngIf="!fromLawFirmApp ||( item?.name !='User Interview' && item?.name !='Receipts'  && item?.name !='Disbursement') ">
+                <span class="w-6 h-6 border  rounded-2xl text-center leading-6  text-xs font-medium inline-flex justify-center items-center"
+                      [ngClass]="getStatusClass(item.status)">
+                    <span *ngIf="item.status !== 2">{{i+1}}</span>
+                    <span *ngIf="item.status === 2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M12.6673 4.79175L6.25065 11.2084L3.33398 8.29175" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                </span>
+                <div class="text-left">
+                    <div *ngIf="item.name!= 'Asset Listing'" class="text-typo-300 text-xs" [ngClass]="{'text-alert-1400': item.questionTo !== item.questionFrom}">
+                        <span *ngIf="item.questionFrom!=undefined && item.questionFrom>1">
+                            {{item.questionTo}}/{{item.questionFrom}} Questions
+                        </span>
+                        <span *ngIf="item.questionFrom!=undefined && item.questionFrom==1">
+                            {{item.questionTo}}/{{item.questionFrom}} Question
+                        </span>
+                        <span *ngIf="item.questionFrom!=undefined && item.questionFrom==0">
+                            0/0 Question
+                        </span>
+                    </div>
+                    <div class="text-typo-800 text-sm font-medium">{{item.name}}</div>
+                </div>
+            </div>
+        </ng-container>
+
+
+    </div>
+</div>

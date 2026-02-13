@@ -1,0 +1,22 @@
+<div>
+    <div class="flex items-center z-50">
+        <button (click)="setExpanded()">
+            <ng-container *ngIf="expanded === 'open'">
+                <svg width="11" height="8" viewBox="0 0 11 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0.725 2.18196C0.573432 2.00825 0.5 1.79431 0.5 1.58129C0.5 1.32622 0.606248 1.07205 0.812496 0.891946C0.989064 0.737826 1.20938 0.663754 1.42656 0.666714L9.43596 0.666626V0.667986C9.63284 0.678674 9.82812 0.752586 9.98748 0.891946C10.3672 1.22382 10.4063 1.80071 10.075 2.18196L6.08908 6.75327C5.91564 6.95255 5.66404 7.06687 5.39996 7.06687C5.13596 7.06687 4.88436 6.95255 4.71092 6.75327L0.725 2.18196Z" fill="#0D99FF"/>
+                </svg>                    
+            </ng-container>
+            <ng-container *ngIf="expanded === 'close'">
+                <svg width="7" height="10" viewBox="0 0 7 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1.68202 9.775C1.50831 9.92657 1.29438 10 1.08135 10C0.826279 10 0.572111 9.89375 0.392007 9.6875C0.237887 9.51094 0.163815 9.29062 0.166775 9.07344L0.166687 1.06404H0.168047C0.178735 0.86716 0.252647 0.671881 0.392007 0.512521C0.723879 0.13284 1.30077 0.0937204 1.68202 0.425L6.25333 4.41092C6.45261 4.58436 6.56693 4.83596 6.56693 5.10004C6.56693 5.36404 6.45261 5.61564 6.25333 5.78908L1.68202 9.775Z" fill="#0D99FF"/>
+                </svg>
+            </ng-container>
+        </button>
+        <div class="ml-2">
+            <ng-content select="[expansion-header]"></ng-content>
+        </div>
+    </div>
+    <div class="z-10" [@expand]="expanded" [ngClass]="expanded === 'open' ? 'content-wrapper' : '' ">
+        <ng-content></ng-content>
+    </div>
+</div>

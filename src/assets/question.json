@@ -1,0 +1,502 @@
+[
+  {
+    "id": 1,
+    "question": "Did decedent own any vehicles that are paid off?",
+    "options": [ "Yes", "No" ],
+    "formControl": "anyPaidVehical",
+    "formArrayName": "vehicalDetails",
+    "details": [
+      {
+        "label": "Type",
+        "formControl": "type",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Year",
+        "formControl": "year",
+        "validators": [ "required", "pattern:^\\d{4}$" ],
+        "type": "number"
+      },
+      {
+        "label": "Make/Manufacturer",
+        "formControl": "make",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Model",
+        "formControl": "model",
+        "validators": [],
+        "type": "text"
+      },
+      {
+        "label": "Mileage",
+        "formControl": "mileage",
+        "validators": [ "required", "pattern:^\\d+$" ],
+        "type": "number"
+      },
+      {
+        "label": "Body Type",
+        "formControl": "bodyType",
+        "validators": [],
+        "type": "text"
+      },
+      {
+        "label": "Length",
+        "formControl": "length",
+        "validators": [ "pattern:^\\d+(\\.\\d+)?$" ],
+        "type": "number"
+      },
+      {
+        "label": "Mfrs. Serial No",
+        "formControl": "serialNo",
+        "validators": [],
+        "type": "text"
+      },
+      {
+        "label": "Cert. of Title No.",
+        "formControl": "titleNo",
+        "validators": [],
+        "type": "text"
+      },
+      {
+        "label": "Condition",
+        "formControl": "condition",
+        "validators": [],
+        "type": "text"
+      },
+      {
+        "label": "Color",
+        "formControl": "color",
+        "validators": [],
+        "type": "text"
+      },
+      {
+        "label": "Value",
+        "formControl": "blueBook",
+        "validators": [ "required", "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      },
+      {
+        "label": "Appraised",
+        "formControl": "appraised",
+        "validators": [],
+        "type": "checkbox"
+      },
+      {
+        "label": "Save As Pending",
+        "formControl": "isDrafted",
+        "validators": [],
+        "type": "checkbox"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "question": "Is the Decedent still receiving non-rental income (royalties, annuities)?",
+    "options": [ "Yes", "No" ],
+    "formControl": "isNonRentalIncome",
+    "formArrayName": "nonRentalIncomes",
+    "details": [
+      {
+        "label": "Source of Income",
+        "formControl": "incomeSource",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Frequency",
+        "formControl": "frequency",
+        "validators": [ "required" ],
+        "type": "dropdown",
+        "options": [ "Monthly", "Quarterly", "Yearly", "Other" ]
+      },
+      {
+        "label": "Amount",
+        "formControl": "amount",
+        "validators": [ "required", "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      },
+      {
+        "label": "Save As Pending",
+        "formControl": "isDrafted",
+        "validators": [],
+        "type": "checkbox"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "question": "Did decedent own any real estate?",
+    "options": [ "Yes", "No" ],
+    "formControl": "anyRealEstate",
+    "formArrayName": "realEstates",
+    "details": [
+      {
+        "label": "Street Address",
+        "formControl": "streetAddress1",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Country",
+        "formControl": "country",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "City",
+        "formControl": "city",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "State",
+        "formControl": "state",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Zip Code",
+        "formControl": "zipCode",
+        "validators": [ "required", "pattern:^\\d{5}$" ],
+        "type": "number"
+      },
+      {
+        "label": "Address Type",
+        "formControl": "addressType",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Parcel No.",
+        "formControl": "parcelNo",
+        "validators": [],
+        "type": "text"
+      },
+      {
+        "label": "Appraised",
+        "formControl": "appraised",
+        "validators": [],
+        "type": "checkbox"
+      },
+      {
+        "label": "Save As Pending",
+        "formControl": "isDrafted",
+        "validators": [],
+        "type": "checkbox"
+      },
+      {
+        "label": "Rental income from this property",
+        "formControl": "isRentalIncomeFromProperty",
+        "validators": [],
+        "type": "checkbox"
+      },
+      {
+        "label": "Frequency (if rental income)",
+        "formControl": "frequency",
+        "validators": [],
+        "type": "dropdown",
+        "options": [ "Monthly", "Quarterly", "Yearly", "Other" ]
+      },
+      {
+        "label": "Amount (if rental income)",
+        "formControl": "amount",
+        "validators": [ "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      },
+      {
+        "label": "Prior Instrument Reference",
+        "formControl": "instrumentNo",
+        "validators": [],
+        "type": "text"
+      },
+      {
+        "label": "Description",
+        "formControl": "discription",
+        "validators": [],
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "question": "Did decedent have any bank accounts that do not have a joint-owner or Transfer On Death Beneficiary?",
+    "options": [ "Yes", "No" ],
+    "formControl": "anyJointBankAccount",
+    "formArrayName": "bankDetails",
+    "details": [
+      {
+        "label": "Bank Name",
+        "formControl": "bankName",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Account Number",
+        "formControl": "accountNo",
+        "validators": [ "required", "minLength:6", "maxLength:18" ],
+        "type": "text"
+      },
+      {
+        "label": "Amount/Value/Balance",
+        "formControl": "bankBalance",
+        "validators": [ "required", "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      },
+      {
+        "label": "Save As Pending",
+        "formControl": "isDrafted",
+        "validators": [],
+        "type": "checkbox"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "question": "Did decedent have any uncashed checks?",
+    "options": [ "Yes", "No" ],
+    "formControl": "anyUncashedChecks",
+    "formArrayName": "uncashedCheckDetails",
+    "details": [
+      {
+        "label": "Payer Name",
+        "formControl": "payerName",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Amount",
+        "formControl": "amount",
+        "validators": [ "required", "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      },
+      {
+        "label": "Save As Pending",
+        "formControl": "isDrafted",
+        "validators": [],
+        "type": "checkbox"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "question": "Did decedent own any businesses?",
+    "options": [ "Yes", "No" ],
+    "formControl": "anyOwnBusiness",
+    "formArrayName": "ownBusinessDetails",
+    "details": [
+      {
+        "label": "Type",
+        "formControl": "businessType",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Business Name",
+        "formControl": "businessName",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Co-owners",
+        "formControl": "coOwners",
+        "validators": [],
+        "type": "text"
+      },
+      {
+        "label": "Value",
+        "formControl": "value",
+        "validators": [ "required", "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      },
+      {
+        "label": "Save As Pending",
+        "formControl": "isDrafted",
+        "validators": [],
+        "type": "checkbox"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "question": "Did decedent have any investments (stocks, bonds, CD, money market accounts, annuities, etc.) that do not have a joint-owner or Transfer On Death Beneficiary?",
+    "options": [ "Yes", "No" ],
+    "formControl": "anyInvestments",
+    "formArrayName": "investmentDetails",
+    "details": [
+      {
+        "label": "Investment Name",
+        "formControl": "investmentName",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Account Number",
+        "formControl": "accountNumber",
+        "validators": [ "required", "minLength:6", "maxLength:18" ],
+        "type": "text"
+      },
+      {
+        "label": "Number Of Stocks/Shares",
+        "formControl": "numberOfStocks",
+        "validators": [ "pattern:^\\d+$" ],
+        "type": "number"
+      },
+      {
+        "label": "Value at time of death (Stocks)",
+        "formControl": "valueAtTheOfDeath",
+        "validators": [ "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      },
+      {
+        "label": "Per Unit Value (Stocks)",
+        "formControl": "perUnitValue",
+        "validators": [ "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      },
+      {
+        "label": "Current Value",
+        "formControl": "currentValue",
+        "validators": [ "required", "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      },
+      {
+        "label": "Save As Pending",
+        "formControl": "isDrafted",
+        "validators": [],
+        "type": "checkbox"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "question": "Did decedent have any life insurance policies?",
+    "options": [ "Yes", "No" ],
+    "formControl": "anyLifeInsurancePolicies",
+    "formArrayName": "lifeInsurancePolicies",
+    "details": [
+      {
+        "label": "Insurance Company",
+        "formControl": "policyName",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Benefit Value",
+        "formControl": "benefitValue",
+        "validators": [ "required", "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      },
+      {
+        "label": "Beneficiary Name",
+        "formControl": "beneficiaryName",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Save As Pending",
+        "formControl": "isDrafted",
+        "validators": [],
+        "type": "checkbox"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "question": "Did decedent own any valuable personal property (jewelry, valuable collections, large electronics, etc.)?",
+    "options": [ "Yes", "No" ],
+    "formControl": "anyValuableProperty",
+    "formArrayName": "valuablePersonalProperties",
+    "details": [
+      {
+        "label": "Description",
+        "formControl": "propertyName",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Value",
+        "formControl": "propertyValue",
+        "validators": [ "required", "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      },
+      {
+        "label": "Appraised",
+        "formControl": "appraised",
+        "validators": [],
+        "type": "checkbox"
+      },
+      {
+        "label": "Save As Pending",
+        "formControl": "isDrafted",
+        "validators": [],
+        "type": "checkbox"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "question": "Was decedent expecting money from someone or a settlement or judgment award?",
+    "options": [ "Yes", "No" ],
+    "formControl": "anyExpectedMoney",
+    "formArrayName": "expectedMoneyDetails",
+    "details": [
+      {
+        "label": "Expected Date",
+        "formControl": "expectedDate",
+        "validators": [ "required" ],
+        "type": "date"
+      },
+      {
+        "label": "Name/Case Name",
+        "formControl": "caseName",
+        "validators": [ "required" ],
+        "type": "text"
+      },
+      {
+        "label": "Expected Amount",
+        "formControl": "expectedAmount",
+        "validators": [ "required", "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      },
+      {
+        "label": "Save As Pending",
+        "formControl": "isDrafted",
+        "validators": [],
+        "type": "checkbox"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "question": "Applicant owes the estate",
+    "options": [],
+    "formControl": "applicantOweEstate",
+    "formArrayName": "",
+    "details": [
+      {
+        "label": "Amount",
+        "formControl": "applicantOweEstate",
+        "validators": [ "required", "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "question": "The estate owes applicant",
+    "options": [],
+    "formControl": "estateOweApplicant",
+    "formArrayName": "",
+    "details": [
+      {
+        "label": "Amount",
+        "formControl": "estateOweApplicant",
+        "validators": [ "required", "pattern:^\\d+(\\.\\d{2})?$" ],
+        "type": "number"
+      }
+    ]
+  }
+]
